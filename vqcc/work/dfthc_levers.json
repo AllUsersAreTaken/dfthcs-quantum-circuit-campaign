@@ -2828,7 +2828,8 @@
       "current": "3974 Toffoli per circuit for 3976 rows (0.9995 per row), 9 circuits, so 73472 for the family",
       "why_below_is_closed": "the five loader families recorded above (separable terms, address transform, distinct values, page split, precision) all price above 1 per row, and the table is a general 3976-row function of the 12-bit selection, so a reversible load needs at least one address-distinguishing node per row",
       "evidence": "family_A 6708224 Toffolis, family_B 75/75 independent tables, family_C 71567 per circuit, page lever 36792 for four pages, precision 12 bits only",
-      "verdict": "closed"
+      "verdict": "closed",
+      "refuted_as_general_bound": "the AND-XOR column form loads 3,976 rows in 926 CCX (0.233 per row) and its words are verified by simulation, so 'at least one Toffoli per row' holds for the tree family only; it stays closed for the score because the same construction needs 592 qubits"
     }
   },
   "reproducibility": {
@@ -2945,7 +2946,7 @@
     ],
     "rebuild_command": "DFTHC_FACT=<npz with W*(1+0.0004*cos(2*pi*rho/65))*1.0000960673583> python work/dfthc_sel_build.py OUTDIR 9 borrow"
   },
-  "loader_lever_status": "SHUT for all three families (separable terms, address transform, distinct values); the angle QROM cost stays 1 Toffoli per table row (4082 per circuit for 3976 rows)",
+  "loader_lever_status": "SHUT for the score under the 128-qubit cap; the 1-Toffoli-per-row bound is a tree bound only (see and_xor_loader_synthesis: 0.233 per row at 592 qubits)",
   "best_artifact_full_verifier": {
     "status": "PASS",
     "score": 3170656865.194494,
@@ -3294,5 +3295,41 @@
       "budget_measured": "starter-kit trainer, ~8-20 ms per epoch on a quiet machine but ~1 s per epoch on this loaded one; 20,000 epochs per shape is 1,500-3,000 s quiet and about 3 h loaded. 30/12/12, 20/20/20 and 14/60/60 each ran the full 20,000; 49/56/60/64 ran 1,500-3,500 with the rho anneal.",
       "what_remains": "only a fit that reaches error_2 <= 20 mHa at rows <= 3,000 while holding lambda_eff <= 50 can beat the record by more than 10 %. Nothing measured here does that."
     }
+  },
+  "and_xor_loader_synthesis": {
+    "what": "AND-XOR (multiplicative complexity) synthesiser for our 3,976-row angle table",
+    "tool": "vqcc/work/mc_xor.py",
+    "method": "split the 12 address bits into low L (3 bits) and high H (9 bits) and expand f(a) = sum_t m_t(L) g_t(H): at most 2^3 = 8 ANDs per bit-plane by construction, one init_and per non-free term, free CX fanout into the word bit, free del_and; the H-monomials are materialised once per circuit and shared by all planes",
+    "built_and_simulated": {
+      "batch_J": 6,
+      "low_bits_h": 3,
+      "circuit": 0,
+      "ccx": 926,
+      "num_qubits": 592,
+      "words_wrong": 0,
+      "words_checked": 23856,
+      "simulator": "kickmix, 3976 addresses, seed 1234"
+    },
+    "tree_reference": {
+      "ccx_per_circuit": 2826,
+      "batch_J": 6,
+      "ratio_mc_over_tree": 0.3277
+    },
+    "family_J6_h3": {
+      "circuits": 13,
+      "ccx_per_pass": 12696,
+      "mean_per_circuit": 976.6,
+      "max_per_circuit": 1010,
+      "monomial_ancillas_max": 509
+    },
+    "projected_if_legal": {
+      "T": 29529,
+      "Q": 742,
+      "score": 1073339446.4,
+      "vs_record_3170656865": 2.954
+    },
+    "blocker": "the construction must keep its monomial dictionary live: 509 ancillas, 592 qubits against QUBIT_CAP 128, so score_from_metrics returns inf and no PASS exists",
+    "no_shape_fits_cap": "sweep J 4-6 and h 4-7: the smallest ancilla count of the family is 117 (h=6), 177 qubits at J=4; inside the cap h must be >= 6, where the best shape (J=4, h=6) costs 2932 CCX per circuit, worse than the tree's 2826",
+    "verdict": "unusable under the 128-qubit cap; no record claim, standing record unchanged"
   }
 }
