@@ -1,0 +1,10 @@
+[    0.0s] imports
+[    0.4s] load inputs
+[    6.8s] encode inputs (brot=12)
+[    7.0s] encode done: words (3976, 75)
+[    7.0s] build two-level family (J=9, outer_bits=5)
+[    8.9s] family: 9 circuits, 4168 CCX each (37512 total), 128 qubits
+[    8.9s] simulate
+[  184.0s] simulate done: score=3247752449
+[  184.0s] write kmx family
+BUILD score=3247752449 T=88781 Q=742 lambda_eff=49.30136925 e1=3.1852 mHa e2=18.6396 mHa Lambda=308.4559 E_gap=3.9655 angles_qubits=128 angles_temp=8 peak_live=8 ccx=4168

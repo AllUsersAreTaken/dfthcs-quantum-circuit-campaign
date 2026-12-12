@@ -1,0 +1,20 @@
+=== chunk 1: 1500 ep, lr 0.00012, rho 0.0001, seed c_60_60_60_0.npz
+Seeding parameters from S:\Agent\QSExplore\vqcc\data\starter_kit\data\starter_kit\starter\task1_factorization\runs\c_60_60_60_0.npz
+Traceback (most recent call last):
+  File "S:\Agent\QSExplore\vqcc\work\cont_train.py", line 62, in <module>
+    train_system("FeMoCo76o113e", epochs=epochs, lr=lr, rho=rho, print_interval=250,
+  File "S:\Agent\QSExplore\vqcc\data\starter_kit\starter\task1_factorization\train_df_thc_qaggle.py", line 377, in train_system
+    return train_df_thc(
+           ^^^^^^^^^^^^^
+  File "S:\Agent\QSExplore\vqcc\data\starter_kit\starter\task1_factorization\train_df_thc_qaggle.py", line 275, in train_df_thc
+    params, _ = load_seed_params(
+                ^^^^^^^^^^^^^^^^^
+  File "S:\Agent\QSExplore\vqcc\data\starter_kit\starter\task1_factorization\train_df_thc_qaggle.py", line 149, in load_seed_params
+    seed_params, values = read_factorization(solution_file)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\Agent\QSExplore\vqcc\data\starter_kit\starter\task1_factorization\solution_io.py", line 64, in read_factorization
+    params = load_factorization(path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\Agent\QSExplore\vqcc\data\starter_kit\verifier\reference.py", line 301, in load_factorization
+    raise FileNotFoundError(f"no such factorization file: {path}")
+FileNotFoundError: no such factorization file: S:\Agent\QSExplore\vqcc\data\starter_kit\data\starter_kit\starter\task1_factorization\runs\c_60_60_60_0.npz

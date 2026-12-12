@@ -1,0 +1,2 @@
+pruned rank 59 -> dfthc_rf\FeMoCo76o113e_65_59_59_ep50000_seed0.npz
+rank 59: FAIL score=None Lambda=None e1=None e2=None err=error_2 = 199.1692 mHa > 20 mHa

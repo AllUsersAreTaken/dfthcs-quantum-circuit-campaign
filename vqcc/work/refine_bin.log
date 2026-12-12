@@ -1,0 +1,12 @@
+start Design(addr_bits=8, degree=3, w0=28, w1=21, w2=12, w3=7, delta_bits=14, drop_phase_bits=3, binary_shift=True, bias=0)
+  sweep 0: 455 moves, worst 1.6565
+  sweep 1: 260 moves, worst 0.9147
+  sweep 2: 119 moves, worst 0.8664
+  sweep 3: 42 moves, worst 0.8664
+  refined worst 0.8664, score 632,433 (3.28x)  {'worst_over_tol': 0.8663514429816117, 'margin': 6.750338780124806e-12, 'eps': 5.890781866911771e-13, 'qubits': 160, 'ccx': 3700, 'n_rot': 36, 'c': 3952.7080947536538}
+  w1 21 -> 20: 616,044 err/tol 0.971 Q=159 CCX=3610
+
+best Design(addr_bits=8, degree=3, w0=28, w1=20, w2=12, w3=7, delta_bits=14, drop_phase_bits=3, binary_shift=True, bias=0)
+  score 616,044 (3.37x over the reference)
+  {'worst_over_tol': 0.9709560847918839, 'margin': 1.3357151266857871e-12, 'eps': 1.165631341468008e-13, 'qubits': 159, 'ccx': 3610, 'n_rot': 36, 'c': 3874.4883264431187}
+wrote best_bin.kmb and its table

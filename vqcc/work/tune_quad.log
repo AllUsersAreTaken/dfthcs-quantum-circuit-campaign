@@ -1,0 +1,10 @@
+start Design(addr_bits=9, degree=2, w0=28, w1=21, w2=15, w3=10, delta_bits=14, drop_phase_bits=3, bias=0)
+  score 803,913  {'worst_over_tol': 0.6561248104372741, 'margin': 1.2159871173684305e-11, 'eps': 1.061148942995692e-12, 'qubits': 162, 'ccx': 4714, 'n_rot': 36, 'c': 4962.428650255505}
+  w0 28 -> 27: 778,709 (1.032x) err/tol 0.973 Q=159 CCX=4638
+  w2 15 -> 13: 768,914 (1.013x) err/tol 0.973 Q=157 CCX=4638
+  delta_bits 14 -> 13: 758,552 (1.014x) err/tol 0.973 Q=157 CCX=4572
+
+best Design(addr_bits=9, degree=2, w0=27, w1=21, w2=13, w3=10, delta_bits=13, drop_phase_bits=3, bias=0)
+  score 758,552  (2.74x over the reference)
+  {'worst_over_tol': 0.9726709003091693, 'margin': 9.257003922737678e-13, 'eps': 8.309067290835596e-14, 'qubits': 157, 'ccx': 4572, 'n_rot': 35, 'c': 4831.54130325972}
+wrote best_quad.kmb

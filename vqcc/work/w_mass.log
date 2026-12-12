@@ -1,0 +1,11 @@
+mass iter   0 rel 4.479785e-01 weighted 4.581928e-02
+mass iter  10 rel 4.458852e-01 weighted 1.336252e-02
+mass iter  20 rel 4.458758e-01 weighted 1.279170e-02
+mass iter  30 rel 4.458702e-01 weighted 1.241439e-02
+mass iter  40 rel 4.458655e-01 weighted 1.212075e-02
+mass iter  50 rel 4.458622e-01 weighted 1.195425e-02
+mass iter  60 rel 4.458588e-01 weighted 1.184145e-02
+mass iter  70 rel 4.458562e-01 weighted 1.177179e-02
+mass iter  80 rel 4.458544e-01 weighted 1.173082e-02
+mass iter  89 rel 4.458530e-01 weighted 1.170354e-02
+mass saved fit_w_mass best rel 4.458530e-01

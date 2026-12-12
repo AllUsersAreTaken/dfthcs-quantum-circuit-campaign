@@ -1,0 +1,2 @@
+pruned rank 59 -> dfthc_rf\FeMoCo76o113e_65_59_59_ep50000_seed0.npz
+rank 59: build failed: ValueError: dfthc_rf\FeMoCo76o113e_65_59_59_ep50000_seed0.npz: H2_I must have shape (R, C) = (65, 60)

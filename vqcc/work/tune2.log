@@ -1,0 +1,32 @@
+start Design(addr_bits=8, w0=28, w1=22, w2=15, w3=10, delta_bits=14, drop_phase_bits=2)
+  score 795,294  {'worst_over_tol': 0.7067518092880041, 'margin': 1.158444040258698e-11, 'eps': 9.836106179652985e-13, 'qubits': 181, 'ccx': 4138, 'n_rot': 37, 'c': 4393.8895456504015}
+  w1 22 -> 21: 780,721 (1.019x) err/tol 0.669 Q=180 CCX=4082
+  w3 10 -> 8: 771,871 (1.011x) err/tol 0.766 Q=178 CCX=4082
+  w3 8 -> 7: 767,483 (1.006x) err/tol 0.869 Q=177 CCX=4078
+  drop_phase_bits 2 -> 3: 766,215 (1.002x) err/tol 0.869 Q=177 CCX=4078
+  drop_phase_bits 3 -> 5: 763,681 (1.003x) err/tol 0.869 Q=177 CCX=4078
+  w2 15 -> 14: 749,795 (1.019x) err/tol 0.758 Q=176 CCX=4024
+  w3 7 -> 6: 745,976 (1.005x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 5 -> 6: 744,693 (1.002x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 6 -> 8: 742,130 (1.003x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 8 -> 9: 740,851 (1.002x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 9 -> 11: 738,296 (1.003x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 11 -> 12: 737,020 (1.002x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 12 -> 14: 734,472 (1.003x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 14 -> 15: 733,200 (1.002x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 15 -> 17: 730,661 (1.003x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 17 -> 18: 729,394 (1.002x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 18 -> 20: 726,865 (1.003x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 20 -> 21: 725,603 (1.002x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 21 -> 23: 723,085 (1.003x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 23 -> 24: 721,830 (1.002x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 24 -> 26: 719,326 (1.003x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 26 -> 27: 718,078 (1.002x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 27 -> 29: 715,591 (1.003x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 29 -> 30: 714,353 (1.002x) err/tol 0.913 Q=175 CCX=4020
+  drop_phase_bits 30 -> 32: 711,889 (1.003x) err/tol 0.913 Q=175 CCX=4020
+
+best Design(addr_bits=8, w0=28, w1=21, w2=14, w3=6, delta_bits=14, drop_phase_bits=32)
+  score 711,889  (2.92x over the reference)
+  {'worst_over_tol': 0.9129323075083142, 'margin': 3.542359502576574e-12, 'eps': 1.5898072270955085e-12, 'qubits': 175, 'ccx': 4020, 'n_rot': 7, 'c': 4067.935399591328}
+wrote best_invsqrt.kmb

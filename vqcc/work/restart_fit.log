@@ -1,0 +1,5 @@
+cand_j_w0w3.design.json restart 0: worst 1.1271 [40s]
+cand_j_w0w3.design.json restart 1: worst 1.3101 [44s]
+cand_j_w0w3.design.json restart 2: worst 1.2609 [44s]
+cand_j_w0w3.design.json restart 3: worst 1.4302 [44s]
+cand_j_w0w3.design.json BEST worst 1.1271

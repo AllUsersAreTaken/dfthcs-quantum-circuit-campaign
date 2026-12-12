@@ -1,0 +1,9 @@
+{
+  "addr_bits": 8,
+  "w0": 28,
+  "w1": 21,
+  "w2": 14,
+  "w3": 6,
+  "delta_bits": 14,
+  "drop_phase_bits": 26
+}

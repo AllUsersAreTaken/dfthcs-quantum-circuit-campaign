@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "S:\Agent\QSExplore\vqcc\work\dfthc_fit_w.py", line 115, in <module>
+    main()
+  File "S:\Agent\QSExplore\vqcc\work\dfthc_fit_w.py", line 54, in main
+    Xw = X * p[None, None, :, None] * p[None, None, None, :]
+         ~~^~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (65,60,76,76) (1,1,2926,1,2926) 

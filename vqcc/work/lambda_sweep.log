@@ -1,0 +1,4 @@
+s1.00: status=PASS score=3355599588.3155365 Lambda=308.4559397330944 e1=0.003185195031798395 e2=0.018639570630974017
+s0.98: status=FAIL score=None Lambda=None e1=None e2=None
+s0.95: status=FAIL score=None Lambda=None e1=None e2=None
+s0.90: status=FAIL score=None Lambda=None e1=None e2=None

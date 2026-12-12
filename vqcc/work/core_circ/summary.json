@@ -1,0 +1,135 @@
+{
+  "system": "FeMoCo76o113e",
+  "factorization": "dfthc_rf\\FeMoCo76o113e_65_59_60_core_circ_ep50000_seed0.npz",
+  "tree": "log_depth",
+  "brot": 12,
+  "batch_size": 8,
+  "rounding": "nearest",
+  "num_vectors": 3911,
+  "num_angles": 75,
+  "circuits": [
+    "angle_k_0.kmx",
+    "angle_k_1.kmx",
+    "angle_k_2.kmx",
+    "angle_k_3.kmx",
+    "angle_k_4.kmx",
+    "angle_k_5.kmx",
+    "angle_k_6.kmx",
+    "angle_k_7.kmx",
+    "angle_k_8.kmx",
+    "angle_k_9.kmx"
+  ],
+  "costs": [
+    {
+      "k": 0,
+      "num_qubits": 119,
+      "max_magic": 3909,
+      "reaction_depth": 11,
+      "num_instructions": 184465
+    },
+    {
+      "k": 1,
+      "num_qubits": 119,
+      "max_magic": 3909,
+      "reaction_depth": 11,
+      "num_instructions": 183789
+    },
+    {
+      "k": 2,
+      "num_qubits": 119,
+      "max_magic": 3909,
+      "reaction_depth": 11,
+      "num_instructions": 184001
+    },
+    {
+      "k": 3,
+      "num_qubits": 119,
+      "max_magic": 3909,
+      "reaction_depth": 11,
+      "num_instructions": 182897
+    },
+    {
+      "k": 4,
+      "num_qubits": 119,
+      "max_magic": 3909,
+      "reaction_depth": 11,
+      "num_instructions": 215331
+    },
+    {
+      "k": 5,
+      "num_qubits": 119,
+      "max_magic": 3909,
+      "reaction_depth": 11,
+      "num_instructions": 215052
+    },
+    {
+      "k": 6,
+      "num_qubits": 119,
+      "max_magic": 3909,
+      "reaction_depth": 11,
+      "num_instructions": 214817
+    },
+    {
+      "k": 7,
+      "num_qubits": 119,
+      "max_magic": 3909,
+      "reaction_depth": 11,
+      "num_instructions": 215904
+    },
+    {
+      "k": 8,
+      "num_qubits": 119,
+      "max_magic": 3909,
+      "reaction_depth": 11,
+      "num_instructions": 215375
+    },
+    {
+      "k": 9,
+      "num_qubits": 119,
+      "max_magic": 3909,
+      "reaction_depth": 11,
+      "num_instructions": 214758
+    }
+  ],
+  "resources": {
+    "brot": 12,
+    "keep_bits": 10,
+    "angles_toffoli_per_pass": 39090.0,
+    "angles_toffoli": 78180.0,
+    "angles_qubits": 119,
+    "angles_selection_qubits": 12,
+    "angles_persistent_qubits": 96,
+    "angles_temporary_qubits": 11,
+    "outer_state_prep_toffoli": 846,
+    "inner_state_prep_toffoli": 9453,
+    "givens_rotations_toffoli": 3450,
+    "outer_state_prep_persistent_qubits": 46,
+    "outer_state_prep_temporary_qubits": 370,
+    "outer_state_prep_qubits": 416,
+    "inner_state_prep_persistent_qubits": 44,
+    "inner_state_prep_temporary_qubits": 544,
+    "inner_state_prep_qubits": 588,
+    "heuristic_persistent_qubits": 90,
+    "heuristic_temporary_qubits": 544,
+    "heuristic_toffoli": 13749,
+    "heuristic_qubits": 634,
+    "persistent_qubits": 186,
+    "temporary_qubits": 544,
+    "toffoli": 91929.0,
+    "qubits": 730,
+    "angles_within_cap": true
+  },
+  "metrics": {
+    "error_1": 0.003314784504915215,
+    "error_2": 0.029941650206956407,
+    "Lambda": 308.69502241393764,
+    "E_SOS": -22145.001221559985,
+    "E_gap": 4.727871559985942,
+    "lambda_eff": 53.81995972566715,
+    "gap_in_domain": true,
+    "Lambda_floor": 49.0,
+    "E_gap_floor": 3.914898
+  },
+  "score": Infinity,
+  "directory": "core_circ"
+}

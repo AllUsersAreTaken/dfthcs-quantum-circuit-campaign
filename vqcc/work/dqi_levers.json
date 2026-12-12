@@ -1,0 +1,37 @@
+{
+  "problem": "dqi",
+  "score_formula": "rep_factor(eps_plus) * num_qubits^2 * toffolis (dqi/verify_submission_dqi.py:415-420); rep_factor = ln(2)/-ln(1/2+2*sqrt(eps)) (line 130); eps is a global empirical bound, not per rotation",
+  "previous_best": {
+    "entry": "dqi_it219 (artifact removed earlier in the work/ cleanup; numbers kept here)",
+    "status": "PASS",
+    "score": 24190820841306.06,
+    "num_qubits": 1893,
+    "toffoli": 5666862.150820312,
+    "repetition_factor": 1.1912604648115832,
+    "effective_error_rate": 0.0008660587301657926,
+    "empirical_error_rate": 0.0,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "verified_shots": 102400,
+    "circuit_sha256": "c5106fcc7543985f9d292a5397fcea1485f3fe833131eb74982efa66aa9783e7",
+    "seconds": 166.5,
+    "config": {"m": 73, "n": 70, "degree": 12, "n_iters": 219, "m_extra": 3}
+  },
+  "split": {
+    "syndromes": {"count": 70, "width": 12, "qubits": 840},
+    "m_times_degree_share_of_total": "the decoder keeps m 12-bit registers in reg_a and m in reg_b; m = n + 3 = 73 carries three head registers for the quotient",
+    "note": "the peak qubit total is 2 * m * degree dominated; 12 qubits of the total are the third head register pair"
+  },
+  "levers_measured_shut": {
+    "m_extra_2_head_register_cut": {
+      "built_with": "python dqi_s2_build.py dqi_m72.kmb --m-extra 2 --n-iters 219",
+      "built_numbers": {"toffoli": 5617707, "num_qubits": 1881,
+                        "projected_score_at_rep_1.19126": 23678000000000},
+      "projected_delta": -513000000000,
+      "full_verifier_verdict": {"status": "FAIL",
+                                "error": "ValueError: Effective error rate eps must be in [0, 1/16), got 1.0"},
+      "conclusion": "with only two head registers every shot fails (eps = 1.0, i.e. 100% error), so the three quotient head registers are load-bearing; the -12 qubit cut is shut by the verifier itself"
+    }
+  },
+  "cleanup": "dqi_m72.kmb (874,408,388 bytes) was built for this probe and removed after the FAIL; work/ holds no trial or half-run artifacts"
+}

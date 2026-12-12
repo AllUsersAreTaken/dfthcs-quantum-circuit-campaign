@@ -1,0 +1,4 @@
+init err_2 = 16.1332 mHa  (verifier, rank 64 reference: 28.5136)
+sweep   0  err_2 =  15.8367 mHa   (worst group increase +0.00e+00, 242.6s)
+best err_2 = 15.8367 mHa at rank 65
+wrote dfthc_fit2_r65.npz

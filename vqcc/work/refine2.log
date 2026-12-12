@@ -1,0 +1,10 @@
+start Design(addr_bits=8, degree=3, w0=27, w1=21, w2=12, w3=7, delta_bits=14, drop_phase_bits=3, bias=0)
+  sweep 0: 464 moves, worst 1.9285
+  sweep 1: 249 moves, worst 1.2059
+  sweep 2: 98 moves, worst 1.1009
+  refined worst 1.1009, score inf (0.00x)  {'worst_over_tol': 1.100908312834514, 'margin': -5.620400573220552e-12, 'eps': -5.044859757446156e-13, 'qubits': 163, 'ccx': 3838}
+
+best Design(addr_bits=8, degree=3, w0=27, w1=21, w2=12, w3=7, delta_bits=14, drop_phase_bits=3, bias=0)
+  score inf (0.00x over the reference)
+  {'worst_over_tol': 1.100908312834514, 'margin': -5.620400573220552e-12, 'eps': -5.044859757446156e-13, 'qubits': 163, 'ccx': 3838}
+wrote best_refined2.kmb and its table

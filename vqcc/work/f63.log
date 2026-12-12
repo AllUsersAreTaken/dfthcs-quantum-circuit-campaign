@@ -1,0 +1,13 @@
+init err_2 = 101.8120 mHa  (verifier, rank 64 reference: 28.5136)
+sweep   0  err_2 =  47.0248 mHa   (worst group increase +0.00e+00, 61.5s)
+sweep   1  err_2 =  38.2546 mHa   (worst group increase +0.00e+00, 60.3s)
+sweep   2  err_2 =  35.7365 mHa   (worst group increase +0.00e+00, 60.6s)
+sweep   3  err_2 =  34.4317 mHa   (worst group increase +0.00e+00, 31.8s)
+sweep   4  err_2 =  33.6216 mHa   (worst group increase +0.00e+00, 30.5s)
+sweep   5  err_2 =  33.0658 mHa   (worst group increase +0.00e+00, 30.4s)
+sweep   6  err_2 =  32.6592 mHa   (worst group increase +0.00e+00, 38.6s)
+sweep   7  err_2 =  32.3490 mHa   (worst group increase +0.00e+00, 57.4s)
+sweep   8  err_2 =  32.1053 mHa   (worst group increase +0.00e+00, 58.7s)
+sweep   9  err_2 =  31.9096 mHa   (worst group increase +0.00e+00, 58.7s)
+best err_2 = 31.9096 mHa at rank 63
+wrote S:\Agent\QSExplore\vqcc\work\dfthc_fit2_r63.npz

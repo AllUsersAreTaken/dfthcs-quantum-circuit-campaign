@@ -1,0 +1,17 @@
+FeMoCo76o113e: wrote 10 circuits to S:\Agent\QSExplore\vqcc\work\dfthc_b0
+  k  qubits  max_magic  reaction_depth  instructions
+  0     119       3974              11        187427
+  1     119       3974              11        186423
+  2     119       3974              11        186748
+  3     119       3974              11        186857
+  4     119       3974              11        218777
+  5     119       3974              11        218166
+  6     119       3974              11        218099
+  7     119       3974              11        220382
+  8     119       3974              11        219115
+  9     119       3974              11        218749
+Toffoli = 93237.0 (2 * ANGLES 79480.0 + outer prep 846 + inner prep 9461 + Givens 3450)
+qubits  = 730 (persistent 186 + shared temp 544; ANGLES width 119); ANGLES <= 128: ok
+recovered words: error_1 = 3.1852 mHa, error_2 = 18.6396 mHa, lambda_eff = 49.301369
+score = lambda_eff * Toffoli * qubits = 3.3556e+09
+verify with: python verifier/verify.py FeMoCo76o113e S:\Agent\QSExplore\vqcc\work\dfthc_b0\submission.npz S:\Agent\QSExplore\vqcc\work\dfthc_b0

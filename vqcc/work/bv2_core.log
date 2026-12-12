@@ -1,0 +1,3 @@
+wrote dfthc_rf\FeMoCo76o113e_65_59_60_core_circ_ep50000_seed0.npz U(65, 59, 76) W(65, 59, 60) H2(65, 60)
+built core_circ
+core_circ: FAIL score=None Lambda=None e1=None e2=None err=error_2 = 29.9417 mHa > 20 mHa

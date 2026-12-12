@@ -1,0 +1,3 @@
+J 8 circuits 10 sum T-count 158960 per-vector 39.97987927565392
+J 16 circuits 5 sum T-count 79480 per-vector 19.98993963782696
+J 32 circuits 3 sum T-count 47688 per-vector 11.993963782696177

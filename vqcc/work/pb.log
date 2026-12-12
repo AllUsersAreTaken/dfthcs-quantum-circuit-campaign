@@ -1,0 +1,13 @@
+[    0.0s] import build_circuits
+[    2.6s] load inputs
+[   11.5s] encode inputs (brot=12)
+[   11.7s] encode done: words (3976, 75)
+[   11.7s] build_angle_ks (J=8)
+[   11.7s] angle_ks -> 10 oracles
+[   11.7s] decompose to kickmix circuits
+[  233.2s] circuits: 10
+[  233.2s] first circuit qubits=119
+[  233.2s] evaluate_circuits (simulate)
+[  414.9s] evaluate done score=3.3556e+09
+[  414.9s] write kmx family
+BUILD score=3355599588 T=93237 Q=730 lambda_eff=49.30136925 e1=3.1852 mHa e2=18.6396 mHa Lambda=308.456 E_gap=3.9655 aq=119

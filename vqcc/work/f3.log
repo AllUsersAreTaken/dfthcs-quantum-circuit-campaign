@@ -1,0 +1,7 @@
+orthonormal-frame init err_2 = 2885.8723 mHa
+sum |w| = 423.8058  (tournament 65 rows: 593.7038)
+sweep   0 err_2 = 1866.2596 mHa  sum|w| = 1156.3496  (12.6s)
+sweep   1 err_2 = 1560.8118 mHa  sum|w| = 1072.4588  (10.8s)
+sweep   2 err_2 = 1462.1320 mHa  sum|w| = 1065.4870  (12.2s)
+best err_2 = 1462.1320 mHa  sum|w| = 1065.4870
+wrote dfthc_fit3_r65.npz

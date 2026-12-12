@@ -1,0 +1,8 @@
+mass iter   0 rel 4.994141e-02
+mass iter  10 rel 1.318256e-02
+mass iter  20 rel 1.262761e-02
+mass iter  30 rel 1.225511e-02
+mass iter  40 rel 1.194827e-02
+mass iter  50 rel 1.177647e-02
+mass iter  59 rel 1.168987e-02
+mass saved fit2_mass best unweighted rel 1.168987e-02

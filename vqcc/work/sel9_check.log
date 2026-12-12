@@ -1,0 +1,6 @@
+seed 20261211 circuits 9 J 9 brot 12
+recovered words equal the baseline's: True
+toffoli per pass (this seed) = 37512.0
+error_1 = 3.185195 mHa  error_2 = 18.639571 mHa  Lambda = 308.455940  E_gap = 3.965477  lambda_eff = 49.3013692506
+baseline error_2 = 18.639570630974017 mHa
+EXIT=0

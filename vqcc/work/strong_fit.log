@@ -1,0 +1,10 @@
+cand_w2_11.design.json: descent worst 1.1871 [11s]
+cand_w2_11.design.json: after 2-D worst 1.1871 [26s]
+cand_w0_27.design.json: descent worst 1.2572 [11s]
+cand_w0_27.design.json: after 2-D worst 1.1932 [31s]
+cand_w1_19.design.json: descent worst 1.3250 [11s]
+cand_w1_19.design.json: after 2-D worst 1.3228 [28s]
+cand_base.design.json: descent worst 0.9415 [11s]
+cand_base.design.json: after 2-D worst 0.9415 [25s]
+cand_base.design.json: Q=155 CCX=2861 n_rot=33 C=3097.22 score=480,069 (4.326x)
+cand_base.design.json: wrote cand_base_strong.kmb

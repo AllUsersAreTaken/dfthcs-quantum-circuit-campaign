@@ -1,0 +1,10 @@
+init err_2 (t-space) = 226.4874 mHa   [rank 65 reference: 16.1332]
+sweep   0  err_2 =  566.2488 mHa   (44.8s)
+sweep   1  err_2 =  968.8784 mHa   (25.2s)
+sweep   2  err_2 = 1479.6117 mHa   (25.1s)
+sweep   3  err_2 = 2132.6946 mHa   (24.6s)
+sweep   4  err_2 = 2839.8158 mHa   (25.1s)
+sweep   5  err_2 = 3639.8076 mHa   (24.9s)
+best err_2 = 226.4874 mHa at rank 59
+wrote S:\Agent\QSExplore\vqcc\work\dfthc_fit_r59.npz
+9.npz

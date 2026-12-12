@@ -1,0 +1,2 @@
+pruned rank 59 -> dfthc_rf\FeMoCo76o113e_65_60_60_ep50000_seed0.npz
+rank 59: build failed: ValueError: vectors must have finite, nonzero norms

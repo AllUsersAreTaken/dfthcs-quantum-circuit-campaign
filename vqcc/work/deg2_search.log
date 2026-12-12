@@ -1,0 +1,6 @@
+deg2 addr9 w(28,21,15) worst 0.458 Q=156 CCX=2941 n_rot=33 C=3165.16 score=493,766 (4.21x) [21s]
+deg2 addr9 w(28,20,14) worst 0.451 Q=154 CCX=2851 n_rot=33 C=3075.06 score=473,559 (4.39x) [23s]
+deg2 addr9 w(28,19,13) worst 0.668 Q=152 CCX=2763 n_rot=33 C=2990.41 score=454,543 (4.57x) [22s]
+deg2 addr9 w(28,18,12) worst 1.817 fail [8s]
+deg2 addr10 w(28,20,13) worst 0.424 Q=153 CCX=3220 n_rot=33 C=3443.76 score=526,896 (3.94x) [21s]
+deg2 addr10 w(28,18,12) worst 0.892 Q=150 CCX=3062 n_rot=33 C=3296.13 score=494,419 (4.20x) [21s]

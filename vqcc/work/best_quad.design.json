@@ -1,0 +1,11 @@
+{
+  "addr_bits": 9,
+  "degree": 2,
+  "w0": 27,
+  "w1": 21,
+  "w2": 13,
+  "w3": 10,
+  "delta_bits": 13,
+  "drop_phase_bits": 3,
+  "bias": 0
+}

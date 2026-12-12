@@ -1,0 +1,12 @@
+start Design(addr_bits=8, degree=3, w0=28, w1=22, w2=15, w3=10, delta_bits=14, drop_phase_bits=2, bias=0)
+  score 760,030  {'worst_over_tol': 0.6796027516433683, 'margin': 1.2642828123136735e-11, 'eps': 1.0734761068174269e-12, 'qubits': 173, 'ccx': 4138, 'n_rot': 37, 'c': 4393.2361877618205}
+  w1 22 -> 21: 746,443 (1.018x) err/tol 0.744 Q=172 CCX=4082
+  w2 15 -> 14: 734,821 (1.016x) err/tol 0.970 Q=171 CCX=4024
+  w3 10 -> 8: 724,552 (1.014x) err/tol 0.894 Q=169 CCX=4024
+  w3 8 -> 7: 719,105 (1.008x) err/tol 0.758 Q=168 CCX=4024
+  drop_phase_bits 2 -> 3: 718,139 (1.001x) err/tol 0.759 Q=168 CCX=4024
+
+best Design(addr_bits=8, degree=3, w0=28, w1=21, w2=14, w3=7, delta_bits=14, drop_phase_bits=3, bias=0)
+  score 718,139  (2.89x over the reference)
+  {'worst_over_tol': 0.7594071788330802, 'margin': 8.972661651196432e-12, 'eps': 7.830124424040438e-13, 'qubits': 168, 'ccx': 4024, 'n_rot': 36, 'c': 4274.638791203998}
+wrote best98.kmb

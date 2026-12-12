@@ -1,0 +1,6 @@
+init err_2 = 28.5136 mHa  (verifier, rank 64 reference: 28.5136)
+sweep   0  err_2 =  20.3314 mHa   (worst group increase +0.00e+00, 61.8s)
+sweep   1  err_2 =  19.1725 mHa   (worst group increase +0.00e+00, 61.8s)
+sweep   2  err_2 =  18.8924 mHa   (worst group increase +0.00e+00, 61.7s)
+best err_2 = 18.8924 mHa at rank 64
+wrote S:\Agent\QSExplore\vqcc\work\dfthc_fit2_r64.npz

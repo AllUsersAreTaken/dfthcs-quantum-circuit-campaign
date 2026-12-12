@@ -1,0 +1,15 @@
+init err_2 = 28.5136 mHa  (verifier, rank 64 reference: 28.5136)
+sweep   0  err_2 =  28.1564 mHa   (worst group increase +2.91e-02, 145.6s)
+sweep   1  err_2 =  27.0154 mHa   (worst group increase +8.66e-04, 102.3s)
+sweep   2  err_2 =  26.2642 mHa   (worst group increase +1.25e-02, 97.4s)
+sweep   3  err_2 =  25.6127 mHa   (worst group increase +6.58e-03, 147.8s)
+sweep   4  err_2 =  25.1108 mHa   (worst group increase +2.23e-02, 180.0s)
+sweep   5  err_2 =  24.6780 mHa   (worst group increase +2.74e-02, 588.8s)
+sweep   6  err_2 =  24.2465 mHa   (worst group increase +0.00e+00, 361.7s)
+sweep   7  err_2 =  23.9265 mHa   (worst group increase +3.26e-02, 224.2s)
+sweep   8  err_2 =  23.6602 mHa   (worst group increase +2.64e-02, 213.3s)
+sweep   9  err_2 =  23.4649 mHa   (worst group increase +3.35e-02, 159.6s)
+sweep  10  err_2 =  23.3258 mHa   (worst group increase +5.18e-02, 104.9s)
+sweep  11  err_2 =  23.2057 mHa   (worst group increase +6.86e-02, 98.6s)
+best err_2 = 23.2057 mHa at rank 64
+wrote dfthc_fit2_r64b.npz

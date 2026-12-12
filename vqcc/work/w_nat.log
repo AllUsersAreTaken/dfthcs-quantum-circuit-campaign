@@ -1,0 +1,11 @@
+nat iter   0 rel 6.116780e-01 weighted 4.388297e-02
+nat iter  10 rel 6.104524e-01 weighted 8.390786e-03
+nat iter  20 rel 6.104114e-01 weighted 6.493474e-03
+nat iter  30 rel 6.103904e-01 weighted 6.146982e-03
+nat iter  40 rel 6.103748e-01 weighted 5.864417e-03
+nat iter  50 rel 6.103644e-01 weighted 5.464189e-03
+nat iter  60 rel 6.103598e-01 weighted 5.095054e-03
+nat iter  70 rel 6.103564e-01 weighted 4.996598e-03
+nat iter  80 rel 6.103530e-01 weighted 4.938215e-03
+nat iter  89 rel 6.103500e-01 weighted 4.895374e-03
+nat saved fit_w_nat best rel 6.103500e-01

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "score": 24190820841306.06,
+  "value_errors": 0,
+  "phase_errors": 0,
+  "empirical_error_rate": 0.0,
+  "effective_error_rate": 0.0008660587301657926,
+  "repetition_factor": 1.1912604648115832,
+  "toffoli_count": 5666862.150820312,
+  "max_toffoli_count": 5667213,
+  "num_qubits": 1893,
+  "verified_shots": 102400,
+  "circuit_sha256": "c5106fcc7543985f9d292a5397fcea1485f3fe833131eb74982efa66aa9783e7",
+  "seconds": 225.34399999998277
+}

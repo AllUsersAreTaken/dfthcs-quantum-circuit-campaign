@@ -1,0 +1,12 @@
+{
+  "batch_size": 8,
+  "brot": 11,
+  "directory": "sw_b11",
+  "factorization": "S:\\Agent\\QSExplore\\vqcc\\data\\starter_kit\\baselines\\FeMoCo76o113e_65_60_60_ep50000_seed0.npz",
+  "num_angles": 75,
+  "num_vectors": 3976,
+  "rounding": "nearest",
+  "score": Infinity,
+  "system": "FeMoCo76o113e",
+  "tree": "log_depth"
+}

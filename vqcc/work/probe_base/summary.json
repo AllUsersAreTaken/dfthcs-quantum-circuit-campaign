@@ -1,0 +1,120 @@
+{
+  "factorization": "S:\\Agent\\QSExplore\\vqcc\\data\\starter_kit\\baselines\\FeMoCo76o113e_65_60_60_ep50000_seed0.npz",
+  "tree": "log_depth",
+  "brot": 12,
+  "batch_size": 8,
+  "rounding": "nearest",
+  "costs": [
+    {
+      "k": 0,
+      "num_qubits": 119,
+      "max_magic": 3974,
+      "reaction_depth": 11,
+      "num_instructions": 187427
+    },
+    {
+      "k": 1,
+      "num_qubits": 119,
+      "max_magic": 3974,
+      "reaction_depth": 11,
+      "num_instructions": 186423
+    },
+    {
+      "k": 2,
+      "num_qubits": 119,
+      "max_magic": 3974,
+      "reaction_depth": 11,
+      "num_instructions": 186748
+    },
+    {
+      "k": 3,
+      "num_qubits": 119,
+      "max_magic": 3974,
+      "reaction_depth": 11,
+      "num_instructions": 186857
+    },
+    {
+      "k": 4,
+      "num_qubits": 119,
+      "max_magic": 3974,
+      "reaction_depth": 11,
+      "num_instructions": 218777
+    },
+    {
+      "k": 5,
+      "num_qubits": 119,
+      "max_magic": 3974,
+      "reaction_depth": 11,
+      "num_instructions": 218166
+    },
+    {
+      "k": 6,
+      "num_qubits": 119,
+      "max_magic": 3974,
+      "reaction_depth": 11,
+      "num_instructions": 218099
+    },
+    {
+      "k": 7,
+      "num_qubits": 119,
+      "max_magic": 3974,
+      "reaction_depth": 11,
+      "num_instructions": 220382
+    },
+    {
+      "k": 8,
+      "num_qubits": 119,
+      "max_magic": 3974,
+      "reaction_depth": 11,
+      "num_instructions": 219115
+    },
+    {
+      "k": 9,
+      "num_qubits": 119,
+      "max_magic": 3974,
+      "reaction_depth": 11,
+      "num_instructions": 218749
+    }
+  ],
+  "resources": {
+    "brot": 12,
+    "keep_bits": 10,
+    "angles_toffoli_per_pass": 39740.0,
+    "angles_toffoli": 79480.0,
+    "angles_qubits": 119,
+    "angles_selection_qubits": 12,
+    "angles_persistent_qubits": 96,
+    "angles_temporary_qubits": 11,
+    "outer_state_prep_toffoli": 846,
+    "inner_state_prep_toffoli": 9461,
+    "givens_rotations_toffoli": 3450,
+    "outer_state_prep_persistent_qubits": 46,
+    "outer_state_prep_temporary_qubits": 370,
+    "outer_state_prep_qubits": 416,
+    "inner_state_prep_persistent_qubits": 44,
+    "inner_state_prep_temporary_qubits": 544,
+    "inner_state_prep_qubits": 588,
+    "heuristic_persistent_qubits": 90,
+    "heuristic_temporary_qubits": 544,
+    "heuristic_toffoli": 13757,
+    "heuristic_qubits": 634,
+    "persistent_qubits": 186,
+    "temporary_qubits": 544,
+    "toffoli": 93237.0,
+    "qubits": 730,
+    "angles_within_cap": true
+  },
+  "metrics": {
+    "error_1": 0.003185195031798395,
+    "error_2": 0.018639570630974017,
+    "Lambda": 308.4559397330944,
+    "E_SOS": -22144.23882724429,
+    "E_gap": 3.965477244291833,
+    "lambda_eff": 49.30136925057438,
+    "gap_in_domain": true,
+    "Lambda_floor": 49.0,
+    "E_gap_floor": 3.914898
+  },
+  "score": 3355599588.3155365,
+  "directory": "S:\\Agent\\QSExplore\\vqcc\\work\\probe_base"
+}

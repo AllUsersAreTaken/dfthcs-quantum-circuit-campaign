@@ -1,0 +1,46 @@
+# environments and caches
+.venv_km/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.freebuff/
+.cloud-attachments/
+
+# other projects' data in this workspace
+/data/
+/bf_data/
+/memfront_data/
+/dryad_dwave/
+
+# large data blobs (GitHub caps a file at 100 MB; these are derivable)
+*.fcidump
+*.zip
+*.pt
+*.pkl
+*.tar.gz
+
+# heavy intermediates (regenerable from work/dfthc_*.py)
+vqcc/work/dfthc_basis.npy
+vqcc/work/dfthc_t_evecs.npy
+vqcc/work/dfthc_t_matrix.npy
+
+# legacy experimental build families; the record family is kept below
+vqcc/work/dfthc_*/
+!vqcc/work/dfthc_sel9_floor/
+
+# other experimental build families
+vqcc/work/sw_*/
+vqcc/work/cand_*/
+
+# intermediate angle tables (regenerable); the record artifact keeps its own
+vqcc/work/*/submission.npz
+!vqcc/work/dfthc_sel9_floor/submission.npz
+
+# embedded clones of the public starter kit (pushed as links, not content)
+vqcc/vqcc/
+vqcc/kickmix-compiler/
+
+# per-run circuit dumps (regenerable from the builders); the record family is kept
+vqcc/work/*/angle_k_*.kmx
+!vqcc/work/dfthc_sel9_floor/angle_k_*.kmx
+vqcc/invsqrt/

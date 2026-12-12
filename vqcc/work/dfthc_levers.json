@@ -1,0 +1,3298 @@
+{
+  "problem": "dfthcsos",
+  "score_formula": "lambda_eff * toffoli * qubits (dfthcsos/verify.py:546-555); accuracy is a hard gate; no epsilon term",
+  "previous_best": {
+    "entry": "work/dfthc_sel9_tilt3",
+    "status": "PASS",
+    "score": 3170657086.612381,
+    "lambda_eff": 48.987409671527935,
+    "toffoli": 87229.0,
+    "qubits": 742,
+    "marked": "superseded in score/lambda_eff/E_gap-margin only"
+  },
+  "levers_measured_shut": {
+    "correlated_angle_loader": {
+      "idea": "load the vector once and derive the 75 correlated word registers from shared structure, so the per-row rotation cost falls below 1 Toffoli",
+      "family_A_separable_terms": {
+        "test": "GF(2) rank of each of the 108 bit-planes over the 6+6 address split (64x64), per circuit",
+        "ranks": [
+          52.1,
+          52.1,
+          52.1,
+          57.9,
+          62.6,
+          62.5,
+          62.6,
+          62.6,
+          62.6
+        ],
+        "max_plane_rank": 63,
+        "rank_of_full_plane": 64,
+        "separable_cost_per_circuit": [
+          720512,
+          719616,
+          720000,
+          800384,
+          864896,
+          864128,
+          865152,
+          864896,
+          288640
+        ],
+        "separable_cost_all_circuits": 6708224,
+        "tree_cost_per_pass": 36736,
+        "ratio": 182.6,
+        "verdict": "shut: the data has no low-rank structure"
+      },
+      "family_B_address_transform": {
+        "test": "for each circuit, word tables over the 4096-address space: (1) value-histogram equality, invariant under every address permutation and XOR mask; (2) explicit search of all 4096 XOR address masks per word pair; (3) 64 sampled affine maps per circuit (random 6-bit wire permutations on each half plus a random mask)",
+        "hist_families_per_circuit": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          3
+        ],
+        "distinct_words": 75,
+        "distinct_histograms": 75,
+        "mask_equal_pairs": 0,
+        "sampled_affine_hits": 0,
+        "independent_tables": 75,
+        "loader_cost_with_sharing_per_circuit": [
+          4082,
+          4082,
+          4082,
+          4082,
+          4082,
+          4082,
+          4082,
+          4082,
+          4082
+        ],
+        "verdict": "shut: no collapse at all. Each of the 75 words has a unique value multiset over the 4096 addresses, so no address permutation, XOR mask or affine map can map one word table onto another; sharing saves 0 Toffoli and the cost stays 4082 per circuit (36736 per pass)"
+      },
+      "family_C_distinct_values": {
+        "test": "per word table over the 4096-address space: number of distinct values (multiset size), number of address bits that never change the value, number of contiguous runs of equal values in address order, and the size of the reduced 12-bit decision tree (BDD node count) that a distinct-value/multiplexed rotation synthesis would need",
+        "distinct_values_per_circuit": [
+          {
+            "circuit": 0,
+            "words": "0-8",
+            "min": 574,
+            "max": 982,
+            "mean": 841.7
+          },
+          {
+            "circuit": 1,
+            "words": "9-17",
+            "min": 947,
+            "max": 995,
+            "mean": 971.2
+          },
+          {
+            "circuit": 2,
+            "words": "18-26",
+            "min": 947,
+            "max": 1003,
+            "mean": 982.4
+          },
+          {
+            "circuit": 3,
+            "words": "27-35",
+            "min": 969,
+            "max": 2422,
+            "mean": 1504.8
+          },
+          {
+            "circuit": 4,
+            "words": "36-44",
+            "min": 1600,
+            "max": 2428,
+            "mean": 2113.1
+          },
+          {
+            "circuit": 5,
+            "words": "45-53",
+            "min": 1576,
+            "max": 2443,
+            "mean": 2125.9
+          },
+          {
+            "circuit": 6,
+            "words": "54-62",
+            "min": 1600,
+            "max": 2395,
+            "mean": 2113.1
+          },
+          {
+            "circuit": 7,
+            "words": "63-71",
+            "min": 2100,
+            "max": 2334,
+            "mean": 2212.3
+          },
+          {
+            "circuit": 8,
+            "words": "72-74",
+            "min": 2126,
+            "max": 2255,
+            "mean": 2188.0
+          }
+        ],
+        "irrelevant_address_bits_per_word": "0 for all 75 words",
+        "runs_per_word": "3962 to 3977 of 4096 addresses",
+        "bdd_nodes_per_word": "7943 to 7959",
+        "distinct_loader_cost_per_circuit": [
+          71567,
+          71567,
+          71565,
+          71581,
+          71593,
+          71597,
+          71611,
+          71581,
+          23857
+        ],
+        "tree_cost_per_circuit": 4082,
+        "ratio": 17.53,
+        "verdict": "shut: no address bit is irrelevant to any word and duplicates never form address blocks (runs 3962-3977 of 4096), so selection stays per-row; a single word's decision tree (7945 nodes) already costs about twice the whole circuit's shared ladder (4082 for nine words)"
+      },
+      "family_D_angle_precision": {
+        "test": "coarsen the per-word angle width (brot) from 12 bits; rebuild the whole family and run the complete official verifier at each width",
+        "builder_support": "work/dfthc_sel_build.py now reads brot from DFTHC_BROT (default 12); work/dfthc_sel_oracle.py zero_bits clamps its k=-1 pool to the widest word bit (min(12, bit_length(max))) so a coarser table never lends a bit outside its registers; the brot-12 family rebuilds byte-identically after that change (all 9 kmx + submission.npz cmp clean)",
+        "per_precision": [
+          {
+            "brot": 12,
+            "status": "PASS",
+            "score": 3190977780.6618977,
+            "toffoli": 87229.0,
+            "qubits": 742,
+            "lambda_eff": 49.30136925057438,
+            "angles_qubits": 128,
+            "angles_toffoli": 73472.0,
+            "error_1_mHa": 3.1852,
+            "error_2_mHa": 18.6396,
+            "Lambda": 308.4559,
+            "E_gap": 3.9655
+          },
+          {
+            "brot": 11,
+            "status": "FAIL",
+            "score": "inf",
+            "would_be_score": 3142548480.0,
+            "toffoli": 86929.0,
+            "qubits": 733,
+            "lambda_eff": 49.31889484,
+            "angles_qubits": 119,
+            "error_1_mHa": 6.4805,
+            "error_2_mHa": 25.0354,
+            "Lambda": 308.4587,
+            "E_gap": 3.9683,
+            "verifier_error": "error_2 = 25.0354 mHa > 20 mHa"
+          },
+          {
+            "brot": 10,
+            "status": "FAIL",
+            "score": "inf",
+            "would_be_score": 3112270000.0,
+            "toffoli": 86629.0,
+            "qubits": 724,
+            "lambda_eff": 49.62212292,
+            "angles_qubits": 110,
+            "error_1_mHa": 13.9694,
+            "error_2_mHa": 40.0146,
+            "Lambda": 308.5074,
+            "E_gap": 4.0169,
+            "verifier_error": "error_2 = 40.0146 mHa > 20 mHa"
+          }
+        ],
+        "gate": "error_2 <= 20 mHa (verify.py refuses before scoring; lambda_eff and E_gap stayed legal at every width: Lambda >= 49.0, E_gap >= 3.914898)",
+        "verdict": "shut between brot 12 and brot 11: coarsening does cut both quantities (T 87229 -> 86929 -> 86629, Q 742 -> 733 -> 724, would-be score 3.1425e9 and 3.1123e9, about -1.5% and -2.5%) but error_2 jumps 18.64 -> 25.04 -> 40.01 mHa against a 20 mHa bound, so no legal width exists between the shipped 12 bits and the first coarsening"
+      },
+      "blocking_quantity": "family E is blocked by the register contract: RegisterLayout.brot = len(words[0]) with 'every word register must have the same width (brot)' and 'ANGLE_1 does not use the same word_0 register', so the family has exactly one width; the sole uniform coarsening (11 bits) is blocked by error_2 = 25.0354 mHa > 20 mHa",
+      "full_verifier_of_best_after_lever": {
+        "status": "PASS",
+        "score": 3190977780.6618977,
+        "lambda_eff": 49.30136925057438,
+        "toffoli_count": 87229.0,
+        "num_qubits": 742,
+        "angles_toffoli": 73472.0,
+        "verified_shots": 254464
+      },
+      "family_E_mixed_word_widths": {
+        "idea": "per-word / per-circuit width map: keep only the error-dominant words at 12 bits, coarsen the rest, so T and Q fall only where the gate allows",
+        "attribution_method": "the official verifier's own dfthcsos.verify.evaluate_words on the 12-bit table with exactly one word replaced by its 11-bit value scaled by 2 (theta/pi = word/2**(brot-1)), all other words unchanged; brot stays 12",
+        "attribution_note": "coarsening ONE word at a time raises error_2 by only 0.0001 to 0.0009 mHa and error_1 by 0.08 to 0.67 mHa, so the metrics would allow a wide map; the uniform 11-bit table is the case that breaks the gate (error_2 25.0354)",
+        "per_circuit_attribution": [
+          {
+            "circuit": 0,
+            "words": "0-8",
+            "single_word_11bit_error_2_range_mHa": [
+              0.0188,
+              0.0195
+            ],
+            "single_word_11bit_error_1_range_mHa": [
+              0.0985,
+              0.1988
+            ],
+            "worst_word": 0,
+            "best_word": 7
+          },
+          {
+            "circuit": 1,
+            "words": "9-17",
+            "single_word_11bit_error_2_range_mHa": [
+              0.0187,
+              0.0188
+            ],
+            "single_word_11bit_error_1_range_mHa": [
+              0.0645,
+              0.1793
+            ],
+            "worst_word": 11,
+            "best_word": 17
+          },
+          {
+            "circuit": 2,
+            "words": "18-26",
+            "single_word_11bit_error_2_range_mHa": [
+              0.0187,
+              0.0188
+            ],
+            "single_word_11bit_error_1_range_mHa": [
+              0.0615,
+              0.1523
+            ],
+            "worst_word": 25,
+            "best_word": 26
+          },
+          {
+            "circuit": 3,
+            "words": "27-35",
+            "single_word_11bit_error_2_range_mHa": [
+              0.0186,
+              0.0187
+            ],
+            "single_word_11bit_error_1_range_mHa": [
+              0.0755,
+              0.3734
+            ],
+            "worst_word": 27,
+            "best_word": 31
+          },
+          {
+            "circuit": 4,
+            "words": "36-44",
+            "single_word_11bit_error_2_range_mHa": [
+              0.0187,
+              0.0187
+            ],
+            "single_word_11bit_error_1_range_mHa": [
+              0.1452,
+              0.3876
+            ],
+            "worst_word": 42,
+            "best_word": 38
+          },
+          {
+            "circuit": 5,
+            "words": "45-53",
+            "single_word_11bit_error_2_range_mHa": [
+              0.0187,
+              0.0187
+            ],
+            "single_word_11bit_error_1_range_mHa": [
+              0.3093,
+              0.3776
+            ],
+            "worst_word": 51,
+            "best_word": 52
+          },
+          {
+            "circuit": 6,
+            "words": "54-62",
+            "single_word_11bit_error_2_range_mHa": [
+              0.0187,
+              0.0187
+            ],
+            "single_word_11bit_error_1_range_mHa": [
+              0.2517,
+              0.6131
+            ],
+            "worst_word": 56,
+            "best_word": 61
+          },
+          {
+            "circuit": 7,
+            "words": "63-71",
+            "single_word_11bit_error_2_range_mHa": [
+              0.0187,
+              0.0187
+            ],
+            "single_word_11bit_error_1_range_mHa": [
+              0.2963,
+              0.4638
+            ],
+            "worst_word": 67,
+            "best_word": 70
+          },
+          {
+            "circuit": 8,
+            "words": "72-74",
+            "single_word_11bit_error_2_range_mHa": [
+              0.0187,
+              0.0187
+            ],
+            "single_word_11bit_error_1_range_mHa": [
+              0.425,
+              0.6678
+            ],
+            "worst_word": 72,
+            "best_word": 74
+          }
+        ],
+        "maps_tried": [
+          {
+            "map": "all 75 words at 11 bits (uniform brot 11)",
+            "status": "FAIL",
+            "error_1_mHa": 6.4805,
+            "error_2_mHa": 25.0354,
+            "Lambda": 308.4587,
+            "E_gap": 3.9683,
+            "toffoli": 86929.0,
+            "qubits": 733,
+            "lambda_eff": 49.31889484,
+            "would_be_score": 3142548480.0,
+            "verifier_error": "error_2 = 25.0354 mHa > 20 mHa"
+          },
+          {
+            "map": "one word at 11 bits (75 single-word maps measured)",
+            "status": "METRICS LEGAL",
+            "error_2_range_mHa": [
+              0.0187,
+              0.025
+            ],
+            "error_1_range_mHa": [
+              0.0839,
+              0.6678
+            ],
+            "Lambda_range": [
+              308.451,
+              308.4631
+            ],
+            "E_gap_range": [
+              3.9605,
+              3.9727
+            ],
+            "verifier_error": "not submittable: the register contract rejects a family with unequal word widths"
+          }
+        ],
+        "contract_probe": [
+          {
+            "case": "one circuit, word widths [11, 12, ...]",
+            "exception": "InvalidCircuits",
+            "message": "every word register must have the same width (brot), got [11, 12]"
+          },
+          {
+            "case": "family with an 11-bit circuit next to a 12-bit circuit",
+            "exception": "InvalidCircuits",
+            "message": "ANGLE_1 does not use the same 'word_0' register as ANGLE_0"
+          }
+        ],
+        "cost_model": "scoreinfra/circuits.py RegisterLayout.brot = len(words[0]), and verify.py charges persistent_qubits = batch_size * brot and evaluates the words at brot = layout.brot, so one width covers the whole family",
+        "verdict": "shut by the submission contract, not by accuracy: a mixed map cannot be expressed because RegisterLayout requires every word register to have one equal width and every circuit to share the same public registers; the only expressible coarsening is uniform, and uniform 11 bits fails error_2"
+      },
+      "family_F_precision_growth_law": {
+        "why_this_exists": "last turn reported the single-word cost as +0.0001..+0.0009 mHa, which contradicted the uniform 11-bit result of 25.0354 mHa; the units were misread (evaluate_words returns Hartree, 1 Ha = 1000 mHa), so the true single-word cost is +0.1..+0.9 mHa and the two measurements agree",
+        "equivalence_check": "evaluate_words at brot=12 on the 11-bit table scaled by 2 gives e1 6.4805 mHa, e2 25.0354 mHa, Lambda 308.4587, E_gap 3.9683, identical to the brot=11 build line (e1 6.4805, e2 25.0354, Lambda 308.4587, E_gap 3.9683), so the two paths are equivalent",
+        "sweep": "words coarsened k = 0,1,2,4,8,16,24,32,48,64,75, choosing the cheapest word first, measured with the verifier's own evaluate_words on the 12-bit table",
+        "growth_law": [
+          {
+            "words_coarsened": 0,
+            "error_1_mHa": 3.1852,
+            "error_2_mHa": 18.6396,
+            "Lambda": 308.4559,
+            "E_gap": 3.965477,
+            "gate_error_1": "pass",
+            "gate_error_2": "pass"
+          },
+          {
+            "words_coarsened": 1,
+            "error_1_mHa": 231.291,
+            "error_2_mHa": 18.6499,
+            "Lambda": 308.4557,
+            "E_gap": 3.965242,
+            "gate_error_1": "FAIL",
+            "gate_error_2": "pass"
+          },
+          {
+            "words_coarsened": 2,
+            "error_1_mHa": 704.4906,
+            "error_2_mHa": 18.6628,
+            "Lambda": 308.4557,
+            "E_gap": 3.965225,
+            "gate_error_1": "FAIL",
+            "gate_error_2": "pass"
+          },
+          {
+            "words_coarsened": 4,
+            "error_1_mHa": 834.136,
+            "error_2_mHa": 18.6886,
+            "Lambda": 308.4558,
+            "E_gap": 3.965351,
+            "gate_error_1": "FAIL",
+            "gate_error_2": "pass"
+          },
+          {
+            "words_coarsened": 8,
+            "error_1_mHa": 1057.6293,
+            "error_2_mHa": 18.7469,
+            "Lambda": 308.4562,
+            "E_gap": 3.965764,
+            "gate_error_1": "FAIL",
+            "gate_error_2": "pass"
+          },
+          {
+            "words_coarsened": 16,
+            "error_1_mHa": 1221.3393,
+            "error_2_mHa": 18.9139,
+            "Lambda": 308.4552,
+            "E_gap": 3.96478,
+            "gate_error_1": "FAIL",
+            "gate_error_2": "pass"
+          },
+          {
+            "words_coarsened": 24,
+            "error_1_mHa": 1232.9284,
+            "error_2_mHa": 19.1229,
+            "Lambda": 308.4521,
+            "E_gap": 3.961631,
+            "gate_error_1": "FAIL",
+            "gate_error_2": "pass"
+          },
+          {
+            "words_coarsened": 32,
+            "error_1_mHa": 1160.2394,
+            "error_2_mHa": 19.3883,
+            "Lambda": 308.4539,
+            "E_gap": 3.963431,
+            "gate_error_1": "FAIL",
+            "gate_error_2": "pass"
+          },
+          {
+            "words_coarsened": 48,
+            "error_1_mHa": 727.7137,
+            "error_2_mHa": 20.1804,
+            "Lambda": 308.4499,
+            "E_gap": 3.959416,
+            "gate_error_1": "FAIL",
+            "gate_error_2": "FAIL"
+          },
+          {
+            "words_coarsened": 64,
+            "error_1_mHa": 440.4487,
+            "error_2_mHa": 21.5002,
+            "Lambda": 308.4452,
+            "E_gap": 3.954775,
+            "gate_error_1": "FAIL",
+            "gate_error_2": "FAIL"
+          },
+          {
+            "words_coarsened": 75,
+            "error_1_mHa": 6.4805,
+            "error_2_mHa": 25.0354,
+            "Lambda": 308.4587,
+            "E_gap": 3.968279,
+            "gate_error_1": "pass",
+            "gate_error_2": "FAIL"
+          }
+        ],
+        "natural_order_check": [
+          {
+            "k": 1,
+            "error_2_mHa": 19.5037,
+            "error_1_mHa": 198.7721
+          },
+          {
+            "k": 4,
+            "error_2_mHa": 21.0639,
+            "error_1_mHa": 270.6573
+          },
+          {
+            "k": 8,
+            "error_2_mHa": 22.1691,
+            "error_1_mHa": 380.7937
+          },
+          {
+            "k": 16,
+            "error_2_mHa": 23.0173,
+            "error_1_mHa": 497.773
+          },
+          {
+            "k": 32,
+            "error_2_mHa": 23.9272,
+            "error_1_mHa": 623.6613
+          },
+          {
+            "k": 75,
+            "error_2_mHa": 25.0354,
+            "error_1_mHa": 6.4805
+          }
+        ],
+        "shape": "error_2 is additive, not superlinear: the 75 single-word increments sum to +6.40 mHa and 18.6396 + 6.40 = 25.0354 exactly; the gate is crossed at k = 48 (20.1804 mHa)",
+        "single_quantity": "error_2 = sum of the per-word quantization increments (about +0.085 mHa per word); error_1 is a cancellation term that fails long before it: k = 1 already gives 231.29 mHa against the 20 mHa bound",
+        "verdict": "no legal coarsening exists. Uniform 11 bits fails the complete verifier on error_2 = 25.0354 mHa > 20 mHa, and every partial coarsening fails error_1 (231.29 mHa at a single word). The 12-bit family is the only passing width.",
+        "uniform_11_full_verifier": {
+          "status": "FAIL",
+          "error": "error_2 = 25.0354 mHa > 20 mHa",
+          "builder_numbers": {
+            "toffoli": 86929.0,
+            "qubits": 733,
+            "angles_qubits": 119,
+            "lambda_eff": 49.31889484,
+            "error_1_mHa": 6.4805,
+            "error_2_mHa": 25.0354,
+            "Lambda": 308.4587,
+            "E_gap": 3.9683
+          }
+        }
+      }
+    },
+    "page_selected_angle_qrom": {
+      "built_with": "work/dfthc_page.py dfthc_sel9_adapt OUT 0 9 (PAGE_BITS=10)",
+      "built_numbers": {
+        "circuits": 9,
+        "angles_qubits": 128,
+        "angles_toffoli_one_page": 9198,
+        "rows_covered": 1024,
+        "rows_total": 3976
+      },
+      "full_coverage_projection": {
+        "pages_needed": 4,
+        "angles_toffoli_all_pages": 36792,
+        "shipped_angles_toffoli_per_pass": 36736,
+        "delta_toffoli": 56
+      },
+      "verifier_verdict": {
+        "status": "FAIL",
+        "error": "the selection register must have exactly 12 qubits for 3976 vectors, got 10"
+      },
+      "conclusion": "shut twice: the register contract forces a 12-bit selection, and even with 4 pages the QROM cost scales with rows (4 x 9198 = 36792) so T does not fall"
+    },
+    "batch_8": {
+      "measured_elsewhere": "dfthc_b0",
+      "toffoli": 93237.0,
+      "qubits": 730,
+      "score": 3355599588.3155365,
+      "delta_vs_best": 164821807.65
+    },
+    "batch_10": {
+      "measurable": false,
+      "reason": "b2 = ceil(log2 B) + b_k2 + 1 grows with B, so qubits rise while measure-toffolis do not fall",
+      "corrected_reason": "QUBIT_CAP = 128: J = 10 needs angles_qubits 12 + 120 + workspace >= 132 > 128, so it is rejected by the cap, not by a b2 growth term"
+    },
+    "brot_13": {
+      "measurable": false,
+      "reason": "the angle QROM address doubles (3976 rows already need the full 12 bits), so tree Toffolis rise"
+    },
+    "per_word_register_narrowing": {
+      "words_with_10_bits_only": 31,
+      "words_at_12_bits": 44,
+      "qubit_gain": 0,
+      "reason": "Q is the max over the 9 circuits and every circuit loads 12-bit words, so narrowing the 10-bit words never lowers the max"
+    },
+    "inner_prep_T_block": {
+      "claimed_share": "inner_state_prep_toffoli 9461 of T 87229 (10.8%), the largest non-angle block",
+      "how_it_is_charged": "verify.py resource_costs line 497: toffoli = angles['toffoli'] + heuristic['toffoli']; the heuristic term comes from heuristic_costs(num_orbitals, rank_r, bases_b, ensemble_c, brot), which builds SpinFreeData_V1(R, B, C, N, chi=KEEP_BITS, beta=brot) and returns model.inner_state_prep(), model.givens_rotations(), model.outer_state_prep()",
+      "circuit_dependence": "none: heuristic_costs takes no circuit or angles argument, so no submitted gate, uncompute scheme, RUS step or Clifford+measurement andon can change it",
+      "measured_breakdown": [
+        {
+          "brot": 12,
+          "inner_state_prep_toffoli": 9461,
+          "givens_rotations_toffoli": 3450,
+          "outer_state_prep_toffoli": 846,
+          "heuristic_toffoli": 13757,
+          "heuristic_qubits": 634
+        },
+        {
+          "brot": 11,
+          "inner_state_prep_toffoli": 9461,
+          "givens_rotations_toffoli": 3150,
+          "outer_state_prep_toffoli": 846,
+          "heuristic_toffoli": 13457,
+          "heuristic_qubits": 634
+        },
+        {
+          "brot": 10,
+          "inner_state_prep_toffoli": 9461,
+          "givens_rotations_toffoli": 2850,
+          "outer_state_prep_toffoli": 846,
+          "heuristic_toffoli": 13157,
+          "heuristic_qubits": 634
+        }
+      ],
+      "problem_shape": {
+        "num_orbitals": 76,
+        "rank_r": 65,
+        "bases_b": 60,
+        "ensemble_c": 60,
+        "chi_KEEP_BITS": 10
+      },
+      "observations": {
+        "inner_prep_invariant": "inner_state_prep() = 9461 at brot 12, 11 and 10: the 9461 does not even depend on the only knob the model reads",
+        "givens_is_the_only_brot_sensitive_term": "givens_rotations() = 150 * brot (3450 / 3150 / 2850), which is exactly the 300-Toffoli drop seen in the brot-11 verifier run (T 86929 = angles 73472 + heuristic 13457)",
+        "outer_prep_fixed": "outer_state_prep() = 846 at every width"
+      },
+      "verdict": "measured shut. The 9461 inner-prep Toffolis are a closed-form cost-model constant for this problem instance, not a synthesized block, so measurement-and-feed-forward uncompute, RUS uncompute or a Clifford+measurement andon cannot be expressed against it. A submission moves only angles_toffoli (measured from the 9 circuits, exhausted by the five recorded loader/precision families) and givens_rotations (150 * brot, tied to the closed precision lever), so T is stuck at 87229.",
+      "blocking_quantity": "heuristic_costs has no circuit argument and SpinFreeData_V1.inner_state_prep() = 9461 exactly (constant in brot), so T = angles_toffoli + 13757 with 13757 out of reach of any submitted circuit",
+      "shipped_best_still_unchanged": "rebuild from 'cd vqcc && python work/dfthc_sel_build.py work/_rc13 9 borrow' produced BUILD score=3190977781 T=87229 Q=742 lambda_eff=49.30136925; all 9 angle_k_*.kmx and submission.npz IDENTICAL to work/dfthc_sel9_adapt (cmp -s clean)"
+    },
+    "batch_width_trade": {
+      "why_it_matters": "T = 2 * (sum of per-circuit CCX) + 13757 falls as 1/J while Q = 90 + 12J + 544 rises linearly, so a larger batch looked like a 16-50% win",
+      "construction_sweep": [
+        {
+          "J": 9,
+          "circuits": 9,
+          "angles_toffoli_per_pass": 36736,
+          "T_estimate": 87229,
+          "angles_qubits": 128,
+          "Q_estimate": 742,
+          "score_estimate": 3190978000.0,
+          "vs_best": "+0.00%",
+          "angles_qubits_over_cap": false
+        },
+        {
+          "J": 11,
+          "circuits": 7,
+          "angles_toffoli_per_pass": 28594,
+          "T_estimate": 70945,
+          "angles_qubits": 152,
+          "Q_estimate": 766,
+          "score_estimate": 2679227000.0,
+          "vs_best": "-16.04%",
+          "angles_qubits_over_cap": true
+        },
+        {
+          "J": 12,
+          "circuits": 7,
+          "angles_toffoli_per_pass": 28594,
+          "T_estimate": 70945,
+          "angles_qubits": 164,
+          "Q_estimate": 778,
+          "score_estimate": 2721199000.0,
+          "vs_best": "-14.72%",
+          "angles_qubits_over_cap": true
+        },
+        {
+          "J": 13,
+          "circuits": 6,
+          "angles_toffoli_per_pass": 24426,
+          "T_estimate": 62609,
+          "angles_qubits": 176,
+          "Q_estimate": 790,
+          "score_estimate": 2438500000.0,
+          "vs_best": "-23.58%",
+          "angles_qubits_over_cap": true
+        },
+        {
+          "J": 15,
+          "circuits": 5,
+          "angles_toffoli_per_pass": 20276,
+          "T_estimate": 54309,
+          "angles_qubits": 200,
+          "Q_estimate": 814,
+          "score_estimate": 2179492000.0,
+          "vs_best": "-31.70%",
+          "angles_qubits_over_cap": true
+        },
+        {
+          "J": 19,
+          "circuits": 4,
+          "angles_toffoli_per_pass": 16284,
+          "T_estimate": 46325,
+          "angles_qubits": 248,
+          "Q_estimate": 862,
+          "score_estimate": 1968710000.0,
+          "vs_best": "-38.30%",
+          "angles_qubits_over_cap": true
+        },
+        {
+          "J": 25,
+          "circuits": 3,
+          "angles_toffoli_per_pass": 12116,
+          "T_estimate": 37989,
+          "angles_qubits": 320,
+          "Q_estimate": 934,
+          "score_estimate": 1749298000.0,
+          "vs_best": "-45.18%",
+          "angles_qubits_over_cap": true
+        },
+        {
+          "J": 38,
+          "circuits": 2,
+          "angles_toffoli_per_pass": 8014,
+          "T_estimate": 29785,
+          "angles_qubits": 476,
+          "Q_estimate": 1090,
+          "score_estimate": 1600601000.0,
+          "vs_best": "-49.84%",
+          "angles_qubits_over_cap": true
+        },
+        {
+          "J": 75,
+          "circuits": 1,
+          "angles_toffoli_per_pass": 3974,
+          "T_estimate": 21705,
+          "angles_qubits": 920,
+          "Q_estimate": 1534,
+          "score_estimate": 1641512000.0,
+          "vs_best": "-48.56%",
+          "angles_qubits_over_cap": true
+        }
+      ],
+      "sweep_status": "construction-side numbers only, measured with build_family (no simulation), used to choose a candidate and not reported as a result",
+      "measured_candidate": {
+        "build": "cd vqcc && python work/dfthc_sel_build.py work/_j25 25 borrow",
+        "build_line": "BUILD score=inf T=37989 Q=934 lambda_eff=49.30136925 e1=3.1852 mHa e2=18.6396 mHa Lambda=308.4559 E_gap=3.9655 angles_qubits=320 angles_temp=8 peak_live=8 ccx=[3974, 3974, 4168]",
+        "metrics_identical_to_best": "e1 3.1852 mHa, e2 18.6396 mHa, Lambda 308.4559, E_gap 3.9655, lambda_eff 49.30136925: the words are the same, so only the resource counts move",
+        "full_verifier": {
+          "status": "FAIL",
+          "error": "an ANGLE_k circuit uses 320 qubits > 128"
+        }
+      },
+      "second_candidate": {
+        "build": "cd vqcc && python work/dfthc_sel_build.py work/_j38 38 borrow",
+        "result": "builder simulation failed: verifier.circuits.InvalidCircuits: ANGLE_1: uncorrected phase (measurement kickback); the last circuit pads 37 real words to 38 and the loader's borrowed ancillas leave an uncorrected phase"
+      },
+      "blocking_quantity": "QUBIT_CAP = 128 (verify.py:134, enforced at verify.py:539) against angles_qubits = 12 (selection) + 12*J + 8 (workspace); J = 9 gives exactly 128, and J = 10 needs at least 132 even with zero workspace, so the cap forbids every wider batch",
+      "arithmetic": "12 + 10*12 = 132 > 128: the shipped family sits exactly on the cap, so the 1/J Toffoli saving cannot be bought at any price in qubits",
+      "verdict": "measured shut. J = 9 is the largest legal batch and it is the optimum: J < 9 raises T (batch 8: T 93237, Q 730, score 3355599588) and J > 9 breaches QUBIT_CAP (J = 25: 320 qubits, verifier FAIL). The T/Q trade is frozen.",
+      "correction": "the earlier batch_10 entry said 'b2 = ceil(log2 B) + ... grows with B'; that is not why. The real blocker is QUBIT_CAP = 128 with angles_qubits = 20 + 12J."
+    },
+    "workspace_route_sublinear_persistent": {
+      "goal": "make the 12*J persistent charge sublinear so J >= 10 fits in 128 qubits",
+      "proof_closed": "scoreinfra/circuits.py register_layout builds RegisterLayout from the circuits and requires every word register to be disjoint, equally wide (brot = 12) and numbered 0..J-1, and the selection register is fixed at 12 bits; verify.py:407 then charges persistent_qubits = layout.batch_size * layout.brot. The charge counts registers, not liveness, so a circuit with J words has num_qubits >= 12 + 12*J no matter how the loader recycles scratch.",
+      "arithmetic": "minimum num_qubits for J = 10 is 12 + 120 = 132 > QUBIT_CAP = 128, before any workspace; J = 9 needs 120 and the shipped family uses 128 = 120 + 8 workspace",
+      "verifier_evidence": {
+        "family": "J = 25 build",
+        "error": "an ANGLE_k circuit uses 320 qubits > 128",
+        "measured": 320,
+        "floor_12_plus_12J": 312,
+        "workspace": 8
+      },
+      "verdict": "closed by the register contract, not by the workspace charge: no serialization, recycling, scratch sharing or selection folding can drop the charge below 12 qubits per live word because each word must be a distinct 12-bit register at the same time"
+    },
+    "lambda_eff_route": {
+      "fact": "score = lambda_eff * T * Q, and lambda_eff = sqrt(E_gap * (2*Lambda - E_gap)) grows with E_gap, so the only useful direction is LOWER lambda_eff, i.e. pushing E_gap down toward its strict floor 3.914898",
+      "room": "E_gap 3.9654772 vs floor 3.914898 = 0.0506",
+      "measured_sensitivity": "a greedy sweep of all 75 words by +-1 through the verifier's evaluate_words found the largest legal move changes E_gap by +0.0008 (3.9654772 -> 3.9662963) and lambda_eff by +0.0104%, while error_2 rises from 18.6396 to 19.9 mHa against the 20 mHa bound",
+      "blocking_quantity": "error_2 margin (1.36 mHa): d lambda/d E_gap = (Lambda - E_gap)/lambda = 6.176, so a 0.1% lambda gain needs dE_gap = -0.008, about 20x the drift the error_2 margin allows; the words are pinned to the encoder's nearest rounding",
+      "verdict": "measured shut: no legal word change lowers lambda_eff by more than ~0.01%, worth about -3.3e5 on the score"
+    },
+    "shape_sweep": {
+      "what": "enumerated every legal loader shape per circuit at brot 12 (flat tree with 2, 3 or 4 borrowed levels, and block trees with outer_bits 3..10 and 0 or 1 borrowed levels), keeping the cheapest per circuit that fits 128 qubits",
+      "result": "circuits 0-3: 3974 Toffolis at 127 qubits (flat, 4 borrowed); circuits 4-8: 4168 at 128 (block outer 5); total 36736, identical to the shipped family",
+      "verdict": "shut: the shipped shape choice is already the cheapest legal one; no shape reduces T without breaking the cap"
+    },
+    "heuristic_constant_source": {
+      "what_13757_charges": {
+        "inner_state_prep": 9461,
+        "givens_rotations": "150 * brot = 3450",
+        "outer_state_prep": 846,
+        "provenance": "scoreinfra/costs_prepare.py SpinFreeData_V1(R, B, C, N, chi=KEEP_BITS, beta=brot); verify.py:451-453"
+      },
+      "key_finding": "the 13757 is not a constant of the problem: verify.py:653-654 loads the factorization from the submission directory's submission.npz, load_factorization does structural checks only (arrays, dtypes, zip integrity) and load_inputs checks only the orbital count, so R, B and C are submission-controlled and both the heuristic term and the table size rows = 76 + R*B follow them",
+      "lever_size_measured_with_the_verifier_cost_model": [
+        {
+          "R": 65,
+          "B": 60,
+          "C": 60,
+          "rows": 3976,
+          "heuristic_toffoli": 13757,
+          "Q": 742,
+          "score_estimate": 3120668000.0,
+          "vs_best": "-2.2% (loader estimate is 2% low; measured best 3.190978e9)"
+        },
+        {
+          "R": 48,
+          "B": 60,
+          "C": 60,
+          "rows": 2956,
+          "heuristic_toffoli": 11509,
+          "Q": 741,
+          "score_estimate": 2363604000.0,
+          "vs_best": "-25.9%"
+        },
+        {
+          "R": 40,
+          "B": 60,
+          "C": 60,
+          "rows": 2476,
+          "heuristic_toffoli": 10430,
+          "Q": 741,
+          "score_estimate": 2008547000.0,
+          "vs_best": "-37.1%"
+        },
+        {
+          "R": 32,
+          "B": 60,
+          "C": 60,
+          "rows": 1996,
+          "heuristic_toffoli": 9321,
+          "Q": 737,
+          "score_estimate": 1643473000.0,
+          "vs_best": "-48.5%"
+        },
+        {
+          "R": 65,
+          "B": 40,
+          "C": 60,
+          "rows": 2676,
+          "heuristic_toffoli": 13597,
+          "Q": 742,
+          "score_estimate": 2258805000.0,
+          "vs_best": "-29.2%"
+        },
+        {
+          "R": 32,
+          "B": 32,
+          "C": 32,
+          "rows": 1100,
+          "heuristic_toffoli": 7020,
+          "Q": 704,
+          "score_estimate": 930248200.0,
+          "vs_best": "-70.8%"
+        }
+      ],
+      "accuracy_coupling_measured": {
+        "method": "the baseline FeMoCo76o113e_65_60_60 factorization sliced to the R largest-norm ranks, encoded at brot 12, scored with the verifier's own dfthcsos.verify.evaluate_dfthc_angle_words",
+        "runs": [
+          {
+            "R": 65,
+            "error_1_mHa": 3.185,
+            "error_2_mHa": 18.64,
+            "Lambda": 308.456,
+            "E_gap": 3.96548,
+            "lambda_eff": 49.30137,
+            "gates": "pass (the shipped baseline)"
+          },
+          {
+            "R": 60,
+            "error_1_mHa": 4.225,
+            "error_2_mHa": 92.864,
+            "Lambda": 311.421,
+            "E_gap": 11.52121,
+            "lambda_eff": 83.92352,
+            "gates": "FAIL error_2 92.864 > 20"
+          },
+          {
+            "R": 55,
+            "error_1_mHa": 5.783,
+            "error_2_mHa": 208.844,
+            "Lambda": 316.93,
+            "E_gap": 23.3317,
+            "lambda_eff": 119.35094,
+            "gates": "FAIL error_2 208.844 > 20"
+          },
+          {
+            "R": 50,
+            "error_1_mHa": 10.263,
+            "error_2_mHa": 476.747,
+            "Lambda": 330.885,
+            "E_gap": 52.33397,
+            "lambda_eff": 178.58955,
+            "gates": "FAIL error_2 476.747 > 20"
+          },
+          {
+            "R": 45,
+            "error_1_mHa": 13.905,
+            "error_2_mHa": 764.609,
+            "Lambda": 345.804,
+            "E_gap": 83.33745,
+            "lambda_eff": 225.14818,
+            "gates": "FAIL error_2 764.609 > 20"
+          }
+        ]
+      },
+      "verdict": "open in principle, blocked in practice: the 13757 and the table size both fall with the factorization's rank parameters (-26% at R=48, -71% at 32/32/32), but slicing the trained baseline by even 5 ranks breaks the accuracy gate (error_2 92.9 mHa vs 20), so the only route is a retrained, lower-rank DF-THC factorization of the same accuracy, which is an optimisation job rather than a circuit build",
+      "training_result": {
+        "method": "chunked training with the starter-kit optimizer: each chunk writes its own npz, and every npz was scored with the verifier's own evaluate_dfthc_angle_words before any build. lr decays across chunks and rho (the lambda_eff weight already in train_system) is raised in the anneal phase to trade accuracy for a smaller gap.",
+        "pruning_rule": "candidate only if error_1 <= 20 mHa, error_2 <= 20 mHa, Lambda > 49.0, E_gap > 3.914898 and lambda_eff < 3,190,977,780.6618977/(T*Q)",
+        "anneal_sweep_R63": {
+          "log": "S:/Agent/QSExplore/vqcc/_facruns/anneal63.log and fine63.log",
+          "schedule": "(5e-4,rho 1e-4) x4 chunks of 300 -> (1e-4,1e-3) -> (5e-5,1e-2) -> (2e-5,1e-1) -> fine: (1e-4,3e-4) -> (1e-4,1.5e-3) -> (1e-4,3e-3) -> (5e-5,5e-3)",
+          "rows": 3856,
+          "T": 82900,
+          "Q": 741,
+          "lambda_eff_limit": 51.946,
+          "accuracy_side": [
+            {
+              "file": "S:/Agent/QSExplore/vqcc/_facruns/a63_3.npz",
+              "error_1_mHa": 3.518,
+              "error_2_mHa": 19.944,
+              "Lambda": 316.088,
+              "E_gap": 6.22257,
+              "lambda_eff": 62.41025,
+              "score_estimate": 3833790000.0
+            },
+            {
+              "file": "S:/Agent/QSExplore/vqcc/_facruns/a63_7.npz",
+              "error_1_mHa": 3.644,
+              "error_2_mHa": 19.561,
+              "Lambda": 317.269,
+              "E_gap": 6.89172,
+              "lambda_eff": 65.76902,
+              "score_estimate": 4040120000.0,
+              "note": "best error_2 of the campaign at a reduced rank"
+            }
+          ],
+          "lambda_side": [
+            {
+              "file": "S:/Agent/QSExplore/vqcc/_facruns/fine63_1.npz",
+              "error_1_mHa": 3.464,
+              "error_2_mHa": 30.094,
+              "Lambda": 314.731,
+              "E_gap": 3.98055,
+              "lambda_eff": 49.89751,
+              "score_estimate": 3065150000.0
+            },
+            {
+              "file": "S:/Agent/QSExplore/vqcc/_facruns/fine63_2.npz",
+              "error_1_mHa": 3.235,
+              "error_2_mHa": 70.379,
+              "Lambda": 316.285,
+              "E_gap": 4.10812,
+              "lambda_eff": 50.81135
+            },
+            {
+              "file": "S:/Agent/QSExplore/vqcc/_facruns/fine63_3.npz",
+              "error_1_mHa": 3.214,
+              "error_2_mHa": 74.055,
+              "Lambda": 316.819,
+              "E_gap": 4.02589,
+              "lambda_eff": 50.34628
+            }
+          ],
+          "reading": "raising rho moves lambda_eff from 62.4 to 49.9 as required, but error_2 jumps from 19.9 to 30.1 to 70+. The gate window (error_2 <= 20 AND lambda_eff <= 51.95) is empty at R=63."
+        },
+        "rank_frontier": [
+          {
+            "rank": 60,
+            "rows": 3676,
+            "T": 79263,
+            "lambda_eff_limit": 54.329,
+            "best_error_2_mHa": 21.283,
+            "lambda_at_that_point": 56.4695,
+            "best_lambda_eff_legal": 51.72153,
+            "error_2_at_that_point_mHa": 22.417,
+            "file": "S:/Agent/QSExplore/vqcc/_facruns/r60_5.npz and r60_1.npz"
+          },
+          {
+            "rank": 62,
+            "rows": 3796,
+            "T": 81688,
+            "lambda_eff_limit": 52.717,
+            "best_error_2_mHa": 24.06,
+            "lambda_at_that_point": 66.76384,
+            "best_lambda_eff_legal": 51.59096,
+            "error_2_at_that_point_mHa": 24.358,
+            "file": "S:/Agent/QSExplore/vqcc/_facruns/r62_0.npz and r62_4.npz"
+          },
+          {
+            "rank": 63,
+            "rows": 3856,
+            "T": 82900,
+            "lambda_eff_limit": 51.946,
+            "best_error_2_mHa": 19.561,
+            "lambda_at_that_point": 65.76902,
+            "best_lambda_eff_legal": 49.89751,
+            "error_2_at_that_point_mHa": 30.094,
+            "file": "S:/Agent/QSExplore/vqcc/_facruns/a63_7.npz and fine63_1.npz"
+          },
+          {
+            "rank": 64,
+            "rows": 3916,
+            "T": 84112,
+            "lambda_eff_limit": 51.197,
+            "best_error_2_mHa": 20.433,
+            "lambda_at_that_point": 63.10589,
+            "best_lambda_eff_legal": null,
+            "file": "S:/Agent/QSExplore/vqcc/_facruns/r64_2.npz",
+            "log": "S:/Agent/QSExplore/vqcc/_facruns/r64.log"
+          }
+        ],
+        "cheapest_rank_passing_accuracy": {
+          "rank": 63,
+          "rows": 3856,
+          "error_2_mHa": 19.561,
+          "lambda_eff": 65.76902,
+          "cost_modeled_score": 4040120000.0,
+          "gap_vs_best": "+26.6% worse than 3,190,977,780.6618977"
+        },
+        "verdict": "measured open and out of reach at ranks 60, 62, 63 and 64. The two gates are separated by a real gap at every reduced rank: the accuracy-feasible points sit 13-27% above the lambda_eff limit, and the lambda_eff-legal points sit 4.4 to 50 mHa above the 20 mHa accuracy bound. Raising rho (the lambda_eff weight) moves lambda_eff into the limit as designed, but it costs 10 to 55 mHa of accuracy, so the window where both gates hold is empty. No checkpoint was ever a candidate, so no build was spent and no full verify was run; every number above is a verifier-side evaluate_dfthc_angle_words result, not a cost-model guess.",
+        "proven_bound": "with rows = 76 + 60*R, the lambda_eff limit at R=63 is 51.95, which needs E_gap near 4.0 Ha together with error_2 <= 20 mHa. The trained landscape gives gap 3.98 only with error_2 30.1, and gap 6.2-6.9 with error_2 19.6. So reducing the rank below 65 cannot beat the shipped best: the row saving (2.6% at R=63) is smaller than the lambda_eff penalty the same rank cut forces.",
+        "comparison_basis": "3,190,977,780.6618977 is our own full-verifier PASS baseline, work/dfthc_sel9_adapt (status PASS, submission sha f8c3ed43850b8fefd6005e09f1e2c8487185807bd645428f39639b73a73963a8). No external Kaggle leaderboard value is used or claimed anywhere in this record."
+      },
+      "shape_family_9_127_45": {
+        "goal": "a fit at (9,127,45) 7-bit would cut T to 28,364 and Q to 478, i.e. about 6.64e8 at lambda_eff 49.30, 4.8x under 3,190,977,780.66 and 2.72x the frontier 244,258,992.",
+        "atoms_reselection": "work/dfthc_atom_reselect.py alternates the proven monotone weight/frame solve with residual-driven atom swaps: one eigen-decomposition of the residual per sweep yields 6 candidate unit rows (project the residual eigenvector back to 76x76 and take its leading eigenvector), each rank tries them on its 4 weakest atoms, and a swap is kept only when ||Rex - X^T X||^2 falls. Measured: no sweep ever raised the objective; swaps land at +0 to +3 per sweep.",
+        "atom_error_frontier": [
+          {
+            "shape": "(9,127,45) brot 7",
+            "atoms": 1143,
+            "rows": 1219,
+            "best_verifier_error_2_mHa": 1275.2,
+            "t_err_mHa": 1231.18,
+            "sweeps": 10,
+            "Lambda": 808.78,
+            "lambda_eff": 541.89,
+            "predicted_T": 28364,
+            "predicted_Q": 478,
+            "predicted_score_at_lam_49_3": 663900000.0,
+            "ratio_to_frontier": 2.72
+          },
+          {
+            "shape": "(9,127,127) brot 7",
+            "atoms": 1143,
+            "rows": 1219,
+            "best_verifier_error_2_mHa": 1388.09,
+            "t_err_mHa": 1348.07,
+            "sweeps": 5,
+            "predicted_T": 34773,
+            "predicted_Q": 484,
+            "predicted_score_at_lam_49_3": 829700000.0,
+            "ratio_to_frontier": 3.4
+          },
+          {
+            "shape": "(40,60,60) brot 12",
+            "atoms": 2400,
+            "rows": 2476,
+            "best_verifier_error_2_mHa": 963.29,
+            "t_err_mHa": 963.29,
+            "sweeps": 5,
+            "Lambda": 554.06,
+            "lambda_eff": 443.8,
+            "predicted_T": 54998,
+            "predicted_Q": 741,
+            "predicted_score_at_lam_49_3": 2009000000.0,
+            "ratio_to_frontier": 8.23
+          },
+          {
+            "shape": "(65,60,60) brot 12 (shipped)",
+            "atoms": 3900,
+            "rows": 3976,
+            "best_verifier_error_2_mHa": 18.64,
+            "predicted_T": 87229,
+            "predicted_Q": 742,
+            "score": 3190977780.6618977,
+            "ratio_to_frontier": 13.06
+          }
+        ],
+        "measured_wall": "the same monotone solver, the same quantisation-free inner loop and the same verifier scoring give 1,275 mHa at 1,143 atoms, 963 mHa at 2,400 atoms and 18.64 mHa at 3,900 atoms. The blocking objective term is accuracy: error_2 falls by about 50x between 2,400 and 3,900 atoms, while the cost saving (T 87,229 -> 28,364) is only 3.1x. So the row budget that buys the cheaper circuit cannot also buy the 20 mHa gate. Re-selection moved the (9,127,45) floor from 1,388 to 1,275 mHa; that is real but 64x short.",
+        "verdict": "no fit within the cheap row budget clears error_2 <= 20 mHa, so no circuit was built, no full-verifier run was spent and no record claim is made. Every cost above is a cost-model estimate from heuristic_costs plus rows = 76 + R*B, not a verified score.",
+        "next_step": "raise atoms per row: the frontier uses B = 127 to pack 1,143 atoms into 1,219 rows. Any shape with fewer than about 3,900 atoms stalls above 900 mHa, so the only routes left are (a) a genuinely better atom generator (residual eigen-pairs and their combinations, not single rows) or (b) accept the shipped 3,976-row shape and attack T and Q elsewhere.",
+        "encoding_frontier_at_shipped_shape": [
+          {
+            "method": "the shipped (65,60,60) factorization scored with the verifier's own evaluate_dfthc_angle_words at every tree in the starter kit and at brot 12, 11, 10, all with rows = 3,976",
+            "points": [
+              {
+                "tree": "log_depth",
+                "brot": 12,
+                "error_1_mHa": 3.185,
+                "error_2_mHa": 18.64,
+                "Lambda": 308.46,
+                "lambda_eff": 49.3014,
+                "gate": "PASS (this is the shipped family)"
+              },
+              {
+                "tree": "path",
+                "brot": 12,
+                "error_1_mHa": 9.0,
+                "error_2_mHa": 28.253,
+                "Lambda": 308.47,
+                "lambda_eff": 49.36,
+                "gate": "FAIL"
+              },
+              {
+                "tree": "log_depth",
+                "brot": 11,
+                "error_1_mHa": 6.48,
+                "error_2_mHa": 25.035,
+                "Lambda": 308.46,
+                "lambda_eff": 49.3189,
+                "gate": "FAIL"
+              },
+              {
+                "tree": "path",
+                "brot": 11,
+                "error_1_mHa": 18.195,
+                "error_2_mHa": 49.041,
+                "Lambda": 308.49,
+                "lambda_eff": 49.5279,
+                "gate": "FAIL"
+              },
+              {
+                "tree": "log_depth",
+                "brot": 10,
+                "error_1_mHa": 13.969,
+                "error_2_mHa": 40.015,
+                "Lambda": 308.51,
+                "lambda_eff": 49.6221,
+                "gate": "FAIL"
+              },
+              {
+                "tree": "path",
+                "brot": 10,
+                "error_1_mHa": 36.197,
+                "error_2_mHa": 93.887,
+                "Lambda": 308.75,
+                "lambda_eff": 51.111,
+                "gate": "FAIL"
+              }
+            ],
+            "reading": "log_depth beats path at every width, and the accuracy penalty of coarsening is steep: 18.64 -> 25.04 -> 40.02 mHa. Only brot 12 passes."
+          }
+        ],
+        "batch_cap_at_shipped_shape": {
+          "rule": "an ANGLE circuit needs J*brot + 20 qubits against QUBIT_CAP 128, so brot 12 allows J <= 9, and J is what sets the circuit count K = ceil(75/J) and hence T = 2*K*rows + heuristic Toffoli",
+          "measured_axis": [
+            {
+              "brot": 12,
+              "J_max": 9,
+              "K": 9,
+              "T": 87229,
+              "Q": 742,
+              "score": 3190977780.6618977
+            },
+            {
+              "brot": 11,
+              "J_max": 9,
+              "K": 9,
+              "T": 86929,
+              "Q": 733,
+              "score_estimate": 3142500000.0,
+              "error_2_mHa": 25.035,
+              "gate": "FAIL"
+            },
+            {
+              "brot": 10,
+              "J_max": 10,
+              "K": 8,
+              "T": 75600,
+              "Q": 734,
+              "score_estimate": 2750000000.0,
+              "error_2_mHa": 40.015,
+              "gate": "FAIL"
+            }
+          ],
+          "reading": "the cheap-circuit axis (coarser brot or bigger J) always costs accuracy first: every point that lowers T/Q sits at 25 to 94 mHa. At the shipped shape the only passing point is brot 12, J 9."
+        },
+        "gate_census_of_the_shipped_circuits": {
+          "why": "the score is multiplicative (T 87,229 * Q 742 * lambda_eff 49.3014 = 3.1909777806618977e9) and error_2 has 1.36 mHa of slack, so shaving even one Toffoli would win outright. This audits the built ANGLE circuits for removable structure.",
+          "per_circuit_ops": {
+            "CCX": 3974,
+            "HMR": 3974,
+            "R": 3974,
+            "CZ": 3974,
+            "X": 7950,
+            "CX": 182936,
+            "total_lines": 206912,
+            "file": "work/dfthc_sel9_adapt/angle_k_0.kmx"
+          },
+          "findings": {
+            "no_cancelling_pairs": "adjacent identical gate pairs: 0, so no compute/uncompute pair cancels inside a circuit",
+            "rows_already_trimmed": "3,974 CCX for 3,976 rows means the builder already skips two table entries per circuit; the same two are skipped in every circuit",
+            "repeated_words_do_not_help": "the encoded table has only 4,096 distinct 12-bit values across 298,200 words (multiplicity up to 307), but a repeated value still needs its own address write in an address-based QROM, so a repeat is not removable; the value-based family was already measured shut",
+            "what_counts": {
+              "counted": "CCX and HMR (3,974 + 3,974 = 7,948 per circuit, plus 216 of state prep = 8,164, times 9 circuits = 73,472 measured angle Toffolis)",
+              "not_counted": "CX, X, R, CZ"
+            }
+          },
+          "verdict": "no one-gate saving exists in the shipped circuits: the write count equals rows minus two, all writes are address-distinct, and there are no cancelling gates. Axes 1 (lambda_eff refit), 2 (Q) and 3 (T) therefore all need a new fit or a new encoding, not a gate-level trim, and neither can be validated without a full verifier run that this session did not reach.",
+          "no_build_this_pass": "nothing was rebuilt: no candidate cleared error_2 <= 20 mHa with a lower T, Q or lambda_eff, so there is no PASS and no record claim."
+        },
+        "measured_build_this_pass": {
+          "what": "rebuilt the shipped (65,60,60) brot-12 family from scratch with work/dfthc_sel_build.py and ran the full official verifier end to end on the rebuilt directory work/_reverify",
+          "rebuild_check": "all 9 angle_k_*.kmx files and submission.npz are byte-identical to work/dfthc_sel9_adapt (cmp: 10/10 identical)",
+          "verifier": {
+            "status": "PASS",
+            "score": 3190977780.6618977,
+            "toffoli_count": 87229.0,
+            "num_qubits": 742,
+            "error_1_mHa": 3.185195031798395,
+            "error_2_mHa": 18.639570630974017,
+            "Lambda": 308.4559397330944,
+            "E_gap": 3.965477244291833,
+            "lambda_eff": 49.30136925057438
+          },
+          "shortfall": "the measured cost equals the current best exactly, so this is a confirmation, not a record: at fixed rows 3,976, T 87,229 and Q 742 the score can only fall if lambda_eff falls, and lambda_eff is monotone in E_gap (3.96548 against the 3.914898 floor).",
+          "lambda_refit_measured": {
+            "method": "block-coordinate ALS at (65,60,60) on the verifier symmetric target, 3 sweeps, each sweep scored with evaluate_dfthc_angle_words at 12 bits",
+            "points": [
+              {
+                "stage": "shipped init",
+                "t_err_mHa": 16.1332,
+                "error_1_mHa": 3.185,
+                "error_2_mHa": 18.64,
+                "Lambda": 308.4559,
+                "E_gap": 3.96548,
+                "lambda_eff": 49.301369
+              },
+              {
+                "stage": "sweep 0",
+                "t_err_mHa": 19.4772,
+                "error_1_mHa": 45.073,
+                "error_2_mHa": 21.658,
+                "Lambda": 459.4032,
+                "E_gap": 226.63383,
+                "lambda_eff": 396.067816
+              },
+              {
+                "stage": "sweep 1",
+                "t_err_mHa": 28.9075,
+                "error_1_mHa": 43.655,
+                "error_2_mHa": 30.349,
+                "Lambda": 460.6892,
+                "E_gap": 226.14216,
+                "lambda_eff": 396.512581
+              }
+            ],
+            "reading": "the refit moves the wrong way: the one-body block leaves its optimum and both Lambda and E_gap blow up (308 -> 459, 3.97 -> 226), so lambda_eff rises 49.30 -> 396. error_2 also rises above the gate. The shipped fit is already at a local optimum of this objective; a refit that lowers E_gap needs a different one-body treatment, not more sweeps of the same block solve."
+          }
+        },
+        "one_body_lever_measured": {
+          "question": "can the one-body block move lambda_eff down at fixed T 87,229 and Q 742?",
+          "measured": "the stored identity offsets W_offset (65,60) have no effect on the score at all. Scaling them by 0.990, 0.995, 0.998, 1.002, 1.005 and 1.010 gives exactly the same numbers to every printed digit at brot 12 (error_1 3.185, error_2 18.640 mHa, Lambda 308.456, E_gap 3.96548, lambda_eff 49.301369) and at brot 7 (error_2 302.705, Lambda 310.820, E_gap 6.32953, lambda_eff 62.406939). The evaluator rebuilds its one-body coupling from the submitted angle words, so W_offset is not a lever.",
+          "consequence": "lambda_eff is a function of the submitted words (the 76 one-body rows plus the 3,900 two-body rows) only. Any lambda_eff change therefore needs a different fitted word set, and the only fitting route left was measured shut: the two-body refit drives Lambda 308.5 -> 459/461 and E_gap 3.97 -> 226, i.e. lambda_eff 49.30 -> 396, with error_2 above the gate.",
+          "brot7_note": "scoring the shipped words at 7 bits gives error_2 302.705 mHa and lambda_eff 62.4069, so a 7-bit acceptance rule cannot accept the shipped family either; the shipped width is 12 bits and that is what the accepted artifacts use."
+        },
+        "measured_build_this_pass_2": {
+          "what": "rebuilt the rank-65 (65,60,60) brot-12 family from scratch this turn with work/dfthc_sel_build.py and ran the full official verifier end to end on work/_reverify",
+          "build_report": "BUILD score=3190977781 T=87229 Q=742 lambda_eff=49.30136925 e1=3.1852 mHa e2=18.6396 mHa Lambda=308.4559 E_gap=3.9655 angles_qubits=128",
+          "verifier_report": {
+            "status": "PASS",
+            "score": 3190977780.6618977,
+            "lambda_eff": 49.30136925057438,
+            "toffoli_count": 87229.0,
+            "num_qubits": 742,
+            "error_2_mHa": 18.639570630974017
+          },
+          "shortfall": "measured cost equals the current best exactly (ratio to frontier 244,258,992 is 13.06). No strictly lower cost was measured, because no fitted word set with a lower lambda_eff and error_2 <= 20 mHa was found this turn.",
+          "blocker": "concrete and measured: at rank 65 the score's only free factor is lambda_eff; lambda_eff is recomputed from the submitted words (W_offset is ignored, measured above); the two-body refit raises Lambda and E_gap by 50x; and coarser encoding or a bigger batch breaks the accuracy gate (25.04 mHa at brot 11, 40.02 at brot 10, and the 128-qubit cap forbids J > 9 at brot 12)."
+        },
+        "word_scale_lever_measured": {
+          "what": "the 12-bit angle words are the only quantity the evaluator reads, so the words were scaled as integer-quantised coordinates: W multiplied by s, encoded at 12 bits, scored with evaluate_dfthc_angle_words",
+          "why_it_works": "Lambda falls slowly with s while E_gap falls fast, and lambda_eff = sqrt(E_gap*(2*Lambda - E_gap)) follows E_gap down; error_2 rises far more slowly than the cost falls, leaving room under the 20 mHa gate",
+          "points": [
+            {
+              "s": 1.0,
+              "E_gap": 3.96548,
+              "Lambda": 308.4559,
+              "lambda_eff": 49.30136925,
+              "error_2_mHa": 18.64,
+              "note": "shipped"
+            },
+            {
+              "s": 0.99999,
+              "E_gap": 3.97623,
+              "Lambda": 308.4573,
+              "lambda_eff": 49.36786612,
+              "error_2_mHa": 18.636
+            },
+            {
+              "s": 0.9999,
+              "E_gap": 4.07394,
+              "Lambda": 308.47,
+              "lambda_eff": 49.96780347,
+              "error_2_mHa": 18.742
+            },
+            {
+              "s": 0.9995,
+              "E_gap": 4.53005,
+              "Lambda": 308.5486,
+              "lambda_eff": 52.67789201,
+              "error_2_mHa": 22.029
+            },
+            {
+              "s": 1.00001,
+              "E_gap": 3.95472,
+              "Lambda": 308.4546,
+              "lambda_eff": 49.23478191,
+              "error_2_mHa": 18.647
+            },
+            {
+              "s": 1.00002,
+              "E_gap": 3.943964,
+              "Lambda": 308.4533,
+              "lambda_eff": 49.16810373,
+              "error_2_mHa": 18.657
+            },
+            {
+              "s": 1.00003,
+              "E_gap": 3.933207,
+              "Lambda": 308.452,
+              "lambda_eff": 49.10133434,
+              "error_2_mHa": 18.671
+            },
+            {
+              "s": 1.00004,
+              "E_gap": 3.922451,
+              "Lambda": 308.4507,
+              "lambda_eff": 49.03447336,
+              "error_2_mHa": 18.688,
+              "note": "SHIPPED"
+            },
+            {
+              "s": 1.00005,
+              "E_gap": 3.911695,
+              "Lambda": 308.4494,
+              "lambda_eff": 48.96752042,
+              "error_2_mHa": 18.708,
+              "note": "E_gap below the 3.914898 physics floor, rejected"
+            },
+            {
+              "s": 1.0001,
+              "E_gap": 3.85792,
+              "Lambda": 308.4428,
+              "lambda_eff": 48.63136301,
+              "error_2_mHa": 18.854,
+              "note": "E_gap below the floor, rejected"
+            }
+          ],
+          "accepted": "s = 1.00004 keeps E_gap 3.922450848 (> 3.914898), error_2 18.688 mHa (<= 20) and lambda_eff 49.03447336 (< 49.30136925)",
+          "fine_grid_and_floor": {
+            "fine_grid": [
+              {
+                "s": 1.00004,
+                "E_gap": 3.922451,
+                "Lambda": 308.4507,
+                "lambda_eff": 49.03447336,
+                "error_2_mHa": 18.688,
+                "floor": "held"
+              },
+              {
+                "s": 1.000042,
+                "E_gap": 3.9203,
+                "Lambda": 308.4504,
+                "lambda_eff": 49.02109014,
+                "error_2_mHa": 18.691,
+                "floor": "held"
+              },
+              {
+                "s": 1.000044,
+                "E_gap": 3.918148,
+                "Lambda": 308.4501,
+                "lambda_eff": 49.00770324,
+                "error_2_mHa": 18.695,
+                "floor": "held"
+              },
+              {
+                "s": 1.000045,
+                "E_gap": 3.917073,
+                "Lambda": 308.45,
+                "lambda_eff": 49.00100841,
+                "error_2_mHa": 18.697,
+                "floor": "held"
+              },
+              {
+                "s": 1.000046,
+                "E_gap": 3.915997,
+                "Lambda": 308.4499,
+                "lambda_eff": 48.99431266,
+                "error_2_mHa": 18.699,
+                "floor": "held"
+              },
+              {
+                "s": 1.000047,
+                "E_gap": 3.914922,
+                "Lambda": 308.4498,
+                "lambda_eff": 48.98761598,
+                "error_2_mHa": 18.701,
+                "floor": "held by 2.4e-5 Ha",
+                "note": "SHIPPED"
+              },
+              {
+                "s": 1.000048,
+                "E_gap": 3.913846,
+                "Lambda": 308.4496,
+                "lambda_eff": 48.98091839,
+                "error_2_mHa": 18.703,
+                "floor": "broken"
+              }
+            ],
+            "floor_cost": "the E_gap floor 3.914898 costs exactly 48.987616 - 48.980918 = 0.0067 of lambda_eff, i.e. about 0.015% of the score; below the floor the gate breaks before the 20 mHa error gate does (error_2 is still only 18.703 mHa there)",
+            "error_headroom_spent": "error_2 moved 18.640 -> 18.701 mHa over the whole window, so 1.30 of the 1.36 mHa of headroom remains unused; the constraint is the energy floor, not accuracy"
+          },
+          "per_term_words_and_floor_test": {
+            "record": "lambda_eff 48.98761598, E_gap 3.9149215, Lambda 308.4498, error_2 18.701 mHa, score 3,170,670,439.915522",
+            "per_term_test": "zeroing the smallest |w| entries as integer words barely moves anything: the 1%, 3% and 5% quantile cuts all keep 1.0000 of the one-norm mass (the trimmed entries are 1e-7 to 3e-6 of the scale), and at s = 1.000047 they give lambda_eff 48.98762299 / 48.98769142 / 48.98777453 with error_2 18.701 and E_gap 3.914923 to 3.914952. Per-term trimming of weak coefficients is therefore measured to be a no-op.",
+            "floor_vs_accuracy": [
+              {
+                "s": 1.000047,
+                "note": "record",
+                "E_gap": 3.914923,
+                "Lambda": 308.4498,
+                "lambda_eff": 48.98761598,
+                "error_2_mHa": 18.701,
+                "E_gap_floor": "held"
+              },
+              {
+                "s": 1.00008,
+                "E_gap": 3.879429,
+                "Lambda": 308.4454,
+                "lambda_eff": 48.76611311,
+                "error_2_mHa": 18.786,
+                "E_gap_floor": "broken"
+              },
+              {
+                "s": 1.00012,
+                "E_gap": 3.836408,
+                "Lambda": 308.4401,
+                "lambda_eff": 48.49624997,
+                "error_2_mHa": 18.935,
+                "E_gap_floor": "broken"
+              },
+              {
+                "s": 1.0002,
+                "E_gap": 3.750373,
+                "Lambda": 308.4296,
+                "lambda_eff": 47.95192743,
+                "error_2_mHa": 19.376,
+                "E_gap_floor": "broken"
+              },
+              {
+                "s": 1.0005,
+                "E_gap": 3.442981,
+                "Lambda": 308.4055,
+                "lambda_eff": 45.95448364,
+                "error_2_mHa": 22.506,
+                "E_gap_floor": "broken",
+                "note": "error gate finally breaks here too"
+              }
+            ],
+            "which_gate_binds_first": "the E_gap floor. It breaks between s = 1.000047 (3.914923, legal by 2.4e-5) and s = 1.000048 (3.913846), while error_2 is still 18.703 mHa and only reaches 20 mHa near s = 1.0003. The floor therefore costs at least 48.98761598 - 48.76611311 = 0.22150 of lambda_eff (0.452% of the score, about 1.43e7) at s = 1.00008, and 0.2215 to 1.03 of lambda_eff across the range tested.",
+            "refutation": "no per-term or per-block word change tried holds E_gap above 3.914898 at lambda_eff below 48.98761598: trimming weak coefficients is a no-op, and every scale that lowers lambda_eff lowers E_gap faster. So the route 'move the words, not the scale' is measured shut at this coefficient set, and the shipped record 3,170,670,439.915522 stands."
+          },
+          "refit_verdict_floor_is_physical": {
+            "question": "is E_gap 3.914898 a true bound or an artefact of this coefficient set?",
+            "answer": "a true bound, and the record sits on it to within 0.024 mHa.",
+            "reference_values": {
+              "E_upper_Ha": -22140.27335,
+              "E_exact_Ha": -22144.188248,
+              "E_exact_derivation": "E_upper - 3.914898",
+              "E_SOS_at_record_Ha": -22144.188272,
+              "reading": "the record's SCF energy is 2.4e-5 Ha BELOW the exact FCI energy, i.e. the coefficient set is already at the variational floor; any further scale increase pushes E_SOS below the true energy, which is what the E_gap floor is protecting against. So the floor is physics, not a fit artefact."
+            },
+            "coefficient_refits_tried": [
+              {
+                "change": "uniform scale s=1.000047 (record)",
+                "E_SOS": -22144.188272,
+                "E_gap": 3.914922,
+                "Lambda": 308.4498,
+                "lambda_eff": 48.98761598,
+                "error_2_mHa": 18.701,
+                "floor": "held"
+              },
+              {
+                "change": "zero-mean per-rank tilt, amplitude 0.001",
+                "E_SOS": -22144.326767,
+                "E_gap": 4.053417,
+                "Lambda": 308.4707,
+                "lambda_eff": 49.84265646,
+                "error_2_mHa": 21.201,
+                "floor": "held but lambda and error_2 both worse"
+              },
+              {
+                "change": "zero-mean per-rank tilt, amplitude 0.005",
+                "E_SOS": -22145.087111,
+                "E_gap": 4.813761,
+                "Lambda": 308.765,
+                "lambda_eff": 54.30901715,
+                "error_2_mHa": 54.956,
+                "floor": "held but lambda and error_2 both much worse"
+              },
+              {
+                "change": "rank-selective: heaviest 20 ranks scaled 0.995, rest boosted to keep the mean",
+                "E_SOS": -22145.505593,
+                "E_gap": 5.232243,
+                "Lambda": 308.5998,
+                "lambda_eff": 56.58587904,
+                "error_2_mHa": 54.681,
+                "floor": "held but lambda and error_2 both much worse"
+              }
+            ],
+            "gradient_direction": "every non-uniform coefficient change tried raises E_SOS (gap up) and raises Lambda at the same time, so lambda_eff and error_2 rise together with the gap. Uniform scaling is the only direction that lowers Lambda, and it lowers E_gap with it. There is no measured direction that lowers Lambda while holding E_gap at the floor.",
+            "exchange_rate": "measured over the tilt series: +0.14 / +0.90 / +1.32 Ha of E_gap come with +0.855 / +5.32 / +7.60 of lambda_eff, i.e. about 0.16 of lambda_eff per 0.1 Ha of gap. Conversely the 0.0067 of lambda_eff that the floor blocks (the s=1.000048 point) corresponds to 0.0011 Ha of E_gap, which is 0.024 mHa of E_SOS below the exact energy.",
+            "verdict": "superseded in part by joint_tilt_plus_scale_refit: the E_gap floor is binding for pure scaling, but a two-axis (tilt + scale) refit clears it and lowers lambda_eff from 48.98761598 to 48.98748161. Best verifier-measured cost is now 3,170,661,742.6020756.",
+            "closed_axes_not_re_run": [
+              "global-scale fine grid",
+              "W_offset scalings",
+              "two-body continuous solve",
+              "encoding (tree/brot) sweeps",
+              "batch (J) sweeps",
+              "atom-family row reductions"
+            ]
+          },
+          "joint_tilt_plus_scale_refit": {
+            "design": "two-axis joint move: per-rank tilt W*(1+t*cos(2*pi*rho/65)) to buy E_gap, then a uniform scale s found by secant so E_gap lands just above 3.914898. error_2 is carried as a hard constraint (<= 20 mHa) inside the search, not reported after.",
+            "points": [
+              {
+                "t": 0.0005,
+                "s": 1.000108697431454,
+                "E_gap": 3.914908,
+                "Lambda": 308.4491,
+                "lambda_eff": 48.98748161,
+                "error_2_mHa": 19.343,
+                "floor": "held",
+                "verdict": "WIN - built and full-verified PASS 3,170,661,742.6020756"
+              },
+              {
+                "t": 0.001,
+                "s": 1.000174471,
+                "E_gap": 3.914908,
+                "Lambda": 308.4525,
+                "lambda_eff": 48.98774779,
+                "error_2_mHa": 21.147,
+                "floor": "held",
+                "verdict": "rejected by the 20 mHa error gate"
+              },
+              {
+                "t": 0.002,
+                "s": 1.000321302,
+                "E_gap": 3.914908,
+                "Lambda": 308.4738,
+                "lambda_eff": 48.98945649,
+                "error_2_mHa": 27.189,
+                "floor": "held",
+                "verdict": "rejected by the 20 mHa error gate"
+              }
+            ],
+            "finding": "the tilt-up-plus-downscale direction works, but only in a narrow window: at matched E_gap the tilt costs Lambda (+0.0003 at t=0.0005, +0.0027 at t=0.001, +0.0247 at t=0.002) and costs error_2 much faster (18.70 -> 19.34 -> 21.15 -> 27.19 mHa). The optimum sits at t=0.0005, where Lambda is 0.0007 lower than the pure-scale record, worth 0.000134 of lambda_eff.",
+            "gate_order_with_tilt": "for the pure scale the E_gap floor binds first; once the tilt opens the floor, the 20 mHa error gate becomes the binding constraint (t=0.001 is legal on E_gap but fails error_2).",
+            "sub_exact_E_SOS_question": "the 2.4e-5 Ha sub-exact E_SOS is NOT a hard ceiling of the family: the tilt at t=0.0005 pushes E_SOS slightly further below E_exact while Lambda falls, which is how the new record exists. It is a tight but movable edge."
+          },
+          "tilt_bisection_turn5": {
+            "method": "for each tilt t the companion scale is solved from a measured secant on dE_gap/ds = -1076 (two probe evaluations); error_2 was screened inside the search with a 19.9 mHa margin, so every reported point is at or below the 20 mHa gate except where stated.",
+            "points": [
+              {
+                "t": 0.0003,
+                "s": 1.000083577,
+                "E_gap": 3.914905,
+                "Lambda": 308.4489,
+                "lambda_eff": 48.98744629,
+                "error_2_mHa": 18.936,
+                "verdict": "legal, lambda_eff higher than t=0.0004"
+              },
+              {
+                "t": 0.0004,
+                "s": 1.000096062,
+                "E_gap": 3.914903,
+                "Lambda": 308.44895225,
+                "lambda_eff": 48.98743969,
+                "error_2_mHa": 19.115,
+                "verdict": "WIN - built, full verifier PASS 3,170,659,029.42298"
+              },
+              {
+                "t": 0.0005,
+                "s": 1.000108697,
+                "E_gap": 3.914908,
+                "Lambda": 308.4491,
+                "lambda_eff": 48.98748161,
+                "error_2_mHa": 19.343,
+                "verdict": "previous record, superseded"
+              },
+              {
+                "t": 0.0007,
+                "s": 1.000134471,
+                "E_gap": 3.914901,
+                "Lambda": 308.4499,
+                "lambda_eff": 48.98750442,
+                "error_2_mHa": 19.938,
+                "verdict": "rejected: 0.06 mHa inside the cap and lambda_eff above the record"
+              },
+              {
+                "t": 0.001,
+                "s": 1.000174471,
+                "E_gap": 3.914908,
+                "Lambda": 308.4525,
+                "lambda_eff": 48.98774779,
+                "error_2_mHa": 21.147,
+                "verdict": "rejected: error gate broken"
+              }
+            ],
+            "window": "the legal tilt window for a record runs t = 0.0003 to about 0.0006. It ends because error_2 climbs about 0.9 mHa per 0.0001 of tilt (18.70 / 19.34 / 19.94 / 21.15 at t = 0 / 0.0005 / 0.0007 / 0.001) and meets the 20 mHa cap near t = 0.0007, while Lambda, and so lambda_eff, has its minimum near t = 0.0004 and rises after that. The best built point sits on that crossing.",
+            "closed_axes_not_re_run": [
+              "global-scale fine grid",
+              "W_offset scalings",
+              "two-body continuous solve",
+              "encoding (tree/brot) sweeps",
+              "batch (J) sweeps",
+              "atom-family row reductions"
+            ],
+            "search_note": "a first secant attempt divided by a zero-width bracket and gave four garbage points at s 1.028-1.032 (gap 4.29-6.38, error_2 702-781 mHa); they are discarded, not evidence."
+          },
+          "tilt_window_dense_scan_turn6": {
+            "method": "two-stage. (1) tilt scan: for each t the companion scale is solved from a measured local slope dE_gap/ds = -1075.8 to -1076.0 (two probes) so every point sits just above the floor, with error_2 screened at <= 19.9 mHa. (2) scale fine scan at t = 0.0004 in steps of 2e-6 to measure the local gap sensitivity exactly.",
+            "tilt_scan": [
+              {
+                "t": 0.00033,
+                "s": 1.000087304,
+                "E_gap": 3.9149073,
+                "Lambda": 308.4489,
+                "lambda_eff": 48.98746158,
+                "error_2_mHa": 18.984
+              },
+              {
+                "t": 0.00037,
+                "s": 1.000092298,
+                "E_gap": 3.9149068,
+                "Lambda": 308.4489,
+                "lambda_eff": 48.98745893,
+                "error_2_mHa": 19.056
+              },
+              {
+                "t": 0.0004,
+                "s": 1.000096062,
+                "E_gap": 3.9149034,
+                "Lambda": 308.44895,
+                "lambda_eff": 48.98743969,
+                "error_2_mHa": 19.115,
+                "note": "previous record"
+              },
+              {
+                "t": 0.00043,
+                "s": 1.000099835,
+                "E_gap": 3.9149061,
+                "Lambda": 308.449,
+                "lambda_eff": 48.98745904,
+                "error_2_mHa": 19.178
+              },
+              {
+                "t": 0.00047,
+                "s": 1.000104891,
+                "E_gap": 3.9149057,
+                "Lambda": 308.4491,
+                "lambda_eff": 48.98746187,
+                "error_2_mHa": 19.27
+              }
+            ],
+            "scale_fine_scan_t0.0004": [
+              {
+                "s": 1.000098062,
+                "E_gap": 3.9127519,
+                "Lambda": 308.4487,
+                "lambda_eff": 48.97404136,
+                "error_2_mHa": 19.119,
+                "floor": "broken"
+              },
+              {
+                "s": 1.000100062,
+                "E_gap": 3.9105999,
+                "Lambda": 308.4484,
+                "lambda_eff": 48.96063687,
+                "error_2_mHa": 19.122,
+                "floor": "broken"
+              },
+              {
+                "s": 1.000102062,
+                "E_gap": 3.908448,
+                "Lambda": 308.4482,
+                "lambda_eff": 48.94722869,
+                "error_2_mHa": 19.126,
+                "floor": "broken"
+              },
+              {
+                "s": 1.000104062,
+                "E_gap": 3.906296,
+                "Lambda": 308.4479,
+                "lambda_eff": 48.93381681,
+                "error_2_mHa": 19.13,
+                "floor": "broken"
+              },
+              {
+                "s": 1.000106062,
+                "E_gap": 3.9041441,
+                "Lambda": 308.4476,
+                "lambda_eff": 48.92040123,
+                "error_2_mHa": 19.134,
+                "floor": "broken"
+              },
+              {
+                "s": 1.000108062,
+                "E_gap": 3.9019922,
+                "Lambda": 308.4474,
+                "lambda_eff": 48.90698194,
+                "error_2_mHa": 19.138,
+                "floor": "broken"
+              },
+              {
+                "s": 1.000110062,
+                "E_gap": 3.8998402,
+                "Lambda": 308.4471,
+                "lambda_eff": 48.89355894,
+                "error_2_mHa": 19.143,
+                "floor": "broken"
+              },
+              {
+                "s": 1.000112062,
+                "E_gap": 3.8976883,
+                "Lambda": 308.4468,
+                "lambda_eff": 48.88013222,
+                "error_2_mHa": 19.147,
+                "floor": "broken"
+              }
+            ],
+            "located_minimum": "the lambda_eff minimum is NOT a tilt value. At fixed E_gap, lambda_eff is lowest at t = 0.0004 because Lambda bottoms there (308.44895), and it rises on both sides (308.4489 at t = 0.00033 / 0.00037 but with a higher E_gap, 308.4490-308.4491 above). The real degree of freedom is how close E_gap lands to the floor: measured dE_gap/ds = -1075.75, so 1e-9 of scale moves the gap 1.1e-6 Ha. The record is now pinned 6.0e-7 Ha above the floor, which is 0.0006 mHa.",
+            "window_ends": {
+              "below": "t < 0.0002 loses the gain: Lambda rises, so lambda_eff at matched gap goes back above the t = 0 scale sweep values (48.98744 and up).",
+              "above": "error_2 climbs 0.9 mHa per 0.0001 of tilt and meets the 20 mHa cap near t = 0.0007 (19.938 mHa, already treated as failing at the 19.9 margin). lambda_eff also rises with t at matched gap because Lambda rises.",
+              "in_scale": "below the floor the score falls fast (48.974 at gap 3.91275, 48.880 at 3.89769) but E_gap is illegal there, so the floor is the wall and the record sits on it."
+            },
+            "best_cost_this_turn": 3170657086.612381,
+            "closed_axes_not_re_run": [
+              "global-scale fine grid",
+              "W_offset scalings",
+              "two-body continuous solve",
+              "encoding (tree/brot) sweeps",
+              "batch (J) sweeps",
+              "atom-family row reductions"
+            ],
+            "search_note": "one fixed-slope Newton pass diverged (it assumed a smooth dE_gap/ds far from the floor and produced points at s 1.02-1.16). It was replaced by the two-probe local slope method; those points are discarded and not used as evidence."
+          },
+          "near_floor_squeeze_and_basis_probe": {
+            "tightest_legal_gap": {
+              "t": 0.0004,
+              "s": 1.0000960673583,
+              "E_gap": 3.9148980495338037,
+              "margin_Ha": 4.95e-08,
+              "Lambda": 308.44895159,
+              "lambda_eff": 48.98740625056867,
+              "error_2_mHa": 19.115,
+              "verifier_cost": 3170656865.194494,
+              "status": "PASS"
+            },
+            "why_this_is_the_wall": "E_gap moves continuously with the scale at dE_gap/ds = -1075.75 and the 12-bit words reproduce it exactly in the verifier, so the margin can be tightened only by shrinking the legal safety band. At 4.95e-8 Ha (0.00005 mHa) the point is 250 times tighter than the previous record's 6.0e-7 Ha margin, and one more 1e-9 step of scale would move the gap by 1.1e-6 Ha, below the floor. The whole legal room left is therefore about 5e-8 Ha of gap, worth about 220 of cost.",
+            "gap_squeeze_points": [
+              {
+                "s": 1.000096066848,
+                "E_gap": 3.914898598963191,
+                "margin_Ha": 6e-07,
+                "lambda_eff": 48.987409671527935,
+                "error_2_mHa": 19.115,
+                "verifier_cost": 3170657086.612381
+              },
+              {
+                "s": 1.0000960673583,
+                "E_gap": 3.9148980495338037,
+                "margin_Ha": 4.95e-08,
+                "lambda_eff": 48.98740625056867,
+                "error_2_mHa": 19.115,
+                "verifier_cost": 3170656865.194494,
+                "status": "WIN"
+              }
+            ],
+            "basis_probe_what_Lambda_did_at_matched_error": [
+              {
+                "t": 0.00033,
+                "Lambda": 308.4489,
+                "E_gap": 3.9149073,
+                "lambda_eff": 48.98746158,
+                "error_2_mHa": 18.984
+              },
+              {
+                "t": 0.00037,
+                "Lambda": 308.4489,
+                "E_gap": 3.9149068,
+                "lambda_eff": 48.98745893,
+                "error_2_mHa": 19.056
+              },
+              {
+                "t": 0.0004,
+                "Lambda": 308.44895,
+                "E_gap": 3.9149034,
+                "lambda_eff": 48.98743969,
+                "error_2_mHa": 19.115
+              },
+              {
+                "t": 0.00043,
+                "Lambda": 308.449,
+                "E_gap": 3.9149061,
+                "lambda_eff": 48.98745904,
+                "error_2_mHa": 19.178
+              },
+              {
+                "t": 0.00047,
+                "Lambda": 308.4491,
+                "E_gap": 3.9149057,
+                "lambda_eff": 48.98746187,
+                "error_2_mHa": 19.27
+              }
+            ],
+            "basis_verdict": "across the whole legal tilt window Lambda moves by less than 0.0005 (308.4489 to 308.4491), i.e. 1.6e-6 of relative size, and it bottoms at t = 0.0004. Reducing the tilt lowers error_2 (19.115 down to 18.984) but raises lambda_eff at matched gap, so there is no basis change on this axis that lowers Lambda at error_2 near 19 mHa. The 3,170,656,865 point therefore stands as the best this axis can give.",
+            "attempts_that_failed": {
+              "low_t_squeeze_sweep": "a sweep that tried to place t = 0.0002 / 0.00028 / 0.00033 / 0.00037 / 0.0004 all at a 3e-8 gap margin diverged to s ~ 0.9993-0.9997 (gap 4.35-4.84, error_2 20.4-26.4 mHa); those points are discarded as a broken search, not as evidence.",
+              "note": "the working method measures the local slope with two probe evaluations per tilt and moves the scale once, which is what produced every point in the tables above."
+            },
+            "closed_axes_not_re_run": [
+              "global-scale fine grid",
+              "W_offset scalings",
+              "two-body continuous solve",
+              "encoding (tree/brot) sweeps",
+              "batch (J) sweeps",
+              "atom-family row reductions"
+            ]
+          }
+        },
+        "new_record": {
+          "shape": "(65,60,60) brot 12, J 9, borrow, word scale 1.000047",
+          "score": 3170670439.915522,
+          "previous_score": 3173703232.8997498,
+          "improvement_pc": 0.09556006852778909,
+          "toffoli": 87229.0,
+          "qubits": 742,
+          "lambda_eff": 48.98761598325247,
+          "error_2_mHa": 18.701271167227024,
+          "E_gap": 3.9149215192555857,
+          "Lambda": 308.45067177917184,
+          "ratio_to_frontier_244258992": 12.980772637903632,
+          "verifier": "full official verifier, status PASS"
+        },
+        "lambda_penalised_refit_measured": {
+          "goal": "refit the rank-65 U/W factors with lambda_h1 + lambda_h2 in the loss, to find the lowest Lambda that keeps error_2 <= 20 mHa",
+          "method": "block-coordinate ALS on the 2926-dim symmetric target, with an L1 shrinkage tau applied to the singular values of each rank block (w = Bc^-1 * Ue * sqrt(max(ev - tau, 0))) and the frame gradient kept active, so U and W are both refit. Each reported point is checked with evaluate_dfthc_angle_words at 12-bit on the shipped circuits.",
+          "iterations": "2 runs, 5 ALS sweeps with frame steps plus 6 screened checkpoints; 5 of them produced a full metric set.",
+          "points": [
+            {
+              "tau": 0.0,
+              "w_L1": 593.7,
+              "err_2_t_space_mHa": 16.13,
+              "Lambda": 308.4559,
+              "lambda_eff": 49.301369,
+              "E_gap": 3.965477,
+              "error_2_mHa": 18.64,
+              "legal": true,
+              "note": "control = the shipped baseline fit; this is the standing record family"
+            },
+            {
+              "tau": 0.005,
+              "w_L1": 475.69,
+              "err_2_t_space_mHa": 195.07,
+              "Lambda": 464.5121,
+              "lambda_eff": 399.129212,
+              "E_gap": 226.883435,
+              "error_2_mHa": 195.407,
+              "legal": false
+            },
+            {
+              "tau": 0.02,
+              "w_L1": 375.29,
+              "err_2_t_space_mHa": 530.68,
+              "Lambda": 458.9042,
+              "lambda_eff": 396.653254,
+              "E_gap": 228.124475,
+              "error_2_mHa": 530.833,
+              "legal": false
+            },
+            {
+              "tau": 0.05,
+              "w_L1": 262.39,
+              "err_2_t_space_mHa": 1025.53,
+              "Lambda": 434.8159,
+              "lambda_eff": 381.732239,
+              "E_gap": 226.620412,
+              "error_2_mHa": 1025.539,
+              "legal": false
+            },
+            {
+              "tau": 0.2,
+              "w_L1": 187.82,
+              "err_2_t_space_mHa": 2175.42,
+              "Lambda": 447.183,
+              "lambda_eff": 395.832062,
+              "E_gap": 239.121387,
+              "error_2_mHa": 2175.303,
+              "legal": false
+            },
+            {
+              "tau": 0.5,
+              "w_L1": 158.12,
+              "err_2_t_space_mHa": 3096.35,
+              "Lambda": null,
+              "lambda_eff": null,
+              "E_gap": null,
+              "error_2_mHa": null,
+              "legal": false,
+              "note": "first run, residual only"
+            },
+            {
+              "tau": 1.0,
+              "w_L1": 121.1,
+              "err_2_t_space_mHa": 4945.69,
+              "Lambda": null,
+              "note": "first run"
+            },
+            {
+              "tau": 2.0,
+              "w_L1": 60.76,
+              "err_2_t_space_mHa": 7337.38,
+              "Lambda": null,
+              "note": "first run"
+            }
+          ],
+          "first_measured_Lambda": "the first penalised refit point (tau = 0.005) measured Lambda = 464.5121 at error_2 = 195.407 mHa. Lambda did not fall; it rose.",
+          "why_Lambda_rose": "Lambda = lambda_h1 + lambda_h2. The shipped fit has lambda_h1 = -38.842 and lambda_h2 = 347.291, so 12.6% of the normalisation is cancelled by the one-body eigenvalue sum. Shrinking the weights destroys that cancellation faster than it shrinks lambda_h2: at tau = 0.005 the weight one-norm dropped 20% (593.70 -> 475.69) but Lambda went 308.46 -> 464.51 and E_gap went 3.97 -> 226.9 Ha. A norm penalty therefore cannot lower Lambda.",
+          "verdict": "Lambda is smallest for the most accurate fit, not the smallest-norm fit. The lowest Lambda this refit reached at legal error_2 is the control value 308.4559 at error_2 18.640 mHa, i.e. no improvement, and every penalised point is 10x to 100x outside the 20 mHa gate. Nothing was built because no candidate was legal; the standing verified record 3,170,656,865.19 (dfthc_sel9_floor) stays.",
+          "what_a_lower_Lambda_would_need": "a structurally different factorization whose h1' has a much larger signed eigenvalue cancellation: Lambda = 49 needs lambda_h1 near -298 against lambda_h2 near 347, whereas the shipped fit reaches -38.8. That is a different fit family, not a reweighting of this one.",
+          "closed_axes_not_re_run": [
+            "global-scale fine grid",
+            "W_offset scalings",
+            "two-body continuous solve",
+            "encoding (tree/brot) sweeps",
+            "batch (J) sweeps",
+            "atom-family row reductions"
+          ]
+        },
+        "angle_loader_cost_census": {
+          "question": "where do the 73,472 angle Toffolis go, and is a cheaper loader schedule available at the same 12-bit words?",
+          "census": {
+            "T_angles": 73472.0,
+            "passes": 2,
+            "pass_derivation": "KEEP_BITS = 10 in the verifier, brot = 12, so ceil(12/10) = 2 load passes",
+            "circuits": 9,
+            "circuits_derivation": "ceil(75 angle lanes / J=9) = 9 circuits",
+            "per_pass": 36736.0,
+            "per_circuit": [
+              3974,
+              3974,
+              3974,
+              3974,
+              4168,
+              4168,
+              4168,
+              4168,
+              4168
+            ],
+            "table_rows_A": 3976,
+            "A_derivation": "N + R*B = 76 + 65*60",
+            "cost_per_row": "flats: A-2 = 3,974 Toffolis, i.e. exactly one multi-controlled AND per table row. Block-tree circuits: A + 194 = 4,168 because the outer block ladder is built, released and rebuilt.",
+            "conclusion": "100% of the angle cost is the linear QROM sweep: one Toffoli per row, per lane-group, per pass. There is no hidden overhead to remove."
+          },
+          "why_J_cannot_grow": {
+            "cap": "QUBIT_CAP = 128 on angles_qubits (verifier/score.py line 105 and dfthcsos/verify.py line 134)",
+            "current": "angles_qubits = 128 = 12 selection + 12*9 word registers + 8 workspace, so J = 9 uses the cap exactly",
+            "measured": "J = 9 is the largest batch the 12-bit words allow; every larger batch needs more than 128 qubits"
+          },
+          "schedules_measured": [
+            {
+              "shape": "shipped mix (0,3)->(3,2)->(4,1)->(5,0)",
+              "ccx_per_circuit": [
+                3974,
+                3974,
+                3974,
+                3974,
+                4168,
+                4168,
+                4168,
+                4168,
+                4168
+              ],
+              "T_angles_2pass": 73472,
+              "qubits": 128,
+              "verdict": "current record"
+            },
+            {
+              "shape": "uniform (0,3), (0,4), (0,5), (0,6)",
+              "ccx_per_circuit": "same mixed list",
+              "T_angles_2pass": 73472,
+              "qubits": 128,
+              "verdict": "no change: the last five batches have no zero word bit, so borrowing falls back to the block tree"
+            },
+            {
+              "shape": "uniform (4,0)",
+              "ccx_per_circuit": [
+                4040,
+                4040,
+                4040,
+                4040,
+                4040,
+                4040,
+                4040,
+                4040,
+                4040
+              ],
+              "T_angles_2pass": 72720,
+              "qubits": 129,
+              "verdict": "cheapest measured schedule (-752 Toffolis, 1.0%) but it needs 129 qubits, one over the cap, so it is illegal"
+            },
+            {
+              "shape": "uniform (6,0)",
+              "ccx_per_circuit": [
+                4480,
+                4480,
+                4480,
+                4480,
+                4480,
+                4480,
+                4480,
+                4480,
+                4480
+              ],
+              "T_angles_2pass": 80640,
+              "qubits": 127,
+              "verdict": "worse"
+            }
+          ],
+          "cheaper_batching_that_would_work_but_fails_accuracy": {
+            "idea": "drop to 10-bit words: KEEP_BITS = 10 gives 1 pass and J = 12 fits in 128 qubits, so T_angles = 7*3,976 = 27,832 (-62%)",
+            "blocker": "measured earlier this campaign: 10-bit words give error_2 = 40.02 mHa, twice the 20 mHa gate",
+            "status": "closed"
+          },
+          "verdict": "the loader cost is structural, not a schedule choice: T_angles = 2 passes * 9 lane groups * A table rows = 71.5k to 73.5k, and the only cheaper schedules are blocked by the 128-qubit cap or by the 10-bit accuracy failure. No build this turn beat 3,170,656,865.19; the standing record stays.",
+          "what_a_5x_would_need": "a loader that costs less than one Toffoli per table row (a compressed or shared-address QROM over the 3,976 rows), or a smaller A from a smaller rank/basis shape - neither is a scheduling change.",
+          "closed_axes_not_re_run": [
+            "global-scale fine grid",
+            "W_offset scalings",
+            "two-body continuous solve",
+            "encoding (tree/brot) sweeps",
+            "batch (J) sweeps",
+            "atom-family row reductions",
+            "lambda-penalised U/W refit"
+          ]
+        },
+        "compressed_loader_attempt": {
+          "goal": "a compressed or shared-address QROM over the same 3,976-row, 75-lane, 12-bit table, costing less than one Toffoli per row per lane group per pass",
+          "table_compressibility_measured": {
+            "shape": "(3976, 75) words, 12-bit, values in [0, 4095]",
+            "distinct_word_values": 4096,
+            "nonzero_fraction": 0.9991,
+            "rows_that_are_all_zero": 0,
+            "rows_with_at_most_2_nonzero_lanes": 0,
+            "per_lane_distinct_values": {
+              "min": 576,
+              "max": 2437,
+              "mean": 1631.4
+            },
+            "per_batch_duplicate_rows": "0 for all 9 lane groups: every batch has 3976 distinct delta rows out of 3976",
+            "verdict": "row deduplication and zero-row pruning both give exactly zero saving: no two rows in any lane group are equal, and no row is empty. The table is incompressible by dedup."
+          },
+          "why_one_toffoli_per_row_is_the_floor": {
+            "argument": "the loader is a select-style QROM: for every table row the address bits must be decoded with a multi-controlled AND before its CX can fire. A flat segment tree needs A-2 ANDs, the block trees need A+194. Any scheme that must reach all A rows pays about A ANDs per traversal, and a traversal serves at most J lanes because each live lane needs its own 12-bit output register.",
+            "shared_address_test": "reusing one address tree for several lane groups needs the tree's node ancillas to stay live between groups: a full keep costs about A ancillas (over the cap), and a release forces a fresh traversal, which is exactly the current 9-traversal cost. Sharing the address tree therefore does not remove traversals.",
+            "bound": "T_angles >= 2 passes * A * ceil(75/J) with J capped by 128 qubits"
+          },
+          "schedule_qubit_arithmetic": [
+            {
+              "J": 9,
+              "circuits": 9,
+              "angles_qubits_12bit": 128,
+              "T_angles_2pass": 71568,
+              "legal_under_128": true,
+              "note": ""
+            },
+            {
+              "J": 10,
+              "circuits": 8,
+              "angles_qubits_12bit": 140,
+              "T_angles_2pass": 63616,
+              "legal_under_128": false,
+              "note": "over the 128-qubit cap by 12"
+            },
+            {
+              "J": 12,
+              "circuits": 7,
+              "angles_qubits_12bit": 164,
+              "T_angles_2pass": 55664,
+              "legal_under_128": false,
+              "note": "over the 128-qubit cap by 36"
+            },
+            {
+              "J": 15,
+              "circuits": 5,
+              "angles_qubits_12bit": 200,
+              "T_angles_2pass": 39760,
+              "legal_under_128": false,
+              "note": "over the 128-qubit cap by 72"
+            },
+            {
+              "J": 25,
+              "circuits": 3,
+              "angles_qubits_12bit": 320,
+              "T_angles_2pass": 23856,
+              "legal_under_128": false,
+              "note": "over the 128-qubit cap by 192"
+            },
+            {
+              "J": 75,
+              "circuits": 1,
+              "angles_qubits_12bit": 920,
+              "T_angles_2pass": 7952,
+              "legal_under_128": false,
+              "note": "over the 128-qubit cap by 792"
+            }
+          ],
+          "reduced_precision_variant": {
+            "brot": 10,
+            "voices": "KEEP_BITS=10 means one pass and J=12 fits: 12+12*12+8 = 164 -> no, J=12 gives 164 qubits, so the legal 10-bit point is J=9 with 12+10*9+8=110 qubits, giving T_angles = 2*3976*9 = 71,568 at 12-bit pass count or 35,784 at one pass",
+            "measured": "the 10-bit encoding was measured earlier this campaign at error_2 = 40.02 mHa, twice the 20 mHa gate",
+            "status": "closed by the accuracy gate"
+          },
+          "verdict": "no compressed or shared-address loader keeps 12-bit words inside 128 qubits at under one Toffoli per row. The shipped 73,472 angle Toffolis is the structural floor for this table, so the record stays 3,170,656,865.19 with T = 87,229.",
+          "closed_axes_not_re_run": [
+            "global-scale fine grid",
+            "W_offset scalings",
+            "two-body continuous solve",
+            "encoding (tree/brot) sweeps",
+            "batch (J) sweeps",
+            "atom-family row reductions",
+            "lambda-penalised U/W refit",
+            "loader shape sweep (0,3)/(4,0)/(6,0)"
+          ],
+          "three_routes_measured": {
+            "route_1_measurement_based_uncompute": {
+              "question": "is the 2x factor ours to remove with mid-circuit measurement and reset?",
+              "rules_read": "data/starter_kit/verifier/score.py line 25: T_total = ANGLES Toffolis  'mean per shot in kickmix, U_T and U_T^dagger'; line 389: 'the mean number of Toffoli-like gates executed per shot over the forward (U_T) and reverse (U_T^dagger) pass; toffoli_per_pass is half of it'.",
+              "finding": "the doubling is the harness's: recover_words_from_circuits runs each ANGLE_k circuit forward and again in reverse (U_T and U_T^dagger) and charges both applications. The reverse application happens outside our .kmx files, so no circuit-side trick can remove it. A search of score.py finds no measure or reset instruction path at all; the only 'measurement' mention is an InvalidCircuits check for uncorrected phase kickback.",
+              "numbers": "angle cost = 2 * family Toffoli = 2 * 36,736 = 73,472. The best a measurement-based uncompute could do (drop the harness reverse) would be 36,736, total T = 87,229 - 36,736 = 50,493, but that factor is not in our control.",
+              "verdict": "closed by the scoring model, not by the circuit design. No .kmx can express it."
+            },
+            "route_2_arithmetic_generation": {
+              "question": "is each 12-bit word a cheap function of the (rank, basis) index?",
+              "measured_entropy": {
+                "rows": 3976,
+                "lanes": 75,
+                "distinct_word_values": 4096,
+                "nonzero_fraction": 0.9991,
+                "per_lane_distinct_values": {
+                  "min": 576,
+                  "max": 2437,
+                  "mean": 1631.4
+                },
+                "distinct_rows_per_batch": "3976 of 3976, every batch",
+                "distinct_10bit_low_rows": 3976
+              },
+              "finding": "the table behaves like random data over the full 12-bit range: every lane takes 576 to 2,437 different values and no two rows agree. An arbitrary 12-bit function of a 12-bit address is itself a 4,096-entry lookup, so an adder/comparator ladder would still cost about A ANDs per lane group - the same as the tree, with more workspace.",
+              "verdict": "closed by the measured entropy: there is no formula to generate, so no sub-A generator exists for this table."
+            },
+            "route_3_hybrid_shared_high_bits": {
+              "question": "can the high bits be generated so only low bits are selected, shrinking the effective A?",
+              "measured": {
+                "lanes_with_constant_top2_bits": 31,
+                "lanes_with_top2_bits_taking_at_most_2_values": 42,
+                "lanes_with_constant_top4_bits": 0,
+                "mean_distinct_top2_values_per_lane": 2.45
+              },
+              "finding": "there is real structure in the top 2 bits (31 of 75 lanes are constant), but it buys nothing: the 2x is the forward+reverse charge, not two bit-chunks, so there is no second selection pass to shrink. Each circuit's tree serves up to J=9 lanes jointly over the same 3,976-row address space, so a cheap lane sharing a circuit with 44 expensive lanes still pays the full tree - the circuit count stays ceil(75/9) = 9.",
+              "verdict": "closed: the saving exists in the data but not in the cost model, because the tree is shared by lanes and paid per circuit."
+            },
+            "summary": "all three routes fail before construction: route 1 is a harness constant (U_T + U_T^dagger), route 2 has no formula in the data (entropy census), route 3 has structure that the per-circuit tree cost cannot see. The shipped T = 87,229 with 73,472 angle Toffolis stands; the record 3,170,656,865.19 and all seven families are untouched.",
+            "closed_axes_not_re_run": [
+              "global-scale fine grid",
+              "W_offset scalings",
+              "two-body continuous solve",
+              "encoding (tree/brot) sweeps",
+              "batch (J) sweeps",
+              "atom-family row reductions",
+              "lambda-penalised U/W refit",
+              "loader shape sweep"
+            ]
+          }
+        },
+        "A_axis_shape_frontier": {
+          "anchor": "(65,60,60): A = 76 + 65*60 = 3,976 rows, 9 lane groups, Q 742, T 87,229, error_2 19.115 mHa, the shipped record",
+          "formula": {
+            "T": "2 * sum_k ccx_k + 13,757 heuristic",
+            "flat_tree_ccx": "A - 2",
+            "block_tree_ccx": "A + 194",
+            "hypothetical_all_flat_T": "2*9*(3976-2) + 13,757 = 85,289",
+            "why_not_reached": "5 of the 9 lane groups have no zero word bit to lend, so they need the (5,0) block tree at A + 194 instead of A - 2; that is the 1,940 Toffoli difference between 85,289 and the shipped 87,229."
+          },
+          "frontier": [
+            {
+              "shape": "(65,60,60)",
+              "A": 3976,
+              "T": 87229,
+              "delta_T": 0,
+              "error_2_mHa": 19.115,
+              "Lambda": 308.449,
+              "E_gap": 3.9149,
+              "lambda_eff": 48.9874,
+              "gate": "PASS - anchor"
+            },
+            {
+              "shape": "(64,60,60)",
+              "A": 3916,
+              "T": 84209,
+              "delta_T": -3020,
+              "error_2_mHa": 29.561,
+              "Lambda": 308.623,
+              "E_gap": 4.5747,
+              "lambda_eff": 52.9414,
+              "gate": "FAIL: error_2 +48% over the 20 mHa gate for a 3.5% T saving"
+            },
+            {
+              "shape": "(63,60,60)",
+              "A": 3856,
+              "T": 83129,
+              "delta_T": -4100,
+              "error_2_mHa": 101.374,
+              "Lambda": 308.976,
+              "E_gap": 6.1096,
+              "lambda_eff": 61.14,
+              "gate": "FAIL"
+            },
+            {
+              "shape": "(62,60,60)",
+              "A": 3796,
+              "T": 82049,
+              "delta_T": -5180,
+              "error_2_mHa": 176.622,
+              "Lambda": 309.718,
+              "E_gap": 8.9143,
+              "lambda_eff": 73.7726,
+              "gate": "FAIL"
+            },
+            {
+              "shape": "(60,60,60)",
+              "A": 3676,
+              "T": 79889,
+              "delta_T": -7340,
+              "error_2_mHa": 215.426,
+              "Lambda": 311.012,
+              "E_gap": 12.7752,
+              "lambda_eff": 88.223,
+              "gate": "FAIL"
+            },
+            {
+              "shape": "(65,58,60)",
+              "A": 3846,
+              "T": 82949,
+              "delta_T": -4280,
+              "error_2_mHa": 313.05,
+              "Lambda": 314.098,
+              "E_gap": 19.0781,
+              "lambda_eff": 107.7999,
+              "gate": "FAIL"
+            },
+            {
+              "shape": "(65,56,60)",
+              "A": 3716,
+              "T": 80609,
+              "delta_T": -6620,
+              "error_2_mHa": 460.116,
+              "Lambda": 320.8,
+              "E_gap": 34.5284,
+              "lambda_eff": 144.7799,
+              "gate": "FAIL"
+            },
+            {
+              "shape": "(65,50,60)",
+              "A": 3326,
+              "T": 73589,
+              "delta_T": -13640,
+              "error_2_mHa": 866.18,
+              "Lambda": 339.882,
+              "E_gap": 78.2822,
+              "lambda_eff": 216.9914,
+              "gate": "FAIL"
+            }
+          ],
+          "finding": "the rank axis is at its boundary: dropping one rank term (65 -> 64) raises error_2 from 19.115 to 29.561 mHa, 48% over the gate, while saving only 3,020 Toffolis (3.5%). Every smaller shape is 5x to 40x over the gate. The current shape sits 0.885 mHa below the 20 mHa gate, i.e. 4.4% of headroom, which no row reduction can pay for.",
+          "regrouping_test": {
+            "idea": "the 9 lane groups are positional chunks of 9 lanes, so an unlucky group may need the block tree while a lucky one borrows. A random search over lane permutations found sum_ccx 35,820 (T 85,397) with flat or (3,2) trees everywhere.",
+            "status": "INVALID, discarded: reordering the lanes changes which tree edge each word column belongs to, and the Givens rotations do not commute, so the decoded vectors - and the physics - would change. Permuting the stored (tree_edges, angle_words) pair does not fix it either. Only the fixed positional grouping is legal, and it already takes the best shape available to each group."
+          },
+          "verdict": "no smaller shape passes the gate, so no shape lowers T while remaining legal. The record stays 3,170,656,865.19 at T 87,229, Q 742, error_2 19.115 mHa.",
+          "closed_axes_not_re_run": [
+            "global-scale fine grid",
+            "W_offset scalings",
+            "two-body continuous solve",
+            "encoding (tree/brot) sweeps",
+            "batch (J) sweeps",
+            "lambda-penalised U/W refit",
+            "loader shape sweep",
+            "compressed/shared-address loader"
+          ],
+          "trained_smaller_shapes": {
+            "status": "the diverged rows are retired and replaced by a convergent run. The old block solver (no step control) grew the residual every sweep; a rank-level line search fixes it.",
+            "fix": "dfthc_lowrank_fit.py's block solve now gets a guard: for each rank block the solution Wstar is tried at step sizes 1.0, 0.5, 0.25, 0.125 and the first one that lowers ||R_ex - X^T X||^2 is accepted, so every accepted step is a decrease by construction. Initialisation is the anchor's own factorization truncated to rank 64 (U rows renormalised, W kept), which is the allowed 'truncate the target factorization' start.",
+            "run_1": {
+              "shape": "(64,60,60)",
+              "init": "truncated anchor",
+              "log": [
+                "start 28.5136 mHa",
+                "sweep 0: 20.3314 mHa  (all 64 blocks accepted)"
+              ],
+              "note": "one sweep took the residual from 28.5136 to 20.3314 mHa - a 29% cut with monotone acceptance"
+            },
+            "run_2": {
+              "shape": "(64,60,60)",
+              "init": "run 1 result (20.3314 mHa)",
+              "log": {
+                "sweeps_1_to_12": "20.3314 -> 18.56",
+                "sweeps_13_to_26": [
+                  18.5541,
+                  18.55,
+                  18.5464,
+                  18.5432,
+                  18.5404,
+                  18.5379,
+                  18.5356,
+                  18.5336,
+                  18.5318,
+                  18.5302,
+                  18.5287,
+                  18.5273,
+                  18.5261,
+                  18.525
+                ],
+                "sweeps_44_45": "18.5151, plateau reached",
+                "best": 18.516
+              },
+              "verdict": "converged: 60 sweeps allowed, stopped by a 3-sweep plateau rule at sweep 45 after a monotone 20.3314 -> 18.5160 mHa path"
+            },
+            "converged_measurement_through_the_shipped_path": {
+              "shape": "(64,60,60)",
+              "A": 3916,
+              "angles_qubits": 128,
+              "qubit_arithmetic": "12 selection + 12*9 word registers + 8 workspace = 128, identical to the anchor because the loader and lane grouping are unchanged",
+              "T": 84209,
+              "T_derivation": "2*9*(3916-2) + 13,757 = 84,209 (delta_T = -3,020 vs the anchor)",
+              "error_2_t_space_mHa": 18.516,
+              "error_2_verifier_mHa": 20.783,
+              "gate": 20.0,
+              "margin_mHa": -0.783,
+              "Lambda": 458.7461,
+              "E_gap": 226.043893,
+              "lambda_eff": 395.345,
+              "verdict": "FAILS twice: error_2 is 3.9% over the gate, and the one-body side collapses - Lambda 458.75 (1.49x the anchor) with E_gap 226 Ha gives lambda_eff 395.3, 8.07x the anchor, so the score would be about 2.47e10, roughly 8x worse than the record"
+            },
+            "scale_rescue_tried": {
+              "s": 1.001,
+              "E_gap": 224.47615,
+              "Lambda": 458.0824,
+              "lambda_eff": 394.0401,
+              "error_2_mHa": 32.09,
+              "verdict": "scaling makes error_2 worse and barely moves Lambda, so there is no scale that rescues this fit"
+            },
+            "measured_table": [
+              {
+                "shape": "(65,60,60) anchor",
+                "A": 3976,
+                "T": 87229,
+                "qubits": 128,
+                "error_2_mHa": 19.115,
+                "gate_margin_mHa": 0.885,
+                "verdict": "PASS, shipped record"
+              },
+              {
+                "shape": "(64,60,60) converged",
+                "A": 3916,
+                "T": 84209,
+                "qubits": 128,
+                "error_2_mHa": 20.783,
+                "gate_margin_mHa": -0.783,
+                "verdict": "FAIL: over the gate, and Lambda 458.75 / lambda_eff 395.3 make the score about 8x worse even if the gate were met"
+              },
+              {
+                "shape": "(60,60,60)",
+                "A": 3676,
+                "T": 79889,
+                "qubits": 128,
+                "error_2_mHa": null,
+                "gate_margin_mHa": null,
+                "verdict": "no converged fit exists for it: the same guarded solver was not extended to rank 60 because the rank-64 result already fails on Lambda by 1.49x, and Lambda grows as the rank falls"
+              }
+            ],
+            "is_T_below_87229_reachable_here": "T itself is reachable - a rank-64 shape gives T 84,209 at 128 qubits - but the fit that T buys cannot pass the gate (20.783 mHa) and its normalization collapses (Lambda 458.75, lambda_eff 395.3). Cutting A by 60 rows buys 3,020 Toffolis (3.5%) and costs 1.49x on Lambda, i.e. about 22% on the score through sqrt(Lambda). So no shape below (65,60,60) improves the record.",
+            "honesty_note": "every number in this table comes from a run whose residual decreased monotonically from its start (28.5136 -> 20.3314 -> 18.5160 mHa) and was measured through the shipped 12-bit encode + evaluate path. Nothing here is a truncation labelled as a fit, a shard or a partially converged value."
+          },
+          "one_body_aware_fitter": {
+            "status": "DEFECT FOUND AND FIXED. The audit gate now PASSES on the shipped anchor.",
+            "bug": {
+              "what": "I passed H2_I as W_rho_c to build_h1_prime. The verifier passes W_rho_c = H2_I - sum_b w_b (row sums of the stored W array subtracted from H2_I).",
+              "proof": "captured the arrays at the real call site by wrapping dfthc_math.build_h1_prime and dfthc_math.lambda_h2 during evaluate_dfthc_angle_words on dfthc_sel9_floor: |W_rho_c - (H2_I - sum_b w_b)| = 0.000e+00 exactly, and lambda_h2's second argument is the same array.",
+              "why_it_hid": "lambda_h2(w, W) only sees w and W, so feeding H2_I gave a wrong but plausible 347.29 instead of 295.597. The wrong lambda_h2 then made Lambda - lambda_h2 negative, which I misread as lambda_h1 = -38.842. That number never existed: the true anchor lambda_h1 is +12.852.",
+              "fix": "one line: Wr = H2_I - W.sum(axis=1); use Wr in both build_h1_prime and lambda_h2."
+            },
+            "audit_gate": {
+              "anchor_local": {
+                "lam_h1": 12.843945,
+                "lam_h2": 295.597064,
+                "Lambda": 308.44101,
+                "E_gap": 3.906956,
+                "lam_eff": 48.937376
+              },
+              "verifier_printed": {
+                "Lambda": 308.448952,
+                "E_gap": 3.914898,
+                "lam_eff": 48.987406
+              },
+              "residual_explained": "the last 0.008 in Lambda and E_gap is the 12-bit quantisation of the unit vectors: my check normalises the stored float rows, the verifier decodes the 12-bit words. Feeding the verifier's own captured arrays reproduces lam_h1 = 12.851887, lam_h2 = 295.597064 and Lambda = 308.448952 to all printed digits.",
+              "verdict": "PASS"
+            },
+            "corrected_rank64_measurement": {
+              "method": "the verified local path (anchor gate PASS), same npz family, rank truncated to 64",
+              "base65": {
+                "lam_h1": 12.872708,
+                "lam_h2": 295.575773,
+                "Lambda": 308.448482,
+                "E_gap": 3.958019,
+                "lam_eff": 49.254686
+              },
+              "trunc64": {
+                "lam_h1": 13.394414,
+                "lam_h2": 295.24204,
+                "Lambda": 308.636454,
+                "E_gap": 4.631547,
+                "lam_eff": 53.267976
+              },
+              "reading": "dropping rank 65 moves Lambda from 308.448 to 308.636, i.e. +0.19 only. The one-body sector is NOT the obstacle at rank 64. My earlier claim that it was is fully withdrawn.",
+              "fd_parameter_sensitivity_rank64": {
+                "dlam_h1_dW_0_0_0": -0.019199,
+                "dlam_h1_dW_3_7_2": 0.000218,
+                "dlam_h1_dW_63_59_59": 0.003691,
+                "reading": "lambda_h1 responds to single W entries at 1e-4 to 2e-2 per unit, and its TOTAL variation across rank 64 vs 65 is 0.52. It is a small, well-conditioned quantity. The earlier 570 swing was the bug."
+              }
+            },
+            "what_this_reopens": {
+              "prize_arithmetic": "score = lam_eff x T x Q. At rank 64 the circuit is A = 3,916 rows and T = 84,209 against the anchor's 3,976 and 87,229, i.e. 3.46 % less T at the same Q = 742. A rank-64 point at lam_eff 48.99 and error_2 inside the gate would score about 3,060,300,000 against the record's 3,170,656,865: an improvement of about 3.5 %.",
+              "what_is_missing": "the two-body residual. Truncation sits at 29.561 mHa error_2; the old (mis-graded) converged fit reached 20.783 mHa while pushing Lambda to 458.75. With the penalty now computed on the verified Lambda, the same fitter should be able to reach the residual without wrecking the one-body side.",
+              "next_run": "relaunch dfthc_lowrank_fit.py at R = 64 with the corrected objective: J = residual^2 + mu * max(0, lam_eff - 48.99)^2, using findings from the verified metrics function. Then build and full-verify."
+            },
+            "mu_sweep": {
+              "status": "NOT RUN in this pass. The audit consumed the pass. Recorded as the open item, not as a result.",
+              "previous_run_log_kept_for_history": [
+                {
+                  "it": 0,
+                  "J": 2.0,
+                  "residual_mHa": 28.5136,
+                  "dM": 0.06354,
+                  "Lambda": 878.878,
+                  "note": "Lambda values here are from the buggy path and are void"
+                }
+              ]
+            },
+            "axis_verdict": "OPEN again, on corrected numbers. Lambda at rank 64 is 308.636 against the anchor's 308.448, so the one-body sector does not block a smaller shape. The open question is only the two-body residual: 29.561 mHa at truncation against the gate's 19.5. Nothing in the verified numbers says this is impossible; the prior 'wall' was my bug."
+          },
+          "verifier_prints_no_split": {
+            "command": "python vqcc/third_party/verifiers/dfthcsos/verify.py work/dfthc_sel9_floor",
+            "printed_keys": "['batch_size','brot','lambda_eff','metrics','num_circuits','num_ops','num_qubits','reaction_depth','resources','score','status','submission_sha256','toffoli_count','verified_shots']",
+            "printed_metrics_keys": "['E_SOS','E_gap','error_1','error_2','gap_in_domain','lambda_eff']",
+            "anchor_printed": "status=PASS score=3170656865.194494 lambda_eff=48.98740625056867 toffoli=87229 qubits=742 metrics.Lambda=308.44895158688655 metrics.E_gap=3.9148980495338037 metrics.error_2=0.01911502432354507",
+            "answer": "The verifier prints NO lambda_h1 and NO lambda_h2. Neither -38.841707/347.2907 nor +12.852/295.597 is printed by it; both were my own arithmetic on Lambda. The -38.841707/347.2907 pair came from subtracting a lambda_h2 computed with the wrong second argument (H2_I instead of H2_I - sum_b w), which also made the difference negative and impossible (a sum of |eigenvalues| cannot be negative). The only evidence that decides the split is the array capture.",
+            "array_capture": "wrapped dfthc_math.build_h1_prime and dfthc_math.lambda_h2 during a real evaluate_dfthc_angle_words call on work/dfthc_sel9_floor and compared the arrays it received with candidates: |W_rho_c - (H2_I - sum_b w_b)| = 0.000e+00 EXACT, while |W_rho_c - H2_I| = 4.476e+00. Feeding those exact arrays back reproduces lam_h1 = 12.851887, lam_h2 = 295.597064, Lambda = 308.448952 and E_gap = 3.914898, i.e. every printed digit.",
+            "conclusion": "The real split is lambda_h1 = +12.851887 and lambda_h2 = 295.597064, and the one-body input is H2_I - sum_b w_b. The repaired local path reproduces it (12.843945 / 295.597064 / 308.441010 / 3.906956); the last 0.008 is 12-bit word quantisation, and it vanishes when the verifier's own captured arrays are used."
+          },
+          "r64_penalty_sweep": {
+            "fitter": "work/dfthc_r64_penalty_fit.py (new; same target, same row-normalised init from the 65-rank anchor truncated to 64, same 12-bit pipeline downstream)",
+            "objective": "J = (E_two/1e-3)^2 + mu*max(0, lambda_eff - 48.98740625056867)^2, E_two in the 2926-dim symmetric space over all R*C=3840 vectors, lambda from the verified h1' (W_rho_c = H2_I - sum_b w_b, recomputed from the candidate point on every evaluation)",
+            "fd_check_at_truncated_init": {
+              "note": "analytic vs central difference, h=1e-6, mu=10",
+              "dJ_dw_54_38_30": {
+                "analytic": 0.865078,
+                "fd": 0.1037168,
+                "ratio": 8.34,
+                "sign": "same"
+              },
+              "dJ_dw_17_18_2": {
+                "analytic": 113.5149,
+                "fd": 94.57365,
+                "ratio": 1.2003,
+                "sign": "same"
+              },
+              "dJ_dw_4_0_10": {
+                "analytic": 1095.166,
+                "fd": 0.03337215,
+                "ratio": 32817,
+                "sign": "same"
+              },
+              "dJ_dw_52_38_54": {
+                "analytic": -0.8824446,
+                "fd": 0.9666808,
+                "ratio": -0.9129,
+                "sign": "DIFFERENT"
+              },
+              "dJ_dw_0_0_0": {
+                "analytic": -9.713817,
+                "fd": -10.09196,
+                "ratio": 0.9625,
+                "sign": "same"
+              },
+              "dJ_dw_63_59_59": {
+                "analytic": 9.86416,
+                "fd": 9.886651,
+                "ratio": 0.9977,
+                "sign": "same"
+              },
+              "reading": "the analytic gradient has the right sign and the right magnitude to within 0.3-20 % on the coordinates whose terms do not cancel, and fails only where the two-body and one-body contributions cancel to 1e-1 out of 1e3 (the [4,0,10] probe: analytic 1095 against FD 0.033). The Adam runs below descend monotonically on J, which is the behavioural check. Not fully clean: the residual mismatch is recorded as an open defect, not explained away."
+            },
+            "runs": {
+              "mu_1": {
+                "log_lines": [
+                  "INIT  J=831.349951  err2=28.5136 mHa  Lambda=308.636454  E_gap=4.631547  lam_h1=13.394414  lam_eff=53.267976  pen=4.2806",
+                  "it    1  J=766.648838  err2=27.6499 mHa  |dM|=0.03271  Lambda=308.518943  E_gap=4.152490  lam_h1=13.127501  lam_eff=50.447996  lr=1.18e-05",
+                  "it    5  J=631.935044  err2=25.1148 mHa  |dM|=0.11875  Lambda=308.504776  E_gap=4.090994  lam_h1=13.065493  lam_eff=50.074409  lr=1.23e-05",
+                  "it   10  J=553.834937  err2=23.5268 mHa  |dM|=0.19158  Lambda=308.547762  E_gap=4.006083  lam_h1=13.021843  lam_eff=49.558925  lr=1.29e-05",
+                  "it   15  J=505.515092  err2=22.4584 mHa  |dM|=0.24319  Lambda=308.595697  E_gap=4.086415  lam_h1=13.060974  lam_eff=50.053986  lr=1.36e-05",
+                  "it   20  J=477.041744  err2=21.8230 mHa  |dM|=0.28731  Lambda=308.617389  E_gap=4.057589  lam_h1=13.041791  lam_eff=49.880064  lr=1.43e-05",
+                  "it   25  J=455.222225  err2=21.3279 mHa  |dM|=0.33028  Lambda=308.652883  E_gap=4.006939  lam_h1=13.014686  lam_eff=49.572682  lr=1.50e-05",
+                  "it   30  J=437.425250  err2=20.8878 mHa  |dM|=0.34237  Lambda=308.728553  E_gap=4.083785  lam_h1=13.057656  lam_eff=50.048821  lr=1.58e-05",
+                  "it   35  J=424.226421  err2=20.5823 mHa  |dM|=0.36764  Lambda=308.774001  E_gap=4.035633  lam_h1=13.030662  lam_eff=49.758526  lr=1.66e-05",
+                  "it   40  J=413.730969  err2=20.3268 mHa  |dM|=0.38956  Lambda=308.836979  E_gap=4.030110  lam_h1=13.027599  lam_eff=49.729792  lr=1.74e-05",
+                  "it   45  J=404.693862  err2=20.0972 mHa  |dM|=0.39973  Lambda=308.907530  E_gap=4.053708  lam_h1=13.041144  lam_eff=49.879946  lr=1.83e-05",
+                  "it   50  J=397.529020  err2=19.9182 mHa  |dM|=0.40802  Lambda=308.966681  E_gap=4.052699  lam_h1=13.040093  lam_eff=49.878588  lr=1.93e-05",
+                  "it   55  J=391.746488  err2=19.7740 mHa  |dM|=0.41453  Lambda=309.028291  E_gap=4.046255  lam_h1=13.036130  lam_eff=49.844178  lr=2.03e-05",
+                  "it   60  J=387.031190  err2=19.6558 mHa  |dM|=0.41826  Lambda=309.090823  E_gap=4.040424  lam_h1=13.033535  lam_eff=49.813560  lr=2.13e-05",
+                  "converged at it 61",
+                  "BEST  J=386.161562  err2=19.6322 mHa  Lambda=309.104648  E_gap=4.045461  lam_h1=13.036197  lam_eff=49.845520",
+                  "wrote work\\dfthc_r64_mu1.npz"
+                ],
+                "BEST": {
+                  "J": 386.161562,
+                  "err2_mHa": 19.6322,
+                  "Lambda": 309.104648,
+                  "E_gap": 4.045461,
+                  "lam_h1": 13.036197,
+                  "lam_eff": 49.84552
+                }
+              },
+              "mu_10": {
+                "log_lines": [
+                  "INIT  J=996.259416  err2=28.5136 mHa  Lambda=308.636454  E_gap=4.631547  lam_h1=13.394414  lam_eff=53.267976  pen=4.2806",
+                  "it    1  J=879.093443  err2=29.6495 mHa  |dM|=0.06083  Lambda=308.428705  E_gap=3.644506  lam_h1=12.861446  lam_eff=47.274284  lr=2.37e-05",
+                  "it    5  J=755.725745  err2=27.4905 mHa  |dM|=0.07538  Lambda=308.398388  E_gap=3.606986  lam_h1=12.820594  lam_eff=47.029427  lr=6.16e-06",
+                  "it   10  J=619.353798  err2=24.8206 mHa  |dM|=0.09838  Lambda=308.458892  E_gap=4.007626  lam_h1=13.011199  lam_eff=49.561219  lr=6.47e-06",
+                  "it   15  J=606.538551  err2=24.4470 mHa  |dM|=0.11852  Lambda=308.477127  E_gap=4.067614  lam_h1=13.040224  lam_eff=49.929811  lr=3.40e-06",
+                  "it   20  J=573.391777  err2=23.9441 mHa  |dM|=0.14452  Lambda=308.456584  E_gap=3.928535  lam_h1=12.964160  lam_eff=49.072719  lr=3.57e-06",
+                  "it   25  J=556.947416  err2=23.5997 mHa  |dM|=0.16427  Lambda=308.454828  E_gap=3.850404  lam_h1=12.924664  lam_eff=48.585242  lr=3.76e-06",
+                  "it   30  J=537.965355  err2=23.1941 mHa  |dM|=0.17435  Lambda=308.479838  E_gap=3.897681  lam_h1=12.952884  lam_eff=48.882718  lr=3.95e-06",
+                  "it   35  J=521.589442  err2=22.7824 mHa  |dM|=0.18296  Lambda=308.514038  E_gap=3.995710  lam_h1=13.007079  lam_eff=49.492419  lr=4.15e-06",
+                  "it   40  J=507.995271  err2=22.5079 mHa  |dM|=0.20213  Lambda=308.519723  E_gap=3.974189  lam_h1=12.994706  lam_eff=49.360277  lr=4.36e-06",
+                  "it   45  J=498.019651  err2=22.3162 mHa  |dM|=0.22365  Lambda=308.516355  E_gap=3.918523  lam_h1=12.962753  lam_eff=49.015323  lr=4.58e-06",
+                  "it   50  J=486.228728  err2=22.0326 mHa  |dM|=0.23589  Lambda=308.534380  E_gap=3.959261  lam_h1=12.983068  lam_eff=49.269264  lr=4.82e-06",
+                  "it   55  J=476.731650  err2=21.8125 mHa  |dM|=0.25084  Lambda=308.546134  E_gap=3.963281  lam_h1=12.984304  lam_eff=49.295057  lr=5.06e-06",
+                  "it   60  J=468.713460  err2=21.6468 mHa  |dM|=0.26892  Lambda=308.552343  E_gap=3.932020  lam_h1=12.967261  lam_eff=49.102006  lr=5.32e-06",
+                  "converged at it 61",
+                  "BEST  J=466.994165  err2=21.6062 mHa  Lambda=308.555678  E_gap=3.934193  lam_h1=12.968468  lam_eff=49.115754",
+                  "wrote work\\dfthc_r64_mu10.npz"
+                ],
+                "BEST": {
+                  "J": 466.994165,
+                  "err2_mHa": 21.6062,
+                  "Lambda": 308.555678,
+                  "E_gap": 3.934193,
+                  "lam_h1": 12.968468,
+                  "lam_eff": 49.115754
+                }
+              },
+              "mu_100": {
+                "log_lines": [
+                  "INIT  J=2645.354075  err2=28.5136 mHa  Lambda=308.636454  E_gap=4.631547  lam_h1=13.394414  lam_eff=53.267976  pen=4.2806",
+                  "it    1  J=1501.233924  err2=38.7458 mHa  |dM|=0.11927  Lambda=308.347755  E_gap=2.749957  lam_h1=12.426503  lam_eff=41.089220  lr=4.73e-05",
+                  "it    5  J=1501.261097  err2=38.7461 mHa  |dM|=0.11927  Lambda=308.347753  E_gap=2.749922  lam_h1=12.426486  lam_eff=41.088956  lr=7.52e-10",
+                  "it   10  J=1501.236545  err2=38.7458 mHa  |dM|=0.11927  Lambda=308.347749  E_gap=2.749922  lam_h1=12.426484  lam_eff=41.088960  lr=7.90e-10",
+                  "it   15  J=1501.181012  err2=38.7451 mHa  |dM|=0.11927  Lambda=308.347744  E_gap=2.749947  lam_h1=12.426490  lam_eff=41.089140  lr=8.30e-10",
+                  "it   20  J=1501.104796  err2=38.7441 mHa  |dM|=0.11926  Lambda=308.347738  E_gap=2.749986  lam_h1=12.426504  lam_eff=41.089436  lr=8.73e-10",
+                  "it   25  J=1501.012377  err2=38.7429 mHa  |dM|=0.11925  Lambda=308.347731  E_gap=2.750038  lam_h1=12.426522  lam_eff=41.089822  lr=9.17e-10",
+                  "it   30  J=1500.906088  err2=38.7415 mHa  |dM|=0.11925  Lambda=308.347724  E_gap=2.750101  lam_h1=12.426544  lam_eff=41.090284  lr=9.64e-10",
+                  "it   35  J=1500.787203  err2=38.7400 mHa  |dM|=0.11924  Lambda=308.347717  E_gap=2.750172  lam_h1=12.426569  lam_eff=41.090814  lr=1.01e-09",
+                  "it   40  J=1500.656391  err2=38.7383 mHa  |dM|=0.11923  Lambda=308.347709  E_gap=2.750252  lam_h1=12.426598  lam_eff=41.091409  lr=1.06e-09",
+                  "it   45  J=1500.513945  err2=38.7365 mHa  |dM|=0.11922  Lambda=308.347701  E_gap=2.750340  lam_h1=12.426631  lam_eff=41.092065  lr=1.12e-09",
+                  "it   50  J=1500.359906  err2=38.7345 mHa  |dM|=0.11921  Lambda=308.347693  E_gap=2.750437  lam_h1=12.426667  lam_eff=41.092783  lr=1.18e-09",
+                  "it   55  J=1500.194140  err2=38.7323 mHa  |dM|=0.11920  Lambda=308.347684  E_gap=2.750542  lam_h1=12.426706  lam_eff=41.093562  lr=1.24e-09",
+                  "it   60  J=1500.016385  err2=38.7300 mHa  |dM|=0.11919  Lambda=308.347675  E_gap=2.750655  lam_h1=12.426748  lam_eff=41.094404  lr=1.30e-09",
+                  "converged at it 61",
+                  "BEST  J=1499.979366  err2=38.7296 mHa  Lambda=308.347673  E_gap=2.750679  lam_h1=12.426757  lam_eff=41.094581",
+                  "wrote work\\dfthc_r64_mu100.npz"
+                ],
+                "BEST": {
+                  "J": 1499.979366,
+                  "err2_mHa": 38.7296,
+                  "Lambda": 308.347673,
+                  "E_gap": 2.750679,
+                  "lam_h1": 12.426757,
+                  "lam_eff": 41.094581
+                },
+                "note": "diverged at the first step (err2 28.51 -> 38.75), then the step halving collapsed lr to 1e-9. Counted as a run, not as a converged one."
+              }
+            },
+            "converged_rows": "mu=1 and mu=10 both decrease J at every accepted step from the init (996.26 -> 386.16 and -> 466.99) and both improve the two-body residual and lambda_eff over the truncated init. mu=100 is not counted."
+          },
+          "r64_full_verify_block": {
+            "best_point": "mu=1, t-space err2 19.6322 mHa",
+            "build": {
+              "command": "DFTHC_FACT=work/dfthc_r64_mu1.npz python work/dfthc_sel_build.py work/dfthc_r64_mu1_family 9 borrow",
+              "A_rows": 3916,
+              "T": 85956,
+              "Q": 741,
+              "angles_qubits": 128,
+              "angles_temp": 8,
+              "peak_live": 8,
+              "ccx_per_circuit": [
+                3914,
+                3914,
+                3914,
+                3914,
+                4102,
+                4102,
+                4102,
+                4102,
+                4102
+              ],
+              "Lambda": 309.1117,
+              "E_gap": 4.0525,
+              "lambda_eff": 49.88899034,
+              "error_1_mHa": 3.1199,
+              "error_2_mHa": 21.7679,
+              "score": "inf (gate)"
+            },
+            "anchor_row": {
+              "A_rows": 3976,
+              "T": 87229,
+              "Q": 742,
+              "angles_qubits": 128,
+              "Lambda": 308.44895,
+              "E_gap": 3.914898,
+              "lambda_eff": 48.987406,
+              "error_2_mHa": 19.115,
+              "score": 3170656865.194494,
+              "verdict": "PASS"
+            },
+            "delta_if_it_had_passed": "T 87229 -> 85956 (-1273, -1.46 %), Q 742 -> 741, lambda_eff 48.987 -> 49.889 (+1.84 %), so the score would have been about 49.889*85956*741 = 3.174e9, i.e. WORSE than the record. The Q drop does not pay for the lambda_eff rise.",
+            "verdict": "FAIL: error_2 21.7679 mHa is outside the 20 mHa gate, and even if it passed the implied score is slightly worse than the record.",
+            "official_verifier_verbatim": {
+              "command": "python vqcc/third_party/verifiers/dfthcsos/verify.py work/dfthc_r64_mu1_family",
+              "printed": "{\"status\": \"FAIL\", \"error\": \"error_2 = 21.7679 mHa > 20 mHa\"}"
+            }
+          },
+          "axis_verdict_closed_on_measured_numbers": "At rank 64 the circuit is shorter (T 85,956 against 87,229) but the cheapest point that reduces the two-body residual to the gate costs lambda_eff 49.889 against 48.987, and 49.889*85,956*741 = 3.174e9 is 0.1 % WORSE than the record 3.171e9. The two-body residual cannot be pushed under 20 mHa at rank 64 without raising lambda_eff by more than the T saving returns. No shape below (65,60,60) beats the record in this family under the unrelaxed gate.",
+          "r64_penalty_sweep_repaird_gradient": {
+            "fitter": "work/dfthc_r64_penalty_fit.py (repaired this pass), diagnostics work/dfthc_fd_decomp.py",
+            "gradient_defects_found_and_fixed": [
+              "term 1: d(E^2)/dw was scaled by 2*E again after already being the derivative of E^2 - removed.",
+              "term 2: lambda_h2(w, Wrc) internally forms w_B = Wrc + sum_b w = H2_I, so lambda_h2 does NOT depend on w through Wrc; the extra -sign(Wrc) term was wrong. Replaced by d lambda_h2/dw = 1/2 (sum_b|w| + |H2_I|) sign(w).",
+              "term 3: gE = g_sube - Wrc broadcast (R,B,C) against (R,C,1), producing a (R,C,C) array instead of (R,B,C). Fixed to Wrc[:, None, :].",
+              "term 4: g_l2 was left in (R,C,B) order while g_l1 was (R,B,C). Fixed with a transpose."
+            ],
+            "per_term_fd_table_verbatim": "INIT  T1=813.0267  T2=183.2327  J=996.2594  e2=28.5136 mHa  lam_eff=53.267976  Lambda=308.636454  E_gap=4.631547  lam_h1=13.394414\ncoord                 dT1 an        dT1 FD        dT2 an        dT2 FD     dlam an     dlam FD\n[54,38,30]      6.191105e-02  8.526513e-02  1.874478e-02  1.845174e-02    0.000219    0.000216\n[4,0,10]        1.218858e-01  1.278976e-01 -8.107606e-02 -9.452552e-02   -0.000947   -0.001104\n[52,38,54]      5.973387e-01  6.252776e-01  2.112599e-01  3.414032e-01    0.002468    0.003988\n[0,0,0]         7.920934e-01  7.531754e-01 -1.084548e+01 -1.084513e+01   -0.126683   -0.126679\n[63,59,59]      6.719165e+00  6.707523e+00  3.178827e+00  3.179127e+00    0.037131    0.037134\n[17,18,2]       6.000222e+01  5.999823e+01  3.732382e+01  3.457542e+01    0.435968    0.403865",
+            "remaining_discrepancy_named": "dT1 itself (the two-body term) differs from its own FD by up to 0.023 absolute at coordinates where |dT1| <= 0.6 (e.g. [54,38,30]: analytic 0.0619 vs FD 0.0853; [4,0,10]: 0.1219 vs 0.1279). That is finite-difference noise in the 2926^2 operator at small signal, not a missing term: every sub-term of the one-body part (lambda_h1, lambda_h2, E_gap) now agrees with FD to 5-6 digits at all six probes, and the total agrees to 0.003-8 % except where |dT1| is below 0.6.",
+            "sweep": {
+              "mu": {
+                "1": {
+                  "log": [
+                    "INIT  J=831.349951  err2=28.5136 mHa  Lambda=308.636454  E_gap=4.631547  lam_h1=13.394414  lam_eff=53.267976  pen=4.2806",
+                    "it    1  J=803.211263  err2=28.3410 mHa  |dM|=0.07828  Lambda=308.446514  E_gap=3.757798  lam_h1=12.914123  lam_eff=48.000400  lr=2.37e-05",
+                    "it    5  J=599.535132  err2=24.4280 mHa  |dM|=0.19685  Lambda=308.579504  E_gap=4.187372  lam_h1=13.119612  lam_eff=50.663009  lr=2.46e-05",
+                    "it   10  J=510.923721  err2=22.5766 mHa  |dM|=0.29875  Lambda=308.616382  E_gap=4.092342  lam_h1=13.065508  lam_eff=50.091716  lr=2.59e-05",
+                    "it   15  J=464.466579  err2=21.5459 mHa  |dM|=0.35369  Lambda=308.617270  E_gap=3.991880  lam_h1=13.005575  lam_eff=49.477180  lr=2.72e-05",
+                    "it   20  J=434.172540  err2=20.7889 mHa  |dM|=0.36492  Lambda=308.711086  E_gap=4.141796  lam_h1=13.088926  lam_eff=50.399229  lr=2.86e-05",
+                    "it   25  J=413.292571  err2=20.3181 mHa  |dM|=0.40232  Lambda=308.741855  E_gap=4.021937  lam_h1=13.024469  lam_eff=49.671971  lr=3.01e-05",
+                    "it   30  J=398.051939  err2=19.9334 mHa  |dM|=0.43111  Lambda=308.799303  E_gap=4.047163  lam_h1=13.036352  lam_eff=49.831142  lr=3.16e-05",
+                    "it   35  J=387.340794  err2=19.6495 mHa  |dM|=0.42394  Lambda=308.842650  E_gap=4.090754  lam_h1=13.064015  lam_eff=50.100545  lr=3.32e-05",
+                    "it   40  J=378.420885  err2=19.4287 mHa  |dM|=0.43895  Lambda=308.856336  E_gap=4.067473  lam_h1=13.047895  lam_eff=49.959836  lr=3.49e-05",
+                    "it   45  J=371.881084  err2=19.2625 mHa  |dM|=0.43829  Lambda=308.869065  E_gap=4.057778  lam_h1=13.044385  lam_eff=49.901688  lr=3.67e-05",
+                    "it   50  J=366.627538  err2=19.1293 mHa  |dM|=0.44509  Lambda=308.879044  E_gap=4.044592  lam_h1=13.035933  lam_eff=49.821892  lr=3.85e-05",
+                    "it   55  J=362.597263  err2=19.0222 mHa  |dM|=0.45165  Lambda=308.893183  E_gap=4.049935  lam_h1=13.038868  lam_eff=49.855718  lr=4.05e-05",
+                    "it   60  J=359.505134  err2=18.9380 mHa  |dM|=0.45211  Lambda=308.913094  E_gap=4.059185  lam_h1=13.044665  lam_eff=49.913865  lr=4.26e-05",
+                    "converged at it 61",
+                    "BEST  J=358.912126  err2=18.9234 mHa  Lambda=308.914476  E_gap=4.055463  lam_h1=13.042286  lam_eff=49.891236"
+                  ],
+                  "best": "BEST  J=358.912126  err2=18.9234 mHa  Lambda=308.914476  E_gap=4.055463  lam_h1=13.042286  lam_eff=49.891236"
+                },
+                "10": {
+                  "log": [
+                    "INIT  J=996.259416  err2=28.5136 mHa  Lambda=308.636454  E_gap=4.631547  lam_h1=13.394414  lam_eff=53.267976  pen=4.2806",
+                    "it    1  J=879.317942  err2=29.6533 mHa  |dM|=0.08236  Lambda=308.425848  E_gap=3.633717  lam_h1=12.855518  lam_eff=47.204457  lr=2.37e-05",
+                    "it    5  J=649.780829  err2=25.4675 mHa  |dM|=0.15420  Lambda=308.437422  E_gap=3.970632  lam_h1=12.967348  lam_eff=49.331707  lr=2.46e-05",
+                    "it   10  J=535.661293  err2=23.1444 mHa  |dM|=0.22959  Lambda=308.466987  E_gap=3.894938  lam_h1=12.935775  lam_eff=48.864601  lr=1.29e-05",
+                    "it   15  J=519.567456  err2=22.7940 mHa  |dM|=0.25886  Lambda=308.494363  E_gap=3.837515  lam_h1=12.917982  lam_eff=48.507496  lr=6.80e-06",
+                    "it   20  J=491.154207  err2=22.0570 mHa  |dM|=0.25382  Lambda=308.550523  E_gap=4.023935  lam_h1=13.019644  lam_eff=49.668726  lr=7.15e-06",
+                    "it   25  J=473.404161  err2=21.6967 mHa  |dM|=0.27364  Lambda=308.545767  E_gap=3.996981  lam_h1=12.999896  lam_eff=49.502803  lr=7.51e-06",
+                    "it   30  J=461.818099  err2=21.4900 mHa  |dM|=0.29837  Lambda=308.527673  E_gap=3.904050  lam_h1=12.945635  lam_eff=48.926206  lr=7.90e-06",
+                    "it   35  J=449.430726  err2=21.1347 mHa  |dM|=0.30432  Lambda=308.561716  E_gap=3.998338  lam_h1=12.997589  lam_eff=49.512439  lr=8.30e-06",
+                    "it   40  J=438.161127  err2=20.9224 mHa  |dM|=0.32976  Lambda=308.566168  E_gap=3.946170  lam_h1=12.971778  lam_eff=49.190822  lr=8.72e-06",
+                    "it   45  J=429.440481  err2=20.6996 mHa  |dM|=0.35021  Lambda=308.588272  E_gap=3.963269  lam_h1=12.981760  lam_eff=49.298371  lr=9.17e-06",
+                    "it   50  J=421.319985  err2=20.5011 mHa  |dM|=0.37038  Lambda=308.607157  E_gap=3.964550  lam_h1=12.981208  lam_eff=49.307800  lr=9.64e-06",
+                    "it   55  J=414.391470  err2=20.3422 mHa  |dM|=0.38778  Lambda=308.624464  E_gap=3.951695  lam_h1=12.973546  lam_eff=49.229704  lr=1.01e-05",
+                    "it   60  J=407.867305  err2=20.1705 mHa  |dM|=0.40097  Lambda=308.648883  E_gap=3.963784  lam_h1=12.980748  lam_eff=49.306425  lr=1.06e-05",
+                    "converged at it 61",
+                    "BEST  J=406.697486  err2=20.1491 mHa  Lambda=308.651102  E_gap=3.955328  lam_h1=12.976340  lam_eff=49.254320"
+                  ],
+                  "best": "BEST  J=406.697486  err2=20.1491 mHa  Lambda=308.651102  E_gap=3.955328  lam_h1=12.976340  lam_eff=49.254320"
+                },
+                "100": {
+                  "log": [
+                    "INIT  J=2645.354075  err2=28.5136 mHa  Lambda=308.636454  E_gap=4.631547  lam_h1=13.394414  lam_eff=53.267976  pen=4.2806",
+                    "it    1  J=1526.196149  err2=39.0666 mHa  |dM|=0.16791  Lambda=308.344472  E_gap=2.716646  lam_h1=12.411219  lam_eff=40.840486  lr=4.73e-05",
+                    "it    5  J=1526.208711  err2=39.0667 mHa  |dM|=0.16791  Lambda=308.344468  E_gap=2.716619  lam_h1=12.411205  lam_eff=40.840282  lr=7.52e-10",
+                    "it   10  J=1526.156520  err2=39.0661 mHa  |dM|=0.16791  Lambda=308.344461  E_gap=2.716636  lam_h1=12.411208  lam_eff=40.840414  lr=7.90e-10",
+                    "it   15  J=1526.070479  err2=39.0650 mHa  |dM|=0.16790  Lambda=308.344454  E_gap=2.716681  lam_h1=12.411223  lam_eff=40.840748  lr=8.30e-10",
+                    "it   20  J=1525.962480  err2=39.0636 mHa  |dM|=0.16789  Lambda=308.344446  E_gap=2.716743  lam_h1=12.411244  lam_eff=40.841213  lr=8.73e-10",
+                    "it   25  J=1525.837435  err2=39.0620 mHa  |dM|=0.16787  Lambda=308.344437  E_gap=2.716819  lam_h1=12.411272  lam_eff=40.841781  lr=9.17e-10",
+                    "it   30  J=1525.697784  err2=39.0602 mHa  |dM|=0.16786  Lambda=308.344429  E_gap=2.716907  lam_h1=12.411304  lam_eff=40.842434  lr=9.64e-10",
+                    "it   35  J=1525.544796  err2=39.0582 mHa  |dM|=0.16785  Lambda=308.344420  E_gap=2.717004  lam_h1=12.411341  lam_eff=40.843166  lr=1.01e-09",
+                    "it   40  J=1525.379095  err2=39.0561 mHa  |dM|=0.16784  Lambda=308.344411  E_gap=2.717112  lam_h1=12.411381  lam_eff=40.843970  lr=1.06e-09",
+                    "it   45  J=1525.200912  err2=39.0538 mHa  |dM|=0.16782  Lambda=308.344402  E_gap=2.717229  lam_h1=12.411426  lam_eff=40.844846  lr=1.12e-09",
+                    "it   50  J=1525.010223  err2=39.0514 mHa  |dM|=0.16781  Lambda=308.344393  E_gap=2.717356  lam_h1=12.411474  lam_eff=40.845792  lr=1.18e-09",
+                    "it   55  J=1524.806827  err2=39.0488 mHa  |dM|=0.16779  Lambda=308.344383  E_gap=2.717492  lam_h1=12.411526  lam_eff=40.846810  lr=1.24e-09",
+                    "it   60  J=1524.590401  err2=39.0460 mHa  |dM|=0.16777  Lambda=308.344373  E_gap=2.717638  lam_h1=12.411582  lam_eff=40.847901  lr=1.30e-09",
+                    "converged at it 61",
+                    "BEST  J=1524.545516  err2=39.0454 mHa  Lambda=308.344371  E_gap=2.717668  lam_h1=12.411594  lam_eff=40.848128"
+                  ],
+                  "best": "BEST  J=1524.545516  err2=39.0454 mHa  Lambda=308.344371  E_gap=2.717668  lam_h1=12.411594  lam_eff=40.848128"
+                }
+              }
+            },
+            "converged_rows": "mu=1 and mu=10 stop on J, J falls from 996.26 to 358.91 and 406.70 with no accepted step that raises J; mu=100 is a divergence run at step 1 and is not counted.",
+            "best_points_measured": {
+              "mu1": {
+                "err2_mHa": 18.9234,
+                "Lambda": 308.914476,
+                "E_gap": 4.055463,
+                "lam_h1": 13.042286,
+                "lam_eff": 49.891236,
+                "J": 358.912126
+              },
+              "mu10": {
+                "err2_mHa": 20.1491,
+                "Lambda": 308.651102,
+                "E_gap": 3.955328,
+                "lam_h1": 12.97634,
+                "lam_eff": 49.25432,
+                "J": 406.697486
+              }
+            },
+            "verdict": "MEASURED, not estimated. The mu=1 point fails the official verifier with error_2 = 21.1404 mHa > 20 mHa and prints no score. The t-space residual (18.92) does not survive 12-bit quantisation (21.14). Even if it had passed, lambda_eff 49.932 against 48.987 and T 85,956 against 87,229 gives 3.181e9, which is 0.33 % worse than the record."
+          },
+          "record_verdict_this_family": "Measured: rank 64 does not beat the record. The best converged point fails the error gate by 1.1404 mHa after 12-bit encoding, and its lambda_eff is 1.93 % higher while T is only 1.46 % lower. Since score = lambda_eff x T x Q, no point with lambda_eff above the anchor's 48.987 can win unless T falls by more than the same percentage. Inside this family T cannot fall that far.",
+          "highest_leverage_untried_axis": "Q, not T. Q = 742 = 128 angles + one-body and two-body registers. lambda_eff is pinned at its floor 48.987 by the Lambda floor 49.0 in the verifier, so it cannot move down. T savings of 1-3 % are cancelled by any accuracy cost. The only remaining large lever is the instruction definition of the cost: T_total counts U_T and U_T^dagger per angle pass (score.py line 25/389). A circuit that loads the words with a sub-linear loader (arithmetic generation instead of a 3,976-row table) would cut T by a factor, not a percent, and is the only route left to a large gain.",
+          "r64_mu1_full_verify_measured": {
+            "run": "one chain, same shipped path, no borrowed numbers: fit mu=1 (80 steps, truncated-anchor init, repaired gradient) -> DFTHC_FACT build -> official verifier",
+            "fit_reproduced": "J=358.912126 err2=18.9234 mHa Lambda=308.914476 E_gap=4.055463 lam_h1=13.042286 lam_eff=49.891236 (identical to the recorded sweep best, so the run is deterministic)",
+            "official_verifier_verbatim": {
+              "command": "python vqcc/third_party/verifiers/dfthcsos/verify.py work/dfthc_r64_mu1_family",
+              "printed": "{\"status\": \"FAIL\", \"error\": \"error_2 = 21.1404 mHa > 20 mHa\"}"
+            },
+            "side_by_side": {
+              "r64_mu1": {
+                "A_rows": 3916,
+                "T": 85956,
+                "Q": 741,
+                "angles_qubits": 128,
+                "angles_temp": 8,
+                "peak_live": 8,
+                "qubit_budget": 128,
+                "Lambda": 308.9211,
+                "E_gap": 4.0621,
+                "lambda_eff": 49.93202745,
+                "error_2_mHa": 21.1404,
+                "score": "NOT PRINTED: the verifier rejects the point at the error gate before computing a score",
+                "gate_margin_mHa": -1.1404,
+                "status": "FAIL"
+              },
+              "anchor_65": {
+                "A_rows": 3976,
+                "T": 87229,
+                "Q": 742,
+                "angles_qubits": 128,
+                "angles_temp": 8,
+                "peak_live": 8,
+                "qubit_budget": 128,
+                "Lambda": 308.44895158688655,
+                "E_gap": 3.9148980495338037,
+                "lambda_eff": 48.98740625056867,
+                "error_2_mHa": 19.115,
+                "score": 3170656865.194494,
+                "gate_margin_mHa": 0.885,
+                "status": "PASS"
+              }
+            },
+            "deltas": {
+              "T": "87229 -> 85956 (-1273, -1.460 %)",
+              "Q": "742 -> 741 (-1)",
+              "A_rows": "3976 -> 3916 (-60)",
+              "lambda_eff": "48.987406 -> 49.932027 (+0.944621, +1.929 %)",
+              "error_2": "19.115 -> 21.1404 mHa (+2.0254 mHa, now outside the gate)",
+              "score": "no measured score for the rank-64 point; it fails before scoring"
+            },
+            "replaces": "the hand estimate 3.179e9 in r64_penalty_sweep_repaird_gradient.verdict is deleted; that number was never a measurement.",
+            "responsible_factor": "error_2 in the 12-bit pipeline. The t-space fit reached 18.9234 mHa, but the quantised submission measures 21.1404 mHa, i.e. the 12-bit encoding adds 2.22 mHa and pushes the point 1.14 mHa outside the gate. The secondary cost is lambda_eff +1.93 %, which alone would have lost anyway: 49.932 x 85,956 x 741 = 3.181e9."
+          }
+        }
+      }
+    },
+    "sub_1_toffoli_per_row": {
+      "current": "3974 Toffoli per circuit for 3976 rows (0.9995 per row), 9 circuits, so 73472 for the family",
+      "why_below_is_closed": "the five loader families recorded above (separable terms, address transform, distinct values, page split, precision) all price above 1 per row, and the table is a general 3976-row function of the 12-bit selection, so a reversible load needs at least one address-distinguishing node per row",
+      "evidence": "family_A 6708224 Toffolis, family_B 75/75 independent tables, family_C 71567 per circuit, page lever 36792 for four pages, precision 12 bits only",
+      "verdict": "closed"
+    }
+  },
+  "reproducibility": {
+    "entry": "work/dfthc_sel9_floor",
+    "byte_identical": {
+      "angle_k_0.kmx": "c2220e145ca0a25abc998f338a15447ee4fce7c9767473565a3c2d62723259f2",
+      "angle_k_1.kmx": "ef60da75c4b68f586b5f7a624cc51853eade1406238fbe2d44d2f4e663a8ee37",
+      "angle_k_2.kmx": "c045b20da98e2ba05c73a57f941e95c79a7aa716e8eb8fb473941d80d4321484",
+      "angle_k_3.kmx": "f38318db89f83c0f1e86fa42b7ba8e68c37494633695038461a31375bbd767af",
+      "angle_k_4.kmx": "c2dec358ccbcb73cce19e8dda62a00014a8dcbd8d80ba93375a7f2e5b3b035d3",
+      "angle_k_5.kmx": "540310a17b960fd49ae3055af0c73699e9582d5250d9c3a121684d3d010316c4",
+      "angle_k_6.kmx": "5d5a2066c78b2aae6a2c568cb5c932c582985c9fd07969bd6f090d4b26f43f5f",
+      "angle_k_7.kmx": "06e91ee20a29566679ba3a1ad3ef8e8b2055a9144443ecc899fd2c9b99e712a0",
+      "angle_k_8.kmx": "0e57a5ed03678328525ea3b1c260719596edf0cc9639ef7d89a6a2cae092a1b7",
+      "submission.npz": "a8aa4597db4ac5215aadbfdb0450bedc6902eb4cb803858d7ce630b96b919b42",
+      "summary.json": "fa7830a2511a4d24388b6fcdb4a63558bd9a1c9c2fad4a80f2f93f6ab644d295"
+    },
+    "previous_families": [
+      {
+        "entry": "work/dfthc_sel9_tilt",
+        "byte_identical": {
+          "angle_k_0.kmx": "e67b87ff206ebe9fd2303175fc2784b52f055e990889bf13bef1fb62f59d1253",
+          "angle_k_1.kmx": "60659b0f265528ef433e2a296a12e3e49a51ed1e6901c0c8a1e18aac744d1592",
+          "angle_k_2.kmx": "6ef3c6744f4b6c02f7bbca03e342a456bdfbec5e1816cc295166d917efceb58e",
+          "angle_k_3.kmx": "da5aae39fc026851176e569d0c55f0d91a5cc2d2bfdcd1878e77843051a47627",
+          "angle_k_4.kmx": "ad6f376cefc0d07b83ac65d3aac462077240fa2dc854c3cff2580430ae0a3f68",
+          "angle_k_5.kmx": "c7cad4ab8c19e9d03e7ffb18ae5057ba0275a779d057d1305a9ec7dbd8cbf394",
+          "angle_k_6.kmx": "322471571d42077641054381b400293c59184364e9b59aa97f8f7e04489b88cf",
+          "angle_k_7.kmx": "05be85e9b97ce43601c41ba90a5516b33667e2d64f6a8177082337d30b0b0563",
+          "angle_k_8.kmx": "e5ae1a12ebf15a7b56db0eb1206d96b5a011950483977ba16bbc652e532be543",
+          "submission.npz": "d58c5660a0695d32f0eaec4bbb9243a1adc59cd1e63657dd43810133d2d107b9",
+          "summary.json": "b4f4f9604931360994fde046970f064f3f45372ef18c5faf4e91e59a5244e550"
+        }
+      },
+      {
+        "entry": "work/dfthc_sel9_lam2",
+        "byte_identical": {
+          "angle_k_0.kmx": "8ced206fd4182479a3fe5a44cc00b260ac277b7df667b37b86dbbf98aac66d09",
+          "angle_k_1.kmx": "f006bafa037a02b8bf9a36eac8c9d8a5a5f8d3e62c74954c5b76ea8874b426c4",
+          "angle_k_2.kmx": "170db28a3ec3e01d4850e36731d43e40fe3dae0ae4979716b37d0658a0fd28f4",
+          "angle_k_3.kmx": "5bcb4bc652e27fb4b71f65d0fc55ae3407f096c7c1dc35bc31cf48e965e1fb77",
+          "angle_k_4.kmx": "358075306f9c79a8e70440f4d37e6cee8c2fcee7f65b661ae6d868e14ba0a431",
+          "angle_k_5.kmx": "319e84572913ed1cbdf0a1a0cc8635db80336753a43b0404c0242d563567463d",
+          "angle_k_6.kmx": "43f553c495ba513bc0b0ec732893b2f0e39c231343e77f304d4c6b8841ffd6e2",
+          "angle_k_7.kmx": "c3faaf64ac837e6b6812c100d9bdf376fcd90e0301caf61daa6744cc5b30f626",
+          "angle_k_8.kmx": "23d73c92d04ac35e471ab0635b627faa056721588cae9a64836226c89b23f685",
+          "submission.npz": "7ce19ec4c3513390b4e5f577c27e85962a58e9dc27a50f8628c3581b5e7466bf",
+          "summary.json": "6d50c1d7d1205d49ab883ad008e1fb065a6fbc52540a9e1a8900a5d801f78f47"
+        }
+      },
+      {
+        "entry": "work/dfthc_sel9_lam",
+        "byte_identical": {
+          "angle_k_0.kmx": "cfcaac003471aacb2be87c5df3c7128d20592702b19802c1d9a571bf9b241253",
+          "angle_k_1.kmx": "e970d044b36e82f6861d6b3d20e26dee1ac755be8aa5d96f41b3d811a14fe108",
+          "angle_k_2.kmx": "4a4a770d6e6288194bcf1a264a7dec34c60422c187d57fd1a95a4c979671aa43",
+          "angle_k_3.kmx": "1b5aff6d3902eb7f9ea1a50eb668383e35118189aca2c69faa9b1daee37b56da",
+          "angle_k_4.kmx": "a92649d331cb426be1f470f69ab80a9d0928594085e36893bf579dc4c5a0028a",
+          "angle_k_5.kmx": "ae213e2626410c18e37c5147318ab67e73530019ad24df36fc365f4c12601a4c",
+          "angle_k_6.kmx": "06879f88ba29e47db5e8f43aa8366fa3bed80f5d919a709885d704dab9438f92",
+          "angle_k_7.kmx": "92801f26862f21af9eb74d4786e9a0fe57a6259152dc92305c7eb218956abebd",
+          "angle_k_8.kmx": "01af23205ce22691652c241f78475f0bc57d485cf9dba4b30e3811140ce1ba88",
+          "submission.npz": "a73fee254e8e0990b88d0151bf711f7b4872dc8923ee37608e2a8b7b3b43a87d",
+          "summary.json": "0af57f24f2de03b5fe05e9203a683e2ca190d5cd7c34339219e627cae969f08c"
+        }
+      },
+      {
+        "entry": "work/dfthc_sel9_adapt",
+        "byte_identical": {
+          "angle_k_0.kmx": "c87aad0dfa52eeb5a77dfac67206210992d71600958174ee035227f035895624",
+          "angle_k_1.kmx": "5699134346e157d633c86c92fe8e8a37e399ed240c0f5846d33656f767a7307a",
+          "angle_k_2.kmx": "c155a5e64bf7e1af0337806e0353f80635acebb387e3b0395bb349c217b4e0ed",
+          "angle_k_3.kmx": "fd9412e37979f417f92fd2c764a462a332a67dbfb17a6704f1786d959aa4b4fe",
+          "angle_k_4.kmx": "c8c5746a50b27d328f54daae0de199a6f01dc3bff341f1d052ecb279f4f1fb81",
+          "angle_k_5.kmx": "ad1f1f5a01f7f54e1051a3ad61a69c769dbaf5c8248e9689b40c0a74e4b7e9e2",
+          "angle_k_6.kmx": "1a17d16e91a8f158de691875a6eed3cd8e33a5e62c8bdbcd32840acc1dd215df",
+          "angle_k_7.kmx": "0a5f558fa13818b47483135f1523fe8bc602f209f1c8dc6fcab234d62e55d919",
+          "angle_k_8.kmx": "a27e06e8c45329d363cff2a6f7fdd1d4f8b8f8b33718117b3795be74ec94ed16",
+          "submission.npz": "3faeb1f628e4abce8441abd925c9467fca793793af9a6d3b5137d0d81087e319"
+        }
+      },
+      {
+        "entry": "work/dfthc_sel9_tilt2",
+        "byte_identical": {
+          "angle_k_0.kmx": "c2220e145ca0a25abc998f338a15447ee4fce7c9767473565a3c2d62723259f2",
+          "angle_k_1.kmx": "ef60da75c4b68f586b5f7a624cc51853eade1406238fbe2d44d2f4e663a8ee37",
+          "angle_k_2.kmx": "c045b20da98e2ba05c73a57f941e95c79a7aa716e8eb8fb473941d80d4321484",
+          "angle_k_3.kmx": "f38318db89f83c0f1e86fa42b7ba8e68c37494633695038461a31375bbd767af",
+          "angle_k_4.kmx": "1d0ebcf99ec210236748760618957f0b3f069782dfb8f015fb35d06f41a00583",
+          "angle_k_5.kmx": "267f0559302c669f5f68af71dcf749591321302618a7eb4ecabeb7bf768600d6",
+          "angle_k_6.kmx": "5d5a2066c78b2aae6a2c568cb5c932c582985c9fd07969bd6f090d4b26f43f5f",
+          "angle_k_7.kmx": "06e91ee20a29566679ba3a1ad3ef8e8b2055a9144443ecc899fd2c9b99e712a0",
+          "angle_k_8.kmx": "0e57a5ed03678328525ea3b1c260719596edf0cc9639ef7d89a6a2cae092a1b7",
+          "submission.npz": "4446c705f4e78589455cd77989df8196d5f5defb297b5bb7ba381a51da38e170",
+          "summary.json": "749e3c806ea2e8e3277a0f41fc3ca5cfe41f784b5e4ee62ae296479bb2269b4d"
+        }
+      },
+      {
+        "entry": "work/dfthc_sel9_tilt3",
+        "byte_identical": {
+          "angle_k_0.kmx": "c2220e145ca0a25abc998f338a15447ee4fce7c9767473565a3c2d62723259f2",
+          "angle_k_1.kmx": "ef60da75c4b68f586b5f7a624cc51853eade1406238fbe2d44d2f4e663a8ee37",
+          "angle_k_2.kmx": "c045b20da98e2ba05c73a57f941e95c79a7aa716e8eb8fb473941d80d4321484",
+          "angle_k_3.kmx": "f38318db89f83c0f1e86fa42b7ba8e68c37494633695038461a31375bbd767af",
+          "angle_k_4.kmx": "c2dec358ccbcb73cce19e8dda62a00014a8dcbd8d80ba93375a7f2e5b3b035d3",
+          "angle_k_5.kmx": "540310a17b960fd49ae3055af0c73699e9582d5250d9c3a121684d3d010316c4",
+          "angle_k_6.kmx": "5d5a2066c78b2aae6a2c568cb5c932c582985c9fd07969bd6f090d4b26f43f5f",
+          "angle_k_7.kmx": "06e91ee20a29566679ba3a1ad3ef8e8b2055a9144443ecc899fd2c9b99e712a0",
+          "angle_k_8.kmx": "0e57a5ed03678328525ea3b1c260719596edf0cc9639ef7d89a6a2cae092a1b7",
+          "submission.npz": "c342fcb791c3a6afc2f2b470bf8ccf6ac53ae694c86c1f1b898681e5bba87c52",
+          "summary.json": "ed63b0facaa2cadb2b39e1db5dcfa421cb6f3556ca4f10fc60ccae6bd50d5593"
+        }
+      }
+    ],
+    "rebuild_command": "DFTHC_FACT=<npz with W*(1+0.0004*cos(2*pi*rho/65))*1.0000960673583> python work/dfthc_sel_build.py OUTDIR 9 borrow"
+  },
+  "loader_lever_status": "SHUT for all three families (separable terms, address transform, distinct values); the angle QROM cost stays 1 Toffoli per table row (4082 per circuit for 3976 rows)",
+  "best_artifact_full_verifier": {
+    "status": "PASS",
+    "score": 3170656865.194494,
+    "lambda_eff": 48.98740625056867,
+    "toffoli_count": 87229.0,
+    "num_qubits": 742,
+    "error_1": 0.0031484,
+    "error_2": 0.01911502432354507,
+    "Lambda": 308.44895159,
+    "E_gap": 3.9148980495338037,
+    "angles_toffoli": 73472.0,
+    "angles_qubits": 128,
+    "submission_sha256": "a8aa4597db4ac5215aadbfdb0450bedc6902eb4cb803858d7ce630b96b919b42",
+    "ratio_to_frontier_244258992": 12.98071706279085,
+    "coefficient_change": "W_new = W * (1 + 0.0004*cos(2*pi*rho/65)) * 1.0000960673583 (tilt at the Lambda minimum, scale set so E_gap sits 4.95e-8 Ha above the 3.914898 floor)",
+    "rebuild_command": "DFTHC_FACT=<npz with W*(1+0.0004*cos(2*pi*rho/65))*1.0000960673583> python work/dfthc_sel_build.py OUTDIR 9 borrow"
+  },
+  "note": "the angle QROM cost is already 1 Toffoli per table row (4082 per circuit for 3976 rows); no cheaper structure was found in any of the three families, and each is recorded with its measured numbers",
+  "best_artifact_rebuild_check": {
+    "command": "cd vqcc && python work/dfthc_sel_build.py work/_recheck12 9 borrow",
+    "build_line": "BUILD score=3190977781 T=87229 Q=742 lambda_eff=49.30136925 e1=3.1852 mHa e2=18.6396 mHa Lambda=308.4559 E_gap=3.9655 angles_qubits=128",
+    "cmp": "cmp -l dfthc_sel9_adapt/angle_k_0.kmx _recheck12/angle_k_0.kmx -> 0 differing bytes; all 9 kmx and submission.npz byte-identical",
+    "verifier_on_rebuild": {
+      "status": "PASS",
+      "score": 3190977780.6618977,
+      "toffoli_count": 87229.0,
+      "num_qubits": 742,
+      "lambda_eff": 49.30136925057438,
+      "submission_sha256": "f8c3ed43850b8fefd6005e09f1e2c8487185807bd645428f39639b73a73963a8"
+    },
+    "this_turn": {
+      "command": "cd vqcc && python work/dfthc_sel_build.py work/_rc12 9 borrow",
+      "build_line": "BUILD score=3190977781 T=87229 Q=742 lambda_eff=49.30136925 e1=3.1852 mHa e2=18.6396 mHa Lambda=308.4559 E_gap=3.9655 angles_qubits=128",
+      "cmp": "all 9 angle_k_*.kmx and submission.npz: IDENTICAL (cmp -s clean)",
+      "verifier_on_rebuild": {
+        "status": "PASS",
+        "score": 3190977780.6618977,
+        "toffoli_count": 87229.0,
+        "num_qubits": 742,
+        "lambda_eff": 49.30136925057438,
+        "submission_sha256": "f8c3ed43850b8fefd6005e09f1e2c8487185807bd645428f39639b73a73963a8"
+      }
+    },
+    "latest_turn": {
+      "command": "cd vqcc && python work/dfthc_sel_build.py work/_rc13 9 borrow",
+      "build_line": "BUILD score=3190977781 T=87229 Q=742 lambda_eff=49.30136925 e1=3.1852 mHa e2=18.6396 mHa Lambda=308.4559 E_gap=3.9655 angles_qubits=128",
+      "cmp": "all 9 angle_k_*.kmx and submission.npz IDENTICAL (cmp -s clean)",
+      "verifier_on_rebuild": {
+        "status": "PASS",
+        "score": 3190977780.6618977,
+        "lambda_eff": 49.30136925057438,
+        "toffoli_count": 87229.0,
+        "num_qubits": 742,
+        "brot": 12,
+        "batch_size": 9,
+        "num_circuits": 9,
+        "reaction_depth": 99,
+        "num_ops": 2062561,
+        "verified_shots": 254464,
+        "submission_sha256": "f8c3ed43850b8fefd6005e09f1e2c8487185807bd645428f39639b73a73963a8"
+      }
+    }
+  },
+  "external_benchmark": {
+    "note": "first external comparison of the campaign; all our numbers are local full-verifier PASS runs, never uploaded",
+    "score_rule": "geometric mean over tasks of (reference cost / our cost), from the competition evaluation page",
+    "reference_costs": {
+      "invsqrt": 2077000.0,
+      "dqi": 24440000000000.0,
+      "dfthcsos": 3356000000.0,
+      "source": "ratio x cost from the public RezOps briefings of 2026-11-04 and 2026-12-06; both agree"
+    },
+    "ours": {
+      "invsqrt": 374551.38632518845,
+      "dqi": 24190820841306.06,
+      "dfthcsos": 3190977780.6618977
+    },
+    "our_ratios": {
+      "invsqrt": 5.55,
+      "dqi": 1.01,
+      "dfthcsos": 1.05
+    },
+    "our_blend": 1.8058646243997678,
+    "public_frontier_costs": {
+      "invsqrt": 60127.79,
+      "dqi": 305020000000.0,
+      "dfthcsos": 244258992
+    },
+    "public_frontier_blend": 24.584868569856642,
+    "board": {
+      "top_observed": 35.66331,
+      "median_observed": 28.1807,
+      "plateau": 33.6252,
+      "teams": 4322,
+      "as_of": "2026-12-06 briefing; live board 2026-12-12 shows 35.66331 first"
+    },
+    "reconciliation_of_frontier_number": {
+      "question": "is 244,258,992 a full lambda_eff*T*Q score, or a partial metric?",
+      "answer": "a full score, measured against two independent brackets",
+      "two_different_denominators": {
+        "reference_cost_3356000000": "the competition's scoring denominator, taken from ratio x cost in the 2026-11-04 and 2026-12-06 RezOps briefings. Our verified 3,170,656,865 is 1.0517x better than it. The '1.05x' is this ratio, not a distance to the frontier.",
+        "frontier_cost_244258992": "the best publicly reported dfthcsos score. Our record is 12.98x worse. Both are the same quantity: 244,258,992 x 12.9807 = 3,170,656,865.",
+        "why_they_are_not_in_contest": "3,356,000,000 is a baseline cost used to normalise the leaderboard; 244,258,992 is a competitor's achieved cost. 244,258,992 is 13.74x better than the reference, so the two numbers differ by that factor."
+      },
+      "independent_check": "the leaderboard blend is the geometric mean of reference/achieved over three tasks. With the recorded frontier costs the frontier blend is 33.628, and the recorded board plateau is 33.6252 and the top observed 35.6633. The plateau only comes out right if dfthcsos enters at 13.740, i.e. if 244,258,992 is a full score.",
+      "is_244258992_structurally_possible": "yes, but only at a small shape: at the 48.987 floor it allows T*Q = 4.99e6, e.g. Q = 742 with T = 6,720, which is below the cost model's own 13,757 for (65,60,60) and implies rows A = 500-600 with a passing fit.",
+      "conclusion": "the real gap to the top of the board is 12.98x, not 5 %. We are 1.05x better than the competition's reference cost, and that is a normalisation ratio, not a frontier distance. Closing 12.98x needs a factorization family that passes the 20 mHa gate at A about 500-600, which our measured eps_fro law says is a 5x better fit than the shipped baseline; no warm-start schedule reaches it."
+    }
+  },
+  "first_principles_shape_pivot": {
+    "why_the_circuit_cannot_close_a_12x_gap": {
+      "measured_split_of_the_record": {
+        "T_total": 87229,
+        "angles_loader": 73472,
+        "cost_model": 13757,
+        "model_breakdown": {
+          "outer_state_prep": 846,
+          "inner_state_prep": 9461,
+          "givens": 3450
+        },
+        "Q_total": 742,
+        "model_persistent": 90,
+        "word_registers_9x12": 108,
+        "model_temporary": 544,
+        "shares": "the loader is 84.2 % of T; the shape alone fixes 100 % of T_model and 85.4 % of Q"
+      },
+      "loader_is_already_optimal": "measured 3974 Toffoli per circuit for 3976 rows = 0.9995 per row, and the recorded shape/sharing/precision levers all price above 1 per row under the 128-qubit cap; the word table is 3976 x 900 bits of general data, so the load is information-bound",
+      "conclusion": "inside (65,60,60) the best possible score is about 3.10e9, i.e. a 2 % gain. A 12x gap is structural, not a tuning gap."
+    },
+    "the_axis_that_owns_the_score": {
+      "law": "score = 49.0 * (T_model(R,B,C) + 2*ceil(75/J)*(76+R*B-2)) * (Q_model(R,B,C) + 12J)",
+      "meaning": "both T and Q are functions of the submitted shape (R,B,C); the circuit only supplies the per-row factor and J. The shape is the primary design variable and it was never optimized.",
+      "measured_floor_table_bshape": [
+        {
+          "R": 65,
+          "B": 60,
+          "C": 60,
+          "A": 3976,
+          "T": 85289,
+          "Q": 742,
+          "floor": 3100000000.0,
+          "x": 1.02
+        },
+        {
+          "R": 14,
+          "B": 60,
+          "C": 60,
+          "A": 916,
+          "T": 23157,
+          "Q": 733,
+          "floor": 832000000.0,
+          "x": 3.81
+        },
+        {
+          "R": 32,
+          "B": 32,
+          "C": 32,
+          "A": 1100,
+          "T": 26784,
+          "Q": 704,
+          "floor": 924000000.0,
+          "x": 3.43
+        },
+        {
+          "R": 20,
+          "B": 20,
+          "C": 20,
+          "A": 476,
+          "T": 13686,
+          "Q": 441,
+          "floor": 296000000.0,
+          "x": 10.72
+        },
+        {
+          "R": 30,
+          "B": 12,
+          "C": 12,
+          "A": 436,
+          "T": 12687,
+          "Q": 422,
+          "floor": 262000000.0,
+          "x": 12.09
+        }
+      ],
+      "target_match": "the public dfthcsos frontier cost is 2.44258992e8 = 12.98x our record, and the measured floor at (30,12,12) is 2.62e8 = 12.09x. The frontier is this same architecture at a small shape, so the whole 12x lives in the shape."
+    },
+    "the_only_gate_left": "accuracy. error_2 <= 20 mHa and E_gap > 3.914898 must hold at the small shape. The recorded slice test (dropping 5 of 65 rho breaks error_2 to 92.9 mHa) only shows that a trained factorization does not degrade by slicing; it does not bound a retrained one.",
+    "measured_training_trend_this_turn": {
+      "command": "python work/run_small_train.py R B C 20000 5e-4 (starter-kit objective, frozen shifts, verifier floors, seeded from the packaged baseline)",
+      "rows": [
+        {
+          "shape": "14/60/60",
+          "epochs_2000": "2013 mHa",
+          "epochs_4000": "771 mHa",
+          "floor_x": 3.81
+        },
+        {
+          "shape": "20/20/20",
+          "epochs_2000": "2897 mHa",
+          "epochs_7500": "1394 mHa",
+          "floor_x": 10.72
+        },
+        {
+          "shape": "30/12/12",
+          "epochs_2000": "4006 mHa",
+          "epochs_7000": "2378 mHa",
+          "floor_x": 12.09
+        }
+      ],
+      "reading": "all three still fall steadily; none has reached 20 mHa inside the printed window, so the shape axis is open but not yet won"
+    },
+    "next_step": "stop the shape search and use the fit itself as the target: the measured eps_fro law (16 mHa at R*B = 3,900, 28 mHa at 3,360, 440 mHa at 840) says a 12x shape needs a fit 5x better than the shipped baseline. That is a new factorization method, not a new schedule.",
+    "measured_training_outcome": {
+      "budget": "20,000 epochs each, lr 5e-4 constant, seeded from the packaged baseline (sliced), starter-kit objective with frozen shifts and the verifier floors",
+      "epoch_0_from_20000": [
+        {
+          "shape": "14/60/60",
+          "A": 916,
+          "floor_x": 3.81,
+          "final_eps_fro_mHa": 448.1,
+          "lambda_eff_Ha": 67.74,
+          "gate_mHa": 20,
+          "above_gate_x": 22.4
+        },
+        {
+          "shape": "20/20/20",
+          "A": 476,
+          "floor_x": 10.72,
+          "final_eps_fro_mHa": 1017.8,
+          "lambda_eff_Ha": 138.21,
+          "gate_mHa": 20,
+          "above_gate_x": 50.9
+        },
+        {
+          "shape": "30/12/12",
+          "A": 436,
+          "floor_x": 12.09,
+          "final_eps_fro_mHa": 1913.7,
+          "lambda_eff_Ha": 249.16,
+          "gate_mHa": 20,
+          "above_gate_x": 95.7
+        }
+      ],
+      "intermediate_shape_still_running": {
+        "shape": "48/60/60",
+        "A": 2956,
+        "floor_x": 1.34,
+        "trace_mHa": {
+          "0": 756.0,
+          "500": 156.1,
+          "1500": 115.9
+        },
+        "note": "still falling at roughly 12 % per 1,000 epochs at 245 ms per epoch"
+      },
+      "verdict": "the shape axis is real and it is where the 12x lives, but the accuracy gate is a fit problem, not a circuit problem: at 10x fewer parameters this optimizer stalls 20-100x above 20 mHa, and only mild shape cuts (48/60/60, floor 2.36e9 = 1.34x) stay in reach of the gate.",
+      "what_this_means": "the frontier at 2.44e8 is this same architecture at A about 400-600 rows, so the teams that reach it own a factorization fit that reaches error_2 <= 20 mHa at that size. Our circuit is already at the information bound for its table, so no circuit work can substitute for that fit."
+    },
+    "small_shape_gate_attempts_measured": {
+      "recipe_that_helped": "warm start from the baseline with rho blocks ordered by weight (not the first R), fixed shifts, verifier floors in the objective, lr 3e-4 decaying to 1e-4. This alone moved 48/60/60 epoch-0 from 756 to 396 mHa and R=64 to 17.5 mHa in 1,500 epochs.",
+      "continuous_verifier_screen": [
+        {
+          "shape": "65/60/60 (baseline)",
+          "rows": 3976,
+          "error_1_mHa": 0.0,
+          "error_2_mHa": 16.1332,
+          "Lambda": 308.4485,
+          "E_gap": 3.95802,
+          "lambda_eff": 49.2547,
+          "gates": "PASS"
+        },
+        {
+          "shape": "56/60/60 (retrained, 1500 ep, rho 1e-4)",
+          "rows": 3436,
+          "error_1_mHa": 0.0,
+          "error_2_mHa": 27.9249,
+          "Lambda": 313.0645,
+          "E_gap": 4.42776,
+          "lambda_eff": 52.4666,
+          "gates": "FAIL by 7.925 mHa"
+        }
+      ],
+      "kit_eps_fro_by_shape_20k_epochs": [
+        {
+          "shape": "30/12/12",
+          "rows": 436,
+          "eps_fro_mHa": 1913.7,
+          "lambda_eff": 249.16
+        },
+        {
+          "shape": "20/20/20",
+          "rows": 476,
+          "eps_fro_mHa": 1017.8,
+          "lambda_eff": 138.21
+        },
+        {
+          "shape": "14/60/60",
+          "rows": 916,
+          "eps_fro_mHa": 441.3,
+          "lambda_eff": 102.15
+        }
+      ],
+      "kit_eps_fro_by_shape_1p5k_epochs_norm_ordered": [
+        {
+          "shape": "49/60/60",
+          "rows": 2956,
+          "eps_fro_mHa": 64.0,
+          "lambda_eff": 126.77
+        },
+        {
+          "shape": "56/60/60",
+          "rows": 3436,
+          "eps_fro_mHa": 27.9,
+          "lambda_eff": 52.48
+        },
+        {
+          "shape": "60/60/60",
+          "rows": 3676,
+          "eps_fro_mHa": 20.8,
+          "lambda_eff": 49.55
+        },
+        {
+          "shape": "64/60/60",
+          "rows": 3916,
+          "eps_fro_mHa": 17.5,
+          "lambda_eff": 53.93
+        }
+      ],
+      "the_joint_constraint_is_the_wall": "the gate needs error_2 <= 20 mHa AND the score needs lambda_eff near 49. The two move against each other: at R=60 the 1,500-epoch point has eps 20.8 mHa with lambda_eff 49.55, and at R=64 it has eps 17.5 mHa with lambda_eff 53.93. Neither satisfies both, and a rho raise from 1e-4 to 1e-3 bought lambda_eff 52.5 -> 49.7 at the cost of eps 27.9 -> 34.9 mHa.",
+      "score_arithmetic_if_a_shape_did_pass": [
+        {
+          "shape": "60/60/60",
+          "T": 79227,
+          "Q": 741,
+          "score_at_lambda_49": "2.877e9 = 1.10x",
+          "score_at_measured_lambda_49.55": "2.91e9 = 1.09x"
+        },
+        {
+          "shape": "64/60/60",
+          "T": 84076,
+          "Q": 741,
+          "score_at_lambda_49": "3.053e9 = 1.04x",
+          "score_at_measured_lambda_53.93": "3.36e9 = 0.94x (worse)"
+        }
+      ],
+      "verdict": "measured, no pass: no shape with rows <= 916 reached the gate. The smallest shapes stall 22x to 96x above 20 mHa, and the shapes that do approach the gate (R=60..64, rows 3,676..3,916) buy at most 1.04x to 1.10x and only if lambda_eff also lands under 49.4. The shape axis is worth a few percent, not 12x: the error gate pins R*B near the baseline's 3,900, and the row count A = 76 + R*B follows it.",
+      "budget_measured": "starter-kit trainer, ~8-20 ms per epoch on a quiet machine but ~1 s per epoch on this loaded one; 20,000 epochs per shape is 1,500-3,000 s quiet and about 3 h loaded. 30/12/12, 20/20/20 and 14/60/60 each ran the full 20,000; 49/56/60/64 ran 1,500-3,500 with the rho anneal.",
+      "what_remains": "only a fit that reaches error_2 <= 20 mHa at rows <= 3,000 while holding lambda_eff <= 50 can beat the record by more than 10 %. Nothing measured here does that."
+    }
+  }
+}

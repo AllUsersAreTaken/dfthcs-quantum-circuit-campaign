@@ -1,0 +1,28 @@
+start Design(addr_bits=8, w0=28, w1=22, w2=15, w3=10, delta_bits=14, drop_phase_bits=2)
+  score 922,717  {'worst_over_tol': 0.7067518092880041, 'margin': 1.158444040258698e-11, 'eps': 9.836106179652985e-13, 'qubits': 210, 'ccx': 4138, 'n_rot': 37, 'c': 4393.8895456504015}
+  w1 22 -> 21: 906,504 (1.018x) err/tol 0.669 Q=209 CCX=4082
+  w3 10 -> 8: 897,625 (1.010x) err/tol 0.766 Q=207 CCX=4082
+  w3 8 -> 7: 893,229 (1.005x) err/tol 0.869 Q=206 CCX=4078
+  drop_phase_bits 2 -> 3: 891,753 (1.002x) err/tol 0.869 Q=206 CCX=4078
+  drop_phase_bits 3 -> 5: 888,803 (1.003x) err/tol 0.869 Q=206 CCX=4078
+  w2 15 -> 14: 873,341 (1.018x) err/tol 0.758 Q=205 CCX=4024
+  w3 7 -> 6: 869,594 (1.004x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 5 -> 6: 868,099 (1.002x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 6 -> 8: 865,112 (1.003x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 8 -> 9: 863,621 (1.002x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 9 -> 11: 860,642 (1.003x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 11 -> 12: 859,154 (1.002x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 12 -> 14: 856,184 (1.003x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 14 -> 15: 854,702 (1.002x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 15 -> 17: 851,742 (1.003x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 17 -> 18: 850,265 (1.002x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 18 -> 20: 847,317 (1.003x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 20 -> 21: 845,846 (1.002x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 21 -> 23: 842,911 (1.003x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 23 -> 24: 841,447 (1.002x) err/tol 0.913 Q=204 CCX=4020
+  drop_phase_bits 24 -> 26: 838,529 (1.003x) err/tol 0.913 Q=204 CCX=4020
+
+best Design(addr_bits=8, w0=28, w1=21, w2=14, w3=6, delta_bits=14, drop_phase_bits=26)
+  score 838,529  (2.48x over the reference)
+  {'worst_over_tol': 0.9129323075083142, 'margin': 3.542359502576574e-12, 'eps': 8.560500453591199e-13, 'qubits': 204, 'ccx': 4020, 'n_rot': 13, 'c': 4110.434013569909}
+wrote invsqrt_table.kmb

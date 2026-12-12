@@ -1,0 +1,5 @@
+start Design(addr_bits=7, degree=3, w0=28, w1=20, w2=12, w3=7, delta_bits=15, drop_phase_bits=3, binary_shift=True, bias=0)
+  sweep 0: 248 moves, worst 7.4105
+  sweep 1: 163 moves, worst 4.7162
+  sweep 2: 120 moves, worst 3.9555
+  refined worst 3.9555, score inf (0.00x)  {'worst_over_tol': 3.955495898930726, 'margin': -9.151349724802653e-09, 'eps': -7.986059184964163e-10, 'qubits': 159, 'ccx': 2922}

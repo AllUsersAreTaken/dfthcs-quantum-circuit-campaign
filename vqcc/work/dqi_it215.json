@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "S:\Agent\QSExplore\vqcc\work\dqi_parallel.py", line 144, in <module>
+    main()
+  File "S:\Agent\QSExplore\vqcc\work\dqi_parallel.py", line 139, in main
+    print(json.dumps(score(a.circuit, num_shots=a.num_shots, batch_size=a.batch_size,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\Agent\QSExplore\vqcc\work\dqi_parallel.py", line 109, in score
+    rep_factor = v.repetition_overhead(eps_plus)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\Agent\QSExplore\vqcc\vqcc\third_party\verifiers\dqi\verify_submission_dqi.py", line 133, in repetition_overhead
+    raise ValueError(f'Effective error rate eps must be in [0, 1/16), got {eps}.')
+ValueError: Effective error rate eps must be in [0, 1/16), got 0.5441848119354227.

@@ -1,0 +1,20 @@
+                      base   0.9415 Q=155 CCX=2861 n_rot=33 C=3097.22 score=480,069 (4.33x) [13s]
+                   delta13   7.9366  fail
+                   delta15   0.9415 Q=155 CCX=2931 n_rot=33 C=3167.22 score=490,919 (4.23x) [19s]
+                   delta16   0.9415 Q=155 CCX=2999 n_rot=33 C=3235.22 score=501,459 (4.14x) [20s]
+                     drop4   1.1553  fail
+                     drop5   1.7058  fail
+             delta13 drop4   7.9059  fail
+             delta15 drop4   1.1553  fail
+             delta15 drop5   1.7058  fail
+             delta15 w2-11   1.1576  fail
+             delta16 w2-11   1.1576  fail
+              delta15 w3-2   1.2324  fail
+        delta15 w2-11 w3-2   1.3103  fail
+             delta15 addr7   3.5905  fail
+             delta15 bias2   0.9481 Q=155 CCX=2931 n_rot=33 C=3169.69 score=491,302 (4.23x) [19s]
+             delta15 bias4   0.9840 Q=155 CCX=2931 n_rot=33 C=3177.77 score=492,555 (4.22x) [19s]
+ adasm delta15 drop4 bias2   1.1921  fail
+
+BEST base: 480,069 (4.326x) {'worst': 0.9414796754389351, 'Q': 155, 'CCX': 2861, 'n_rot': 33, 'C': 3097.216622099425}
+wrote joint_best.kmb / .npy / .design.json
