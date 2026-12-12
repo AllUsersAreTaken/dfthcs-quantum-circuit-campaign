@@ -63,14 +63,23 @@ gate (`error_1`, `error_2` <= 20 mHa, `Lambda` > 49.0, `E_gap` > 3.914898).
   `dfthc_fd_decomp.py` — relaxed fits and the gradient check.
 - `vqcc/work/run_small_train.py`, `cont_train.py`, `screen_fact.py` — shape
   training, checkpoint continuation, and a fast verifier screen.
-- `vqcc/vqcc/third_party/verifiers/dfthcsos/` — the shipped verifier.
+- `verifier_snapshot/dfthcsos/` — a copy of the shipped verifier that produced
+every number here (its FCIDUMP is not included).
 
 ## Not in this repository
 
-Big inputs are left out on purpose: the 128 MB competition FCIDUMP files, the
-starter-kit zip, virtual environments, caches, the >20 MB `.npy` intermediates
-(regenerable), and the legacy experimental build families under
-`vqcc/work/dfthc_*/` (the record family is kept). Get the FCIDUMP from the
-competition; the verifier checks its SHA-256.
+Left out on purpose, because each is either huge or regenerable:
+
+- the 128 MB competition FCIDUMP files and the starter-kit zip;
+- virtual environments, caches and other projects' data in the same workspace;
+- the >20 MB `.npy` intermediates;
+- the embedded clones of the starter kit (`vqcc/vqcc/`, `vqcc/kickmix-compiler/`,
+  `vqcc/invsqrt/`); the verifier is kept in `verifier_snapshot/` instead;
+- the experimental build families under `vqcc/work/dfthc_*/` and their
+  `angle_k_*.kmx` dumps, plus per-run `submission.npz` tables. They rebuild
+  from the scripts in `vqcc/work/` and the recorded fits. The record family
+  `vqcc/work/dfthc_sel9_floor/` is complete and kept.
+
+Get the FCIDUMP from the competition; the verifier checks its SHA-256.
 
 Nothing in this repository was ever uploaded to Kaggle.
